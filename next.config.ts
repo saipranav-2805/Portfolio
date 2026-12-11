@@ -1,7 +1,6 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {
@@ -11,6 +10,10 @@ const nextConfig: NextConfig = {
         as: "*.css",
       },
     },
+  },
+  // The chatbot reads src/data/knowledge.md at runtime; make sure it ships with the API route.
+  outputFileTracingIncludes: {
+    "/api/chat": ["./src/data/knowledge.md"],
   },
 };
 

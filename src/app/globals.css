@@ -1,26 +1,277 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* Muted text tones nudged toward --ctp-text just enough to pass WCAG AA (4.5:1) on every surface,
+   per flavour. Catppuccin's raw overlays are ~2-4:1, too faint for small mono labels. */
+:root { --legible-overlay0: 23%; --legible-overlay1: 8%; --legible-overlay2: 0%; --legible-subtext0: 0%; }
+html[data-flavor="macchiato"] { --legible-overlay0: 29%; --legible-overlay1: 15%; --legible-overlay2: 5%; --legible-subtext0: 0%; }
+html[data-flavor="frappe"] { --legible-overlay0: 42%; --legible-overlay1: 32%; --legible-overlay2: 23%; --legible-subtext0: 5%; }
+html[data-flavor="latte"] { --legible-overlay0: 78%; --legible-overlay1: 80%; --legible-overlay2: 82%; --legible-subtext0: 85%; }
 
+/* Catppuccin tokens are injected per flavor/accent from src/lib/catppuccin.ts (see layout.tsx). */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent, var(--ctp-crust));
+  --color-ctp-text: var(--ctp-text);
+  --color-ctp-subtext1: var(--ctp-subtext1);
+  --color-ctp-subtext0: color-mix(in srgb, var(--ctp-subtext0), var(--ctp-text) var(--legible-subtext0));
+  --color-ctp-overlay2: color-mix(in srgb, var(--ctp-overlay2), var(--ctp-text) var(--legible-overlay2));
+  --color-ctp-overlay1: color-mix(in srgb, var(--ctp-overlay1), var(--ctp-text) var(--legible-overlay1));
+  --color-ctp-overlay0: color-mix(in srgb, var(--ctp-overlay0), var(--ctp-text) var(--legible-overlay0));
+  --color-ctp-surface2: var(--ctp-surface2);
+  --color-ctp-surface1: var(--ctp-surface1);
+  --color-ctp-surface0: var(--ctp-surface0);
+  --color-ctp-base: var(--ctp-base);
+  --color-ctp-mantle: var(--ctp-mantle);
+  --color-ctp-crust: var(--ctp-crust);
+  --color-ctp-green: var(--ctp-green);
+  --color-ctp-red: var(--ctp-red);
+  --color-ctp-yellow: var(--ctp-yellow);
+  --color-ctp-peach: var(--ctp-peach);
+  --color-ctp-blue: var(--ctp-blue);
+  --font-display: var(--font-display-face), "Times New Roman", serif;
+  --font-sans: var(--font-sans-face), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-mono-face), ui-monospace, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  --gutter: clamp(16px, 3.2vw, 48px);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html {
+  background: var(--ctp-base);
+}
+
+html.is-loading {
+  overflow: hidden;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100dvh;
+  background: var(--ctp-base);
+  color: var(--ctp-text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  transition: background-color 0.5s var(--ease-out-expo), color 0.5s var(--ease-out-expo);
+  overflow-x: clip;
 }
+
+::selection {
+  background: var(--accent);
+  color: var(--on-accent, var(--ctp-crust));
+}
+
+/* ── custom cursor (fine pointers only) ───────────────────────────────── */
+@media (pointer: fine) {
+  html.has-cursor,
+  html.has-cursor * {
+    cursor: none !important;
+  }
+}
+.cursor-ring {
+  border: 1px solid color-mix(in srgb, var(--ctp-text) 55%, transparent);
+  color: var(--ctp-crust);
+  backdrop-filter: invert(0);
+}
+.cursor-ring:has(span:not(:empty)) {
+  background: var(--accent);
+  border-color: transparent;
+}
+
+/* ── glass pill ───────────────────────────────────────────────────────── */
+.glass {
+  background: color-mix(in srgb, var(--ctp-mantle) 58%, transparent);
+  border: 1px solid color-mix(in srgb, var(--ctp-text) 10%, transparent);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, white 9%, transparent),
+    0 12px 40px -12px color-mix(in srgb, var(--ctp-crust) 70%, transparent);
+  backdrop-filter: blur(18px) saturate(1.6);
+  -webkit-backdrop-filter: blur(18px) saturate(1.6);
+}
+
+/* denser glass for popovers that sit over busy type */
+.glass.glass-solid {
+  background: color-mix(in srgb, var(--ctp-mantle) 90%, transparent);
+}
+
+/* ── film grain ───────────────────────────────────────────────────────── */
+.grain {
+  opacity: 0.075;
+  animation: grain 0.9s steps(6) infinite;
+}
+html[data-flavor="latte"] .grain {
+  opacity: 0.11;
+  mix-blend-mode: multiply;
+}
+@keyframes grain {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-4%, 3%); }
+  40% { transform: translate(3%, -5%); }
+  60% { transform: translate(-6%, -2%); }
+  80% { transform: translate(5%, 4%); }
+  100% { transform: translate(-2%, 6%); }
+}
+
+/* ── roll-up link text ────────────────────────────────────────────────── */
+.roll-a,
+.roll-b {
+  transition: transform 0.55s var(--ease-out-expo);
+}
+.roll-b {
+  transform: translateY(105%);
+}
+a:hover .roll-a,
+button:hover .roll-a,
+a:focus-visible .roll-a {
+  transform: translateY(-105%);
+}
+a:hover .roll-b,
+button:hover .roll-b,
+a:focus-visible .roll-b {
+  transform: translateY(0);
+}
+
+/* ── portal ───────────────────────────────────────────────────────────── */
+.portal-overlay {
+  --r: 0px;
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, transparent var(--r), #000 calc(var(--r) + 1px));
+  mask-image: radial-gradient(circle at 50% 50%, transparent var(--r), #000 calc(var(--r) + 1px));
+}
+.portal-btn {
+  color: var(--ctp-text);
+}
+.portal-ring {
+  animation: spin 18s linear infinite;
+  transition: color 0.4s;
+}
+.portal-ring.is-fast {
+  animation-duration: 6s;
+  color: var(--accent);
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grain,
+  .portal-ring {
+    animation: none;
+  }
+}
+
+/* ── snapshot rows under the hero ─────────────────────────────────────── */
+.snap-row {
+  transition: background-color 0.5s var(--ease-out-expo), padding 0.5s var(--ease-out-expo);
+}
+.snap-row:hover {
+  background: color-mix(in srgb, var(--accent) 7%, transparent);
+  padding-inline: 10px;
+}
+
+/* ── capability cards: cursor spotlight + accent edge ─────────────────── */
+.cap-card {
+  transition: border-color 0.6s var(--ease-out-expo), transform 0.6s var(--ease-out-expo);
+}
+.cap-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.5s;
+  background: radial-gradient(260px circle at var(--sx, 50%) var(--sy, 50%), color-mix(in srgb, var(--accent) 14%, transparent), transparent 70%);
+}
+.cap-card:hover {
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  transform: translateY(-4px);
+}
+.cap-card:hover::before {
+  opacity: 1;
+}
+
+/* ── work rows ────────────────────────────────────────────────────────── */
+.work-fill {
+  transform: scaleX(0);
+  transition: transform 0.7s var(--ease-out-expo);
+}
+.work-row:hover .work-fill,
+.work-row[aria-expanded="true"] .work-fill {
+  transform: scaleX(1);
+}
+.work-title {
+  transition: transform 0.7s var(--ease-out-expo);
+}
+.work-row:hover .work-title {
+  transform: translateX(14px);
+}
+.cap-card.no-lift:hover {
+  transform: none;
+}
+
+/* ── clicker keycap ───────────────────────────────────────────────────── */
+.keycap {
+  box-shadow:
+    0 6px 0 color-mix(in srgb, var(--accent) 55%, var(--ctp-crust)),
+    0 16px 30px -12px color-mix(in srgb, var(--accent) 70%, transparent);
+  transition: box-shadow 0.12s ease;
+}
+.keycap:active {
+  box-shadow:
+    0 0 0 color-mix(in srgb, var(--accent) 55%, var(--ctp-crust)),
+    0 6px 16px -10px color-mix(in srgb, var(--accent) 70%, transparent);
+}
+
+
+
+/* ── chat ─────────────────────────────────────────────────────────────── */
+.chat-ping {
+  animation: chat-ping 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+@keyframes chat-ping {
+  0% { transform: scale(1); opacity: 0.8; }
+  70%, 100% { transform: scale(1.7); opacity: 0; }
+}
+/* Editorial lead: the first paragraph of an answer reads like a pull-quote. */
+.chat-md > p:first-child {
+  font-family: var(--font-display-face), "Times New Roman", serif;
+  font-size: 1.32rem;
+  line-height: 1.22;
+  letter-spacing: -0.01em;
+  color: var(--ctp-text);
+}
+.chat-md > p:first-child strong {
+  font-weight: 400;
+  font-style: italic;
+  color: var(--accent);
+}
+/* Streaming: each new word fades and un-blurs in (words already shown keep their node). */
+.chat-word {
+  animation: chat-word 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes chat-word {
+  from { opacity: 0; filter: blur(6px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .chat-ping, .chat-word { animation: none; }
+}
+
+/* ── 3D room: desktop-class devices only (same query as RoomExperience's PHONE_QUERY) ── */
+@media (max-width: 767px), (pointer: coarse) and (max-height: 520px) {
+  .room-entry { display: none !important; }
+}
+
+/* ── preloader greetings: each word arrives with a short lift ── */
+.greet { animation: greet-in 0.22s cubic-bezier(0.16, 1, 0.3, 1) both; }
+@keyframes greet-in { from { opacity: 0; transform: translateY(0.25em); } to { opacity: 1; transform: none; } }
+
+/* ── theme switch: the JS clip-path reveal does the motion, so disable the default crossfade ── */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* ── map card: slow, smooth push-in on hover ── */
+.map-layer { transition: transform 1.4s var(--ease-out-expo); }
+.cap-card:hover .map-layer { transform: scale(1.06); }
