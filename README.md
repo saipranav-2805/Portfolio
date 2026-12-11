@@ -1,36 +1,61 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Sai Pranav Yellaram — Portfolio
 
-## Getting Started
+Personal portfolio of **Sai Pranav Yellaram**: backend engineer, full-stack developer and applied-AI builder, graduating 2027 (B.Tech CSE, VIT-AP).
 
-First, run the development server:
+**Live:** _deploying soon_ · [LinkedIn](https://www.linkedin.com/in/sai-pranav-/) · [GitHub](https://github.com/saipranav-2805)
+
+The site is built so a recruiter gets the essentials in the first screen — role, status, core stack, flagship work and numbers — and anyone curious can go deeper: a live playground, an AI assistant that answers from my notes, and a 3D room of my desk.
+
+## Featured projects
+
+| Project | What it is | Stack |
+| --- | --- | --- |
+| [HireLens](https://github.com/saipranav-2805/hirelens) | Explainable LLM resume screener with blind PII redaction, strict JSON schemas, a 25-label benchmark and 70 pytest tests in CI | Python, FastAPI, Pydantic, SQLite |
+| [RaktSetu](https://github.com/saipranav-2805/Rakt-Setu) | Emergency blood-donor matching: geospatial search (312 ms p95 over 100k synthetic donors), live updates over SSE, atomic booking | TypeScript, Node.js, Express, MongoDB |
+| [EventX](https://github.com/saipranav-2805/eventX) | Event platform with 30+ REST endpoints, JWT/bcrypt auth, Razorpay payments and generated certificates | React, Node.js, Express, MongoDB |
+
+## What's inside this site
+
+- **Greeting preloader** in Telugu, Hindi, Gujarati, English and more, with live load progress.
+- **Plain-sight hero**: everything a recruiter needs above the fold.
+- **Motion that respects the reader**: GSAP + ScrollTrigger reveals play once; Lenis smooth scrolling hands back to native scrolling after the first full pass. Honours `prefers-reduced-motion`.
+- **Theme engine**: four Catppuccin flavours × fourteen accents, switched with a circular View Transition. Every combination meets WCAG AA text contrast.
+- **Live playground**: a global click counter and visitor count on [Abacus](https://v2.jasoncameron.dev/abacus/) (throttled to stay within rate limits), and a real OpenStreetMap view of Vadodara with local time.
+- **AI assistant**: a small RAG system — keyword retrieval over a markdown knowledge file, answers streamed from Groq, grounded by strict rules, with a deterministic offline fallback when no key is set.
+- **3D developer room** (desktop only): React Three Fiber scene with six interactive stations, a sky that follows the real time in Vadodara, and procedurally generated lo-fi music (Web Audio, no audio files).
+- **SEO & sharing**: generated Open Graph card, canonical URL, `robots.txt` and `sitemap.xml`.
+
+## Tech stack
+
+Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS 4 · GSAP · Framer Motion · Lenis · Three.js / React Three Fiber · Groq SDK · Abacus · OpenStreetMap
+
+## Run it locally
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local   # optional: add GROQ_API_KEY for AI answers
+npm run dev                  # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Everything works without environment variables: the assistant falls back to offline answers, and counters use a separate development namespace.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Variable | Purpose |
+| --- | --- |
+| `GROQ_API_KEY` | Enables Groq-generated assistant answers (server-only) |
+| `GROQ_MODEL` | Optional model override (default `openai/gpt-oss-120b`) |
+| `NEXT_PUBLIC_SITE_URL` | Live URL for canonical links, share card and sitemap |
+| `NEXT_PUBLIC_ABACUS_NAMESPACE` | Namespace for the public click and visitor counters |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Project layout
 
-## Learn More
+```
+src/
+  app/            routes: home, posts, /room, /api/chat, OG image, robots, sitemap
+  components/     hero, sections, bento playground, chat, motion, theme, room (3D)
+  data/           profile, projects, posts, and the assistant's knowledge.md
+  lib/            Catppuccin theme builder, Abacus client, assistant persona
+```
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright).
