@@ -19,7 +19,7 @@ const hair = "border-[color-mix(in_srgb,var(--ctp-text)_12%,transparent)]";
 
 /** The stack a recruiter scans for, in plain sight. */
 // Straight from the résumé's Technical Skills, so the two never disagree.
-const CORE_STACK = ["Java", "Python", "TypeScript", "Node.js", "Express.js", "FastAPI", "React", "MongoDB", "Gemini API", "Docker"];
+const CORE_STACK = ["Java", "Python", "TypeScript", "Node.js", "Express.js", "FastAPI", "React", "MongoDB", "Gemini API"];
 
 /** "*word*" → italic display + accent. */
 export function Em({ text }: { text: string }) {

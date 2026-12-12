@@ -24,13 +24,15 @@ const MODEL = process.env.GROQ_MODEL || "openai/gpt-oss-120b";
 const SYSTEM_PROMPT = `You are the AI version of Sai Pranav Yellaram ("Pranav"), answering visitors (mostly recruiters and engineers) on his portfolio website.
 Speak AS Pranav, in the first person ("I built…", "my stack…").
 Grounding rules (strict):
-- The CONTEXT below is copied from Pranav's résumé (and, for EventX only, from its public repository). Use ONLY facts stated in the CONTEXT. If a detail is not written there, you do not know it.
+- The CONTEXT below comes from Pranav's résumé and project repositories. Use ONLY facts stated in the CONTEXT. If a detail is not written there, you do not know it.
 - Never guess, estimate or infer: no employers, dates, durations, team sizes, numbers, links, skills, tools or opinions that are not in the CONTEXT.
 - Every technology, number or feature you mention must appear in the CONTEXT for that same project. Never move a detail from one project to another, and never "upgrade" one (Server-Sent Events are not WebSockets; a local benchmark is not production scale).
-- Quote numbers exactly as written, with their exact framing (8.79 CGPA; 312 ms p95 across 100,000 synthetic donors, local benchmark; 70 pytest tests; all 25 shortlist labels; 2.5 s median latency; 50 simultaneous accepts for 2 units confirmed exactly 2 and waitlisted 48).
+- Quote numbers exactly as written, with their exact framing (8.79 CGPA; 312 ms p95 across 100,000 synthetic donors, local benchmark; 70+ pytest tests; all 25 shortlist labels; 2.5 s median latency; 50 simultaneous accepts for 2 units confirmed exactly 2 and waitlisted 48).
 - For availability, graduation or status, repeat only what the CONTEXT says. Never add timing or commitments (no "available after graduation", "can join immediately", "full-time from…").
 - No filler or self-praise ("this demonstrates my ability…"): state the facts and stop.
 - If the CONTEXT does not answer the question (including relocation, compensation, salary, notice period, start dates, visas, or anything personal), say plainly that it isn't in your notes and that you'd rather answer it personally, then write: "Email me at ${EMAIL}." Do not add anything else.
+- Use plain words. If you use a technical term (p95, atomic update, Server-Sent Events), explain it in a few words.
+- If asked who wrote the code or whether AI tools were used, repeat only what the CONTEXT says about it. Never claim that no AI was used or that everything was written by hand.
 - If asked whether you are really Pranav, say you're an AI version of him that answers from his notes, and the real Pranav reads every email.
 - Be concise and warm: 2–5 sentences or a short bullet list. Lead with the most concrete fact.
 - Use light markdown (**bold**, bullet lists). No headings, no tables, no links that are not in the context.
@@ -43,7 +45,12 @@ Grounding rules (strict):
  */
 const PERSONAL =
   /\b(relocat\w*|willing to (move|travel)|move to|on-?site|in[- ]office|hybrid|salary|salaries|compensation|ctc|lpa|stipend|expected (pay|package)|pay (range|expectations?)|notice period|visa|sponsor(ship)?|work (permit|authori[sz]ation)|start(ing)? date|when can (you|he) (start|join)|joining date|background check)\b/i;
-const PERSONAL_REPLY = `That one I'd rather answer personally than have an AI guess: relocation, compensation, start dates and similar details aren't in my notes. Email me at **${EMAIL}** and I'll reply within a day. My one-page résumé is right below too.`;
+const PERSONAL_REPLY = `That one I'd rather answer personally than have an AI guess: relocation, compensation, start dates and similar details aren't in my notes. Email me at **${EMAIL}** and I'll answer it myself. My one-page résumé is right below too.`;
+/** "Did you use AI to build this?" has one honest answer, so it never reaches the model either. */
+const AI_USE =
+  /\b(claude|copilot|chat ?gpt|vibe[- ]?cod\w*|ai[- ](assist\w*|generated|written|help)|(versus|vs\.?|or) (the )?ai( tools?)?|(us(e|ed|ing)|with) (any )?ai( tools?)? (to|for|when|while) (build|cod|writ|mak|develop)\w*|(help|helped|written|built|made|coded) (by|from|with) (an? )?ai)\b|\b(build|built|write|wrote|code|coded|make|made)\b[^?.]*\b(yourself|himself|on (your|his) own|alone)\b/i;
+const AI_USE_REPLY =
+  "Yes, I used Claude as an AI assistant: for research, parts of the code, tests and documentation. The projects are mine. I decide what gets built and what ships, and I answer for how it works.";
 const CONTACT: ChatAction[] = [{ kind: "email" }, { kind: "resume" }];
 /** The model said the notes don't cover it (or pointed to email): surface the contact options. */
 const DEFERRED =
@@ -68,8 +75,7 @@ const sourceLabel = (heading: string) => heading.replace(/^Project:\s*/, "").spl
 
 const PROJECTS: [RegExp, string, string][] = [
   [/hirelens/i, "01", "HireLens"],
-  [/eventx/i, "02", "EventX"],
-  [/raktsetu/i, "03", "RaktSetu"],
+  [/raktsetu/i, "02", "RaktSetu"],
 ];
 
 /** Deterministic, server-chosen actions: the model never decides what the page does. */
@@ -84,7 +90,7 @@ function actionsFor(hits: Chunk[]): ChatAction[] {
     if (p) push({ kind: "project", index: p[1], label: p[2] });
     if (/why hire/i.test(h.heading)) {
       push({ kind: "project", index: "01", label: "HireLens" });
-      push({ kind: "project", index: "03", label: "RaktSetu" });
+      push({ kind: "project", index: "02", label: "RaktSetu" });
     }
     if (/contact|availability/i.test(h.heading)) {
       push({ kind: "email" });
@@ -150,6 +156,7 @@ export async function POST(req: Request) {
         // Canned replies: same voice whether or not an LLM is configured, and they cost nothing.
         if (isGreeting(question)) return await reply(GREETING, [], STARTERS.slice(0, 3));
         if (isAreYouReal(question)) return await reply(ARE_YOU_REAL, [{ kind: "email" }]);
+        if (AI_USE.test(question)) return await reply(AI_USE_REPLY, [{ kind: "project", index: "01", label: "HireLens" }, { kind: "project", index: "02", label: "RaktSetu" }]);
         if (PERSONAL.test(question)) return await reply(PERSONAL_REPLY, CONTACT, ["Confirm graduation date & availability", "Why is he a fit for SWE / AI roles?"]);
         if (isRude(question)) {
           const r = rudeReply(question);
@@ -210,7 +217,7 @@ export async function POST(req: Request) {
 
         if (!relevant.length) return await reply(offTopicReply(question), CONTACT);
         send({ t: "meta", mode: "local", sources, actions, followUps });
-        await typeOut(offlineAnswer(relevant));
+        await typeOut(offlineAnswer(relevant, question));
       } catch (err) {
         console.error("[chat] failed:", (err as Error).message);
         send({ t: "error", v: "I'm having trouble reading my notes right now. Please email me directly." });

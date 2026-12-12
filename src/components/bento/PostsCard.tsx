@@ -8,7 +8,7 @@ export default function PostsCard() {
   const latest = [...posts].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
   return (
     <SpotCard className="flex flex-col gap-4 p-5 md:col-span-2">
-      <Kicker right={`${String(posts.length).padStart(2, "0")} posts`}>Latest writing</Kicker>
+      <Kicker right={`${String(posts.length).padStart(2, "0")} ${posts.length === 1 ? "post" : "posts"}`}>Latest writing</Kicker>
       <ul className="flex flex-col">
         {latest.map((p) => (
           <li key={p.slug} className="border-t border-[color-mix(in_srgb,var(--ctp-text)_10%,transparent)] first:border-t-0">

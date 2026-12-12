@@ -280,7 +280,7 @@ export function drawMonitor(ctx: CanvasRenderingContext2D, p: Palette, accent: s
 const TERMINAL_SCRIPT: { cmd: string; out: string[] }[] = [
   { cmd: "whoami", out: ["pranav — backend & applied-AI engineer"] },
   { cmd: "cat stack.txt", out: Object.entries(techStack).map(([label, items]) => `${label.split(" ")[0].padEnd(10)} ${items.slice(0, 4).join(" · ")}`) },
-  { cmd: "pytest -q hirelens/", out: ["......................................  [100%]", "70 passed"] },
+  { cmd: "pytest -q hirelens/", out: ["......................................  [100%]", "all tests passed"] },
 ];
 
 /** Total characters typed per loop, used to drive the typing animation. */

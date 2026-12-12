@@ -10,9 +10,8 @@ The site is built so a recruiter gets the essentials in the first screen — rol
 
 | Project | What it is | Live | Stack |
 | --- | --- | --- | --- |
-| [HireLens](https://github.com/saipranav-2805/hirelens) | Explainable LLM resume screener: strict Pydantic schemas, decision computed in code, blind mode, 25/25 benchmark labels, 70 pytest tests in CI | [demo](https://smart-resume-screener-1-363b.onrender.com) | Python, FastAPI, Gemini API, Pydantic, SQLite |
-| [EventX](https://github.com/saipranav-2805/eventX) | Event platform: 22 REST endpoints, JWT/bcrypt auth, Razorpay HMAC signature checks, pdf-lib certificates | [demo](https://event-x-lime.vercel.app) | React, Node.js, Express, MongoDB |
-| [RaktSetu](https://github.com/saipranav-2805/Rakt-Setu) | Emergency blood-donor matching: 2dsphere geo search (312 ms p95 over 100,000 synthetic donors), live updates over SSE, atomic booking | [demo](https://raktsetu-pranav.vercel.app) | TypeScript, React, Node.js, Express, MongoDB |
+| [HireLens](https://github.com/saipranav-2805/hirelens) | AI resume screener that explains its score. Model replies are checked with Pydantic, code makes the final decision, and blind mode hides who the candidate is | [demo](https://smart-resume-screener-1-363b.onrender.com) | Python, FastAPI, Gemini API, Pydantic, SQLite |
+| [RaktSetu](https://github.com/saipranav-2805/Rakt-Setu) | Emergency blood-donor matching that emails nearby donors first, updates live, and never confirms more donors than needed. Demo donors are simulated | [demo](https://raktsetu-pranav.vercel.app) | TypeScript, React, Node.js, Express, MongoDB |
 
 The demo backends run on Render's free tier. The site pings their health URLs quietly when a visitor lands, and each project card shows "Waking backend (~20–30s)…" until they answer.
 
@@ -58,6 +57,8 @@ src/
   lib/            Catppuccin theme builder, Abacus client, assistant persona
 ```
 
----
+## Credits
+
+Designed, owned and maintained by Sai Pranav Yellaram. [Claude](https://claude.com) was used as an AI assistant for research, parts of the code, testing and documentation.
 
 Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright).

@@ -7,6 +7,8 @@ import { introStarted, startIntro } from "@/lib/intro";
 
 const useIso = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
+const SEEN = "greeted";
+
 /** "Hello" around the world, Apple-style: the languages I speak first, then a tour, then home again. */
 const GREETINGS: { w: string; lang: string }[] = [
   { w: "Hello", lang: "en" },
@@ -16,14 +18,7 @@ const GREETINGS: { w: string; lang: string }[] = [
   { w: "வணக்கம்", lang: "ta" },
   { w: "Hola", lang: "es" },
   { w: "Bonjour", lang: "fr" },
-  { w: "Ciao", lang: "it" },
-  { w: "Olá", lang: "pt" },
-  { w: "Hallo", lang: "de" },
   { w: "こんにちは", lang: "ja" },
-  { w: "안녕하세요", lang: "ko" },
-  { w: "你好", lang: "zh" },
-  { w: "مرحبا", lang: "ar" },
-  { w: "Привет", lang: "ru" },
   { w: "Hello", lang: "en" },
 ];
 
@@ -42,7 +37,7 @@ function pageReady(cap = 3500) {
 }
 
 /**
- * Gateway on every full page load: greetings cycle in the middle, a percentage counts up bottom-right,
+ * Gateway on the first page load of a visit: greetings cycle in the middle, a percentage counts up bottom-right,
  * and a colour bar fills along the bottom. Then the curtain lifts with a curved edge and the intro starts.
  */
 export default function Preloader() {
@@ -56,13 +51,15 @@ export default function Preloader() {
   const inner = useRef<HTMLDivElement>(null);
 
   useIso(() => {
-    // Arrived back through the 3D-room portal, or a client-side navigation after the intro already ran.
-    if (arrive() || introStarted()) {
+    // Already greeted this visit, back through the 3D-room portal, or a client-side navigation.
+    const seen = sessionStorage.getItem(SEEN) === "1";
+    if (arrive() || introStarted() || seen) {
       setDone(true);
-      const t = window.setTimeout(startIntro, introStarted() ? 0 : 850);
+      const t = window.setTimeout(startIntro, introStarted() || seen ? 0 : 850);
       return () => window.clearTimeout(t);
     }
 
+    sessionStorage.setItem(SEEN, "1");
     const html = document.documentElement;
     html.classList.add("is-loading");
     window.scrollTo(0, 0);
@@ -88,10 +85,10 @@ export default function Preloader() {
       if (!live) return;
       tl = gsap
         .timeline({ onComplete: () => setDone(true) })
-        .to(p, { v: 100, duration: 0.35, ease: "power2.out", onUpdate: render })
-        .to(inner.current, { autoAlpha: 0, y: -24, duration: 0.35, ease: "power2.in" }, "+=0.12")
-        .to(root.current, { yPercent: -100, duration: 0.95, ease: "power3.inOut" }, "-=0.05")
-        .to(curve.current, { attr: { d: "M0 0 L100 0 Q50 0 0 0 Z" }, duration: 0.95, ease: "power3.inOut" }, "<")
+        .to(p, { v: 100, duration: 0.2, ease: "power2.out", onUpdate: render })
+        .to(inner.current, { autoAlpha: 0, y: -24, duration: 0.25, ease: "power2.in" }, "+=0.05")
+        .to(root.current, { yPercent: -100, duration: 0.8, ease: "power3.inOut" }, "-=0.05")
+        .to(curve.current, { attr: { d: "M0 0 L100 0 Q50 0 0 0 Z" }, duration: 0.8, ease: "power3.inOut" }, "<")
         .call(startIntro, undefined, "<0.4");
     };
 
@@ -110,8 +107,8 @@ export default function Preloader() {
         });
       });
     } else {
-      // Count to 92 over ~2.2s while the greetings run, then wait for the page before finishing.
-      tl = gsap.timeline().to(p, { v: 92, duration: 2.2, ease: "power1.inOut", onUpdate: render });
+      // Count to 92 over ~1.1s while the greetings run, then wait for the page before finishing.
+      tl = gsap.timeline().to(p, { v: 92, duration: 1.1, ease: "power1.inOut", onUpdate: render });
       Promise.all([ready, new Promise((r) => tl!.eventCallback("onComplete", r))]).then(exit);
     }
 

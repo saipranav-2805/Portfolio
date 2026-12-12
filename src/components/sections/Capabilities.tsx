@@ -17,8 +17,8 @@ const CAPTION: Record<SceneName, string> = {
 const TOOLS: Record<string, string[]> = {
   server: ["Node.js", "Express.js", "FastAPI", "MongoDB"],
   brain: ["Gemini API", "Pydantic", "Structured Outputs", "LLM Evaluation"],
-  layout: ["React", "TypeScript", "Server-Sent Events", "JWT"],
-  cpu: ["pytest", "Vitest", "GitHub Actions (CI)", "Docker"],
+  layout: ["React", "TypeScript", "Server-Sent Events", "REST APIs"],
+  cpu: ["pytest", "Vitest", "GitHub Actions (CI)"],
 };
 
 function Card({ i, title, description, icon }: { i: number; title: string; description: string; icon: string }) {

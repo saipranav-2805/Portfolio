@@ -45,3 +45,7 @@ next-env.d.ts
 
 # old UI kept locally for reference only
 /legacy/
+
+# private notes
+CHECKLIST.md
+RESUME_DRAFT.md

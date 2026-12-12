@@ -1,5 +1,5 @@
 import "server-only";
-import type { Chunk } from "@/lib/retrieval";
+import { tokenize, type Chunk } from "@/lib/retrieval";
 import type { ChatAction } from "@/lib/chat-protocol";
 
 /* ── first-person voice ──────────────────────────────────────────────────
@@ -49,8 +49,16 @@ function firstSentence(prose: string) {
   return (m ? m[0] : prose).trim();
 }
 
-/** One-line lead (rendered as an editorial pull-quote) + the top three points of the best section. */
-export function offlineAnswer(chunks: Chunk[]) {
+/** Points that share words with the question come first; ties keep the order they have in the notes. */
+function byRelevance(bullets: string[], question: string) {
+  const stem = (t: string) => t.replace(/(ing|s)$/, "");
+  const asked = new Set(tokenize(question).map(stem));
+  const score = (b: string) => new Set(tokenize(b).map(stem).filter((t) => asked.has(t))).size;
+  return bullets.map((b, i) => ({ b, i, s: score(b) })).sort((x, y) => y.s - x.s || x.i - y.i).map((x) => x.b);
+}
+
+/** One-line lead (rendered as an editorial pull-quote) + the three points of the best section that fit the question. */
+export function offlineAnswer(chunks: Chunk[], question: string) {
   const c = chunks[0];
   const lines = c.body
     .split("\n")
@@ -61,7 +69,7 @@ export function offlineAnswer(chunks: Chunk[]) {
 
   const lead = prose ? firstSentence(prose) : (INTRO.find(([re]) => re.test(c.heading))?.[1] ?? "Here's the short version:");
   const parts = [lead];
-  if (bullets.length) parts.push(bullets.slice(0, 3).map((b) => `- ${b}`).join("\n"));
+  if (bullets.length) parts.push(byRelevance(bullets, question).slice(0, 3).map((b) => `- ${b}`).join("\n"));
   else {
     const rest = prose.slice(lead.length).trim();
     if (rest) parts.push(rest.split(/(?<=[.!?])\s+/).slice(0, 2).join(" "));
@@ -114,8 +122,8 @@ const RUDE: { text: string; actions: ChatAction[] }[] = [
     actions: [{ kind: "project", index: "01", label: "HireLens" }, { kind: "resume" }],
   },
   {
-    text: "I'll let the work answer that one: **50 simultaneous accepts for 2 units, exactly 2 confirmed** in RaktSetu, and **70 pytest tests** guarding HireLens in CI. Want the details?",
-    actions: [{ kind: "project", index: "03", label: "RaktSetu" }, { kind: "project", index: "01", label: "HireLens" }],
+    text: "I'll let the work answer that one: **50 simultaneous accepts for 2 units, exactly 2 confirmed** in RaktSetu, and **70+ pytest tests** guarding HireLens in CI. Want the details?",
+    actions: [{ kind: "project", index: "02", label: "RaktSetu" }, { kind: "project", index: "01", label: "HireLens" }],
   },
 ];
 
@@ -136,7 +144,7 @@ const FOLLOW_UPS: [RegExp, string[]][] = [
   [/^why hire/i, ["Walk through HireLens's architecture", "How fast is the donor search?"]],
   [/hirelens/i, ["How does HireLens's blind mode work?", "What did the benchmark catch?"]],
   [/raktsetu/i, ["How do you stop over-booking donors?", "How fast is the donor search?"]],
-  [/eventx/i, ["How does EventX verify payments?", "Summarize Sai's backend & AI stack"]],
+  [/ai tools/i, ["Walk through HireLens's architecture", "How do you stop over-booking donors?"]],
   [/certifications/i, ["Confirm graduation date & availability", "Summarize Sai's backend & AI stack"]],
   [/contact/i, ["Why is he a fit for SWE / AI roles?", "Where are you based?"]],
   [/location/i, ["Confirm graduation date & availability", "Why is he a fit for SWE / AI roles?"]],

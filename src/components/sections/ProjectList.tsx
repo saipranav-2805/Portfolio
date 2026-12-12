@@ -151,7 +151,7 @@ function Row({ p, open, onToggle, onHover }: { p: Project; open: boolean; onTogg
                 </div>
               </div>
               <figure className={`flex flex-col gap-3 self-start rounded-[22px] border p-6 ${hair} bg-[color-mix(in_srgb,var(--ctp-mantle)_70%,transparent)]`}>
-                <span className="font-mono text-[10.5px] uppercase tracking-[0.22em] text-accent">03 · Verified metric</span>
+                <span className="font-mono text-[10.5px] uppercase tracking-[0.22em] text-accent">03 · Measured result</span>
                 <span className="font-display text-[clamp(2.6rem,4.4vw,4rem)] italic leading-[0.9] tracking-[-0.03em] text-ctp-text">{p.proof.value}</span>
                 <figcaption className="flex flex-col gap-2">
                   <span className="text-[15px] leading-snug text-ctp-text">{p.proof.label}</span>

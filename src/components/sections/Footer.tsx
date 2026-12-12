@@ -208,7 +208,7 @@ export default function Footer() {
             </nav>
 
             <div className="flex flex-col">
-              <ArrowRow title="Contact me" sub="Say hello — I reply within a day" href={BOOKING_URL} />
+              <ArrowRow title="Contact me" sub="Say hello by email" href={BOOKING_URL} />
               <ArrowRow
                 title="Ask my AI"
                 sub="It knows my projects and stack"
@@ -242,7 +242,7 @@ export default function Footer() {
       {/* bottom line */}
       <div className="flex flex-col gap-3 px-[var(--gutter)] py-6 text-[14px] text-ctp-subtext1 sm:flex-row sm:items-center sm:justify-between">
         <span>
-          <span className="font-semibold text-ctp-text">{profile.wordmark}</span> ©{profile.copyrightYear} · Built with Next.js, GSAP &amp; Three.js
+          <span className="font-semibold text-ctp-text">{profile.wordmark}</span> ©{profile.copyrightYear} · Built with Next.js, GSAP &amp; Three.js, with Claude as AI assistant
         </span>
         <span className="flex items-center gap-4">
           <span className="tabular-nums">

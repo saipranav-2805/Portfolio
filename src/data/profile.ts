@@ -22,9 +22,9 @@ export const profile = {
   headline: "Backend Engineer • Full-Stack Developer • Applied AI Systems",
   // Hero statement. Words wrapped in *asterisks* render in the italic display face.
   heroStatement:
-    "I build *backend-heavy* products — real-time platforms, LLM pipelines with strict schemas, and the tests that keep them *honest*.",
+    "I build web apps with a strong *backend*: live-updating platforms, AI tools that explain their answers, and tests that keep them *honest*.",
   shortBio:
-    "Final-year CS undergrad who builds and ships backend-heavy products: real-time platforms, LLM pipelines with strict schemas, and the tests that keep them honest.",
+    "Final-year CS undergrad who builds web apps with a strong backend: live-updating platforms, AI tools that explain their answers, and tests that keep them honest.",
   location: {
     city: "Vadodara",
     region: "Gujarat, India",
@@ -34,7 +34,7 @@ export const profile = {
     tzLabel: "IST",
   },
   availability:
-    "Open to software engineering and AI engineering roles and internships. I usually reply within a day.",
+    "Open to software engineering and AI engineering roles and internships. Email is the best way to reach me.",
   education: {
     school: "VIT-AP University (Vellore Institute of Technology, Amaravati)",
     degree: "B.Tech in Computer Science & Engineering",
@@ -63,37 +63,37 @@ export const socials = [
   { label: "Resume", href: RESUME_URL },
 ] as const;
 
-/** Mirrors the "Technical Skills" block of public/resume.pdf, so the site and the PDF never disagree. */
+/** Mirrors the "Technical Skills" block of the résumé. Only list what the projects really use. */
 export const techStack = {
   Languages: ["Java", "Python", "TypeScript", "JavaScript", "SQL"],
   "Backend & Web": ["Node.js", "Express.js", "FastAPI", "REST APIs", "React", "Server-Sent Events", "JWT"],
   AI: ["Gemini API", "Prompt Engineering", "Structured Outputs", "LLM Evaluation", "Pydantic"],
-  "Databases & Tools": ["MongoDB", "SQLite", "Git", "GitHub Actions (CI)", "Docker", "pytest", "Vitest"],
+  "Databases & Tools": ["MongoDB", "SQLite", "Git", "GitHub Actions (CI)", "pytest", "Vitest"],
 } as const;
 
 export const capabilities = [
   {
     title: "Backend & API Engineering",
     description:
-      "REST APIs in Node.js/Express and FastAPI: JWT auth, rate limiting, signature-verified idempotent webhooks, and MongoDB geospatial queries.",
+      "REST APIs in Node.js/Express and FastAPI, with email-code sign-in, rate limiting, and MongoDB queries that find the nearest donors.",
     icon: "server",
   },
   {
     title: "Applied AI Systems",
     description:
-      "LLM features you can trust: schema-validated structured outputs with Pydantic, decisions computed in code, and personal data removed before any model call.",
+      "AI features with guard rails: every model reply is checked against a fixed format, the final decision is made in code, and names and contact details can be hidden first.",
     icon: "brain",
   },
   {
     title: "Full-Stack Web Apps",
     description:
-      "React and TypeScript front ends on Express and MongoDB, with live updates streamed over Server-Sent Events.",
+      "React and TypeScript front ends on Express and MongoDB, with pages that update live without a refresh.",
     icon: "layout",
   },
   {
     title: "Testing & Evaluation",
     description:
-      "70 pytest tests and a Vitest suite running in GitHub Actions, plus benchmarks that measure latency, cost and model bias.",
+      "Automated tests that run on every push (pytest and Vitest in GitHub Actions), plus small benchmarks for speed, cost and fairness.",
     icon: "cpu",
   },
 ] as const;
@@ -126,20 +126,20 @@ export const projects: Project[] = [
     summary:
       "Scores a resume against a job description and explains the matched skills, missing skills and shortlist decision.",
     problem: "An LLM shortlist is useless to a recruiter if it can't explain itself, or if it can be swayed by who the candidate is.",
-    decision: "Strict Pydantic schemas + blind screening",
+    decision: "The AI scores, but code makes the final call",
     architecture:
-      "FastAPI service calling the Gemini API. Model output must validate against a strict Pydantic JSON schema, and the shortlist decision is computed in code, not by the model. Blind mode removes name and contact details before any model call.",
+      "A FastAPI service reads the resume, asks the Gemini API to pull out the details and score them, and checks every reply against a fixed format with Pydantic. Code, not the model, decides the shortlist from the score. Blind mode removes name and contact details before anything is sent to the model.",
     proof: {
       value: "25/25",
-      label: "shortlist labels matched in a synthetic benchmark",
-      detail: "2.5 s median latency · about $1.70 per 1,000 resumes · 70 pytest tests in CI",
+      label: "shortlist labels matched in a small synthetic benchmark",
+      detail: "2.5 s median latency · about $1.70 per 1,000 resumes · 70+ pytest tests in CI",
       source: "HireLens benchmark",
     },
     highlights: [
-      "Schema-validated model output; the final decision is computed in code",
+      "Every model reply is checked against a fixed format; the final decision is made in code",
       "Blind mode removes name and contact details before any model call",
       "Matched all 25 shortlist labels in a synthetic benchmark at 2.5 s median latency and about $1.70 per 1,000 resumes",
-      "The benchmark caught a bias against overqualified candidates, fixed in the prompt; 70 pytest tests run in CI",
+      "The benchmark caught a bias against overqualified candidates, fixed in the prompt; 70+ pytest tests run in CI",
     ],
     stack: ["Python", "FastAPI", "Gemini API", "Pydantic", "SQLite", "pytest"],
     links: [
@@ -150,54 +150,25 @@ export const projects: Project[] = [
   },
   {
     index: "02",
-    metric: { value: "22", label: "REST endpoints" },
-    title: "EventX",
-    tagline: "Full-stack event management platform",
-    summary:
-      "Event platform covering sign-up, registration, Razorpay payments, attendance and certificates, on a React front end and an Express API.",
-    problem: "A paid event needs accounts, payments, attendance and certificates, and nobody should get a seat on a payment that can't be verified.",
-    decision: "JWT/bcrypt auth + Razorpay signature checks + pdf-lib certificates",
-    architecture:
-      "Express 5 REST API on MongoDB with JWT auth and bcrypt password hashing. Razorpay orders are created server-side and every payment is checked with an HMAC-SHA256 signature before it's accepted. pdf-lib generates each attendee's certificate, with a public endpoint to verify it.",
-    proof: {
-      value: "22",
-      label: "REST endpoints across events, registrations, payments and certificates",
-      detail: "HMAC-SHA256 payment verification · pdf-lib certificates and invoices · public certificate check",
-      source: "EventX repository",
-    },
-    highlights: [
-      "JWT auth with bcrypt password hashing and express-validator input checks",
-      "Razorpay order creation plus HMAC-SHA256 signature verification for paid registrations",
-      "pdf-lib certificates and invoices, with a public certificate-verification endpoint",
-    ],
-    stack: ["React", "Node.js", "Express", "MongoDB", "JWT", "Razorpay", "pdf-lib"],
-    links: [
-      { label: "Live demo", href: "https://event-x-lime.vercel.app" },
-      { label: "GitHub", href: "https://github.com/saipranav-2805/eventX" },
-    ],
-    wake: "https://eventx-v1vo.onrender.com/",
-  },
-  {
-    index: "03",
-    metric: { value: "312 ms", label: "p95 · 100k donors" },
+    metric: { value: "312 ms", label: "search · 100k test donors" },
     title: "RaktSetu — Emergency Blood Donor Matching",
     tagline: "Emergency blood-donor matching",
     summary:
-      "Alerts compatible donors in widening waves (5 to 50 km) and shows acceptances to the requester live over Server-Sent Events.",
+      "Emails compatible donors nearby first, widens the search from 5 to 50 km, and shows the requester who accepted, live.",
     problem: "In an emergency, compatible donors nearby have to be found in seconds, and no request should confirm more donors than the units it needs.",
-    decision: "2dsphere geospatial index + atomic MongoDB updates",
+    decision: "One database update books a donor, so a request can't be overfilled",
     architecture:
-      "MongoDB 2dsphere index with $geoNear queries finds nearby eligible donors and ranks them on 5 factors. Alerts go out in widening waves from 5 to 50 km, acceptances stream to the requester over Server-Sent Events, and atomic MongoDB updates stop over-booking.",
+      "An Express API asks MongoDB for eligible donors near the hospital and ranks them on 5 factors. Email alerts go out in circles that widen from 5 to 50 km. Each acceptance is a single atomic MongoDB update, so extra donors go to a waitlist, and the requester's page updates live over Server-Sent Events. The public demo uses simulated donors.",
     proof: {
       value: "312 ms",
-      label: "p95 geo search across 100,000 synthetic donors",
-      detail: "local benchmark · 50 simultaneous accepts for 2 units → exactly 2 confirmed, 48 waitlisted",
+      label: "to find nearby donors among 100,000 synthetic ones",
+      detail: "95 of 100 searches were at least this fast (p95, local benchmark) · 50 people accepting at once for 2 units → exactly 2 confirmed, 48 waitlisted",
       source: "RaktSetu benchmark",
     },
     highlights: [
-      "Geospatial donor search: 312 ms p95 across 100,000 synthetic donors (local benchmark), ranked on 5 factors",
+      "Finds nearby donors among 100,000 synthetic ones in 312 ms p95 (local benchmark) and ranks them on 5 factors",
       "50 simultaneous accepts for 2 units confirmed exactly 2 and waitlisted 48 (atomic MongoDB updates)",
-      "WhatsApp OTP login, rate limiting, and signature-verified, idempotent webhooks",
+      "Sign-in with a one-time code sent by email, plus rate limiting",
       "Tested with Vitest in a GitHub Actions pipeline",
     ],
     stack: ["TypeScript", "React", "Node.js", "Express", "MongoDB", "SSE", "Vitest", "GitHub Actions"],
@@ -220,14 +191,14 @@ export const snapshot = {
   status: "Open to SWE / AI engineering roles & internships",
   now: [
     { k: "Now", v: "Final-year B.Tech CSE · VIT-AP" },
-    { k: "Focus", v: "Backend · LLM pipelines · real-time systems" },
-    { k: "Shipped", v: "HireLens · RaktSetu · EventX" },
+    { k: "Focus", v: "Backend · full-stack web · applied AI" },
+    { k: "Shipped", v: "HireLens · RaktSetu" },
   ],
   stats: [
     { value: 8.79, decimals: 2, suffix: "", label: "CGPA / 10", note: "B.Tech CSE · VIT-AP" },
-    { value: 312, decimals: 0, suffix: "ms", label: "p95 geo search", note: "100k synthetic donors · RaktSetu" },
+    { value: 312, decimals: 0, suffix: "ms", label: "donor search", note: "100k synthetic donors · p95 · RaktSetu" },
     { value: 25, decimals: 0, suffix: "/25", label: "benchmark labels matched", note: "HireLens · synthetic benchmark" },
-    { value: 70, decimals: 0, suffix: "", label: "pytest tests in CI", note: "HireLens" },
+    { value: 70, decimals: 0, suffix: "+", label: "automated tests", note: "HireLens" },
   ],
-  flagship: ["01", "03", "02"], // project indexes, in display order
+  flagship: ["01", "02"], // project indexes, in display order
 } as const;

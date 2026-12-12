@@ -1,9 +1,8 @@
 # Sai Pranav Yellaram — Knowledge Base
 
 <!-- The chatbot answers ONLY from this file. Each "##" section is one retrievable chunk.
-     Every fact is copied from public/resume.pdf ("Source: résumé") or, for EventX (which is not on the
-     résumé), from the public EventX repository ("Source: EventX repository"). If the résumé changes,
-     change this file to match it word for word. "keywords:" lines only help the local retriever. -->
+     Facts come from the résumé and from the two project repositories. If a project or the résumé
+     changes, change this file to match. "keywords:" lines only help the local retriever. -->
 
 ## About Sai Pranav
 keywords: who, about, summary, introduction, background, yourself, bio, overview, sai, pranav
@@ -18,47 +17,45 @@ Source: résumé.
 - Coursework: Data Structures and Algorithms, Object-Oriented Programming, Operating Systems, Database Management Systems, Computer Networks, System Design Fundamentals.
 
 ## Tech Stack and Skills
-keywords: stack, tech, skills, languages, tools, technologies, frameworks, summarize, summary, java, python, typescript, javascript, sql, react, node, express, fastapi, rest, sse, jwt, gemini, prompt, pydantic, structured, evaluation, mongodb, sqlite, git, actions, docker, pytest, vitest, backend, ai
+keywords: stack, tech, skills, languages, tools, technologies, frameworks, summarize, summary, java, python, typescript, javascript, sql, react, node, express, fastapi, rest, sse, jwt, gemini, prompt, pydantic, structured, evaluation, mongodb, sqlite, git, actions, pytest, vitest, backend, ai
 Source: résumé (Technical Skills).
 - Languages: Java, Python, TypeScript, JavaScript, SQL.
 - Backend and web: Node.js, Express.js, FastAPI, REST APIs, React, Server-Sent Events, JWT.
 - AI: Gemini API, prompt engineering, structured outputs, LLM evaluation, Pydantic.
-- Databases and tools: MongoDB, SQLite, Git, GitHub Actions (CI), Docker, pytest, Vitest.
+- Databases and tools: MongoDB, SQLite, Git, GitHub Actions (CI), pytest, Vitest.
 
 ## Why Hire Me: Fit for SWE and AI Roles
 keywords: hire, why, should, fit, swe, software, engineer, engineering, ai, role, roles, strengths, strongest, value, recruit, choose, good, candidate
 Source: résumé.
 Why Pranav fits a software engineering or applied-AI role, in his own facts:
-- HireLens (Python, FastAPI, Google Gemini API, Pydantic, SQLite): schema-validated model output with the final decision computed in code, blind mode that removes name and contact details before any model call, all 25 shortlist labels matched in a synthetic benchmark at 2.5 s median latency, and 70 pytest tests run in CI.
+- HireLens (Python, FastAPI, Google Gemini API, Pydantic, SQLite): schema-validated model output with the final decision computed in code, blind mode that removes name and contact details before any model call, all 25 shortlist labels matched in a synthetic benchmark at 2.5 s median latency, and 70+ pytest tests run in CI.
 - RaktSetu (TypeScript, React, Node.js, Express.js, MongoDB): atomic MongoDB updates (50 simultaneous accepts for 2 units confirmed exactly 2 and waitlisted 48), geospatial donor search at 312 ms p95 across 100,000 synthetic donors (local benchmark), and live updates over Server-Sent Events.
-- He tests what he ships (pytest, Vitest, GitHub Actions) and has solved 250+ data structures and algorithms problems on LeetCode.
+- He tests what he ships (pytest, Vitest, GitHub Actions), and he has solved 250+ data structures and algorithms problems on LeetCode.
 
 ## Project: HireLens — Explainable AI Resume Screener
 keywords: hirelens, resume, screener, screening, architecture, walk, through, design, llm, ai, fastapi, pydantic, schema, pii, redaction, blind, gemini, benchmark, pytest, candidate, bias
 Source: résumé.
 HireLens is an explainable AI resume screener built with Python, FastAPI, the Google Gemini API, Pydantic and SQLite. It has a live demo (hosted on Render) and its code is on GitHub (github.com/saipranav-2805/hirelens).
 - Built and deployed an LLM application that scores a resume against a job description and explains the matched skills, missing skills and shortlist decision.
-- Architecture: a FastAPI service calls the Gemini API; the model's output must validate against a strict Pydantic schema, and the final shortlist decision is computed in code, not by the model. Blind mode removes name and contact details before any model call.
+- Architecture: a FastAPI service calls the Gemini API; every reply from the model is checked against a fixed format with Pydantic, and the final shortlist decision is made in code from the score, not by the model. Blind mode removes name and contact details before any model call.
 - Matched all 25 shortlist labels in a synthetic benchmark, at 2.5 s median latency and about $1.70 per 1,000 resumes.
-- Used the benchmark to catch a bias against overqualified candidates and fixed the prompt; the code is covered by 70 pytest tests run in CI.
+- Used the benchmark to catch a bias against overqualified candidates and fixed the prompt; the code is covered by 70+ pytest tests run in CI.
+- Limits: the benchmark is small and uses made-up resumes, and the prompt was tuned on the same cases, so it is a sanity check rather than proof of accuracy on real hiring.
 
 ## Project: RaktSetu — Emergency Blood Donor Matching
-keywords: raktsetu, rakt, setu, blood, donor, emergency, matching, architecture, sse, server-sent, geospatial, 2dsphere, geonear, mongodb, realtime, real-time, overbooking, atomic, vitest, otp, webhooks
+keywords: raktsetu, rakt, setu, blood, donor, emergency, matching, architecture, sse, server-sent, geospatial, 2dsphere, geonear, mongodb, realtime, real-time, overbooking, atomic, vitest, otp, login, sign-in, email, simulated, security, donors, real, fake, whatsapp, sms, wave, units
 Source: résumé.
 RaktSetu is an emergency blood donor matching platform built with TypeScript, React, Node.js, Express.js and MongoDB. It is live at raktsetu-pranav.vercel.app and its code is on GitHub (github.com/saipranav-2805/Rakt-Setu).
-- Built and deployed a full-stack platform that alerts compatible donors in widening waves (5 to 50 km) and shows acceptances to the requester live over Server-Sent Events.
+- Built and deployed a full-stack platform that emails compatible donors in widening circles (5 to 50 km) and shows acceptances to the requester live over Server-Sent Events.
 - Prevented over-booking with atomic MongoDB updates: 50 simultaneous accepts for 2 units confirmed exactly 2 and waitlisted 48.
-- Searched nearby eligible donors with MongoDB geospatial queries (a 2dsphere index with $geoNear; 312 ms p95 across 100,000 synthetic donors, local benchmark) and ranked them on 5 factors.
-- Secured the system with WhatsApp OTP login, rate limiting and signature-verified, idempotent webhooks, tested with Vitest in a GitHub Actions pipeline.
+- Searched nearby eligible donors with MongoDB geospatial queries (a 2dsphere index with $geoNear; 312 ms p95 across 100,000 synthetic donors in a local benchmark, meaning 95 out of 100 searches finished within 312 ms) and ranked them on 5 factors.
+- Sign-in (login) uses a six-digit one-time code sent by email, with rate limiting. Donor alerts also go by email; SMS and WhatsApp are not used.
+- Tested with Vitest in a GitHub Actions pipeline.
+- The donors in the public demo are simulated, not real people. There is no real donor base yet.
 
-## Project: EventX — Event Management Platform
-keywords: eventx, event, events, management, razorpay, payment, payments, jwt, bcrypt, pdf-lib, certificate, certificates, express, rest, endpoints, architecture
-Source: EventX repository (EventX is not on the résumé).
-EventX is a full-stack event management platform built with React, Node.js, Express 5 and MongoDB. It is live at event-x-lime.vercel.app and its code is on GitHub (github.com/saipranav-2805/eventX).
-- An Express REST API with 22 endpoints covering events, registrations, payments, attendance, email and certificates.
-- JWT authentication with bcrypt password hashing and express-validator input checks.
-- Razorpay orders are created on the server, and each payment is checked with an HMAC-SHA256 signature before it is accepted.
-- pdf-lib generates attendee certificates and invoices, with a public endpoint to verify a certificate.
+## How AI Tools Were Used
+keywords: claude, copilot, chatgpt, assistant, assisted, generated, wrote, yourself, himself, alone, help, authorship, versus, ownership
+Pranav used Claude as an AI assistant on HireLens, RaktSetu and this website. It helped with research, parts of the code, tests and documentation. He owns the projects. He decides what gets built and what ships, and he answers for how it works.
 
 ## Certifications and Achievements
 keywords: certifications, certificates, certified, oracle, java, aws, amazon, cloud, architecting, cloudformation, badges, leetcode, dsa, achievements, awards
@@ -79,7 +76,7 @@ Pranav is based in Vadodara, Gujarat, India (IST, UTC+5:30) and studies at Vello
 
 ## Hobbies and Interests
 keywords: hobbies, interests, fun, free time, personal, guitar, football, real madrid, movies, marvel, nolan, sci-fi, gaming, lo-fi, music, sports
-Outside of code, Pranav plays football and is a Real Madrid fan. He loves Marvel superhero films and Christopher Nolan-style sci-fi, games to unwind, keeps lo-fi playing while he codes, plays acoustic guitar, and tinkers with Raspberry Pi and small electronics.
+Outside of code, Pranav plays football, and he supports Real Madrid. He loves Marvel superhero films and Christopher Nolan-style sci-fi, and games to unwind. He keeps lo-fi playing while he codes. He plays acoustic guitar and he tinkers with Raspberry Pi and small electronics.
 
 ## This Portfolio Website
 keywords: website, portfolio, site, built, 3d, room, three, chatbot, how
