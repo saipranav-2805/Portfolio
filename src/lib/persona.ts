@@ -145,6 +145,8 @@ const FOLLOW_UPS: [RegExp, string[]][] = [
   [/hirelens/i, ["How does HireLens's blind mode work?", "What did the benchmark catch?"]],
   [/raktsetu/i, ["How do you stop over-booking donors?", "How fast is the donor search?"]],
   [/ai tools/i, ["Walk through HireLens's architecture", "How do you stop over-booking donors?"]],
+  [/pdf chatbot/i, ["How does the PDF chatbot use RAG?", "Walk through HireLens's architecture"]],
+  [/eventx/i, ["Walk through HireLens's architecture", "How do you stop over-booking donors?"]],
   [/certifications/i, ["Confirm graduation date & availability", "Summarize Sai's backend & AI stack"]],
   [/contact/i, ["Why is he a fit for SWE / AI roles?", "Where are you based?"]],
   [/location/i, ["Confirm graduation date & availability", "Why is he a fit for SWE / AI roles?"]],

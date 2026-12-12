@@ -16,9 +16,9 @@ const CAPTION: Record<SceneName, string> = {
 // A few concrete tools per card, pulled from the stack so the cards stay in sync with profile.ts.
 const TOOLS: Record<string, string[]> = {
   server: ["Node.js", "Express.js", "FastAPI", "MongoDB"],
-  brain: ["Gemini API", "Pydantic", "Structured Outputs", "LLM Evaluation"],
+  brain: ["RAG", "LangGraph", "Prompt Engineering", "Pydantic"],
   layout: ["React", "TypeScript", "Server-Sent Events", "REST APIs"],
-  cpu: ["pytest", "Vitest", "GitHub Actions (CI)"],
+  cpu: ["pytest", "Vitest", "GitHub Actions (CI/CD)", "Docker"],
 };
 
 function Card({ i, title, description, icon }: { i: number; title: string; description: string; icon: string }) {

@@ -1,0 +1,90 @@
+% Build: tectonic resume.tex  (or compile with XeLaTeX in Overleaf)
+\documentclass[10.5pt,a4paper]{extarticle}
+\usepackage[a4paper,top=1.35cm,bottom=1.2cm,left=1.6cm,right=1.6cm]{geometry}
+\usepackage{fontspec}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage[hidelinks,unicode]{hyperref}
+
+% Ligatures are off so that words such as "confirmed" copy out as plain letters.
+% WordSpace is slightly wide on purpose: with tighter spacing some resume parsers join words together.
+\setmainfont{texgyreheros}[
+  Extension=.otf, UprightFont=*-regular, BoldFont=*-bold,
+  ItalicFont=*-italic, BoldItalicFont=*-bolditalic,
+  Ligatures=NoCommon, Scale=0.93, WordSpace=1.22]
+
+\hypersetup{
+  pdftitle={Sai Pranav Yellaram - Resume},
+  pdfauthor={Sai Pranav Yellaram},
+  pdfsubject={Software Engineer and AI Engineer},
+  pdfkeywords={Python, Java, TypeScript, FastAPI, Node.js, React, RAG, LangGraph, MongoDB, Docker}}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\raggedright
+\linespread{1.07}
+
+\titleformat{\section}{\bfseries\fontsize{11.5}{13}\selectfont}{}{0pt}{}[{\vspace{1.5pt}\titlerule[0.6pt]}]
+\titlespacing*{\section}{0pt}{10pt}{5pt}
+\setlist[itemize]{leftmargin=13pt,itemsep=2pt,topsep=2.5pt,parsep=0pt,partopsep=0pt,label=\textbullet}
+
+\newcommand{\project}[4]{\textbf{#1}\hfill #2\par\vspace{1pt}\textit{#3}\hfill #4\par}
+
+\begin{document}
+
+\begin{center}
+  {\fontsize{20}{23}\selectfont\bfseries Sai Pranav Yellaram}\par\vspace{4pt}
+  Vadodara, Gujarat, India | +91 9316013388 | \href{mailto:saipranav.yellaram@gmail.com}{saipranav.yellaram@gmail.com}\par\vspace{1.5pt}
+  \href{https://www.linkedin.com/in/sai-pranav-/}{linkedin.com/in/sai-pranav-} |
+  \href{https://github.com/saipranav-2805}{github.com/saipranav-2805} |
+  \href{https://portfolio-saipranavyellaram.vercel.app}{portfolio-saipranavyellaram.vercel.app}
+\end{center}
+\vspace{-5pt}
+
+\section{SUMMARY}
+Computer Science undergraduate (CGPA 8.79/10) focused on backend development and applied AI. Built and deployed a blood donor matching platform in Node.js and MongoDB, and an LLM-based resume screening application in Python and FastAPI. Hands-on with REST APIs, retrieval-augmented generation (RAG), concurrency control and automated testing. Seeking Software Engineer and AI Engineer roles.
+
+\section{EDUCATION}
+\textbf{Vellore Institute of Technology, Amaravati}\hfill Expected 2027\par\vspace{1pt}
+Bachelor of Technology (B.Tech) in Computer Science and Engineering\hfill CGPA: 8.79/10\par\vspace{1.5pt}
+Coursework: Data Structures and Algorithms, Object-Oriented Programming, Operating Systems, Database Management Systems, Computer Networks
+
+\section{TECHNICAL SKILLS}
+\textbf{Languages:} Java, Python, TypeScript, JavaScript, SQL\par\vspace{1.5pt}
+\textbf{Backend and Web:} Node.js, Express.js, FastAPI, REST APIs, JWT, React\par\vspace{1.5pt}
+\textbf{AI:} Retrieval-Augmented Generation (RAG), LangGraph, Prompt Engineering, Pydantic\par\vspace{1.5pt}
+\textbf{Databases and Tools:} MongoDB, SQLite, Docker, Git, GitHub Actions (CI/CD), pytest, Claude Code
+
+\section{PROJECTS}
+\project{RaktSetu: Emergency Blood Donor Matching Platform}{Nov 2026 - Dec 2026}{TypeScript, React, Node.js, Express.js, MongoDB}{\href{https://raktsetu-pranav.vercel.app}{Live Demo} | \href{https://github.com/saipranav-2805/Rakt-Setu}{GitHub}}
+\begin{itemize}
+  \item Developed and deployed a full-stack platform that emails compatible donors near a hospital and widens the search from 5~km to 50~km when more donors are needed.
+  \item Prevented over-booking with atomic MongoDB updates: in a test of 50 simultaneous acceptances for 2 units, exactly 2 were confirmed and 48 were waitlisted.
+  \item Implemented location-based donor search with a MongoDB geospatial index; 95\% of searches across 100,000 synthetic records finished within 312 ms in local testing.
+  \item Secured the REST API with JWT authentication, one-time email codes and rate limiting; tests run in GitHub Actions.
+\end{itemize}
+\vspace{5pt}
+\project{HireLens: Explainable AI Resume Screener}{Aug 2026 - Dec 2026}{Python, FastAPI, Google Gemini, Pydantic, SQLite}{\href{https://smart-resume-screener-1-363b.onrender.com}{Live Demo} | \href{https://github.com/saipranav-2805/hirelens}{GitHub}}
+\begin{itemize}
+  \item Built an LLM application that scores a resume against a job description and explains the matched skills, missing skills and shortlist decision.
+  \item Validated every model response against a Pydantic schema and applied the shortlist cutoff in code, so the model never makes the final decision.
+  \item Added a blind screening mode that removes names and contact details before the resume is sent to the model.
+  \item Evaluated the scoring on 25 synthetic test cases, found that overqualified candidates were marked down, and corrected the prompt; 72 pytest tests cover the code.
+\end{itemize}
+\vspace{5pt}
+\project{PDF Question-Answering Chatbot}{Jul 2026}{TypeScript, Next.js, LangGraph, RAG, Ollama}{\href{https://github.com/saipranav-2805/local-pdf-rag-chatbot}{GitHub}}
+\begin{itemize}
+  \item Adapted an open-source LangGraph template into a RAG chatbot that answers questions about uploaded PDFs using models running locally.
+  \item Fixed wrong answers on long PDFs by splitting documents into overlapping chunks and retrieving more passages for each question.
+\end{itemize}
+
+\section{CERTIFICATIONS}
+\begin{itemize}
+  \item Oracle Certified Foundations Associate, Java (July 2026)
+  \item AWS Skill Badges: Cloud Architecting, CloudFormation
+\end{itemize}
+
+\end{document}

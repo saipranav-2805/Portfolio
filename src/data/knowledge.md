@@ -17,12 +17,12 @@ Source: résumé.
 - Coursework: Data Structures and Algorithms, Object-Oriented Programming, Operating Systems, Database Management Systems, Computer Networks, System Design Fundamentals.
 
 ## Tech Stack and Skills
-keywords: stack, tech, skills, languages, tools, technologies, frameworks, summarize, summary, java, python, typescript, javascript, sql, react, node, express, fastapi, rest, sse, jwt, gemini, prompt, pydantic, structured, evaluation, mongodb, sqlite, git, actions, pytest, vitest, backend, ai
+keywords: stack, tech, skills, languages, tools, technologies, frameworks, summarize, summary, java, python, typescript, javascript, sql, react, node, express, fastapi, rest, sse, jwt, gemini, prompt, pydantic, structured, evaluation, rag, langgraph, retrieval, docker, mongodb, sqlite, git, actions, pytest, vitest, backend, ai
 Source: résumé (Technical Skills).
 - Languages: Java, Python, TypeScript, JavaScript, SQL.
-- Backend and web: Node.js, Express.js, FastAPI, REST APIs, React, Server-Sent Events, JWT.
-- AI: Gemini API, prompt engineering, structured outputs, LLM evaluation, Pydantic.
-- Databases and tools: MongoDB, SQLite, Git, GitHub Actions (CI), pytest, Vitest.
+- Backend and web: Node.js, Express.js, FastAPI, REST APIs, JWT, React.
+- AI: Retrieval-Augmented Generation (RAG) and LangGraph (used in the PDF chatbot), prompt engineering, Pydantic.
+- Databases and tools: MongoDB, SQLite, Docker, Git, GitHub Actions (CI/CD), pytest, Claude Code. Docker was used during RaktSetu's development; the deployed version runs on Render and Vercel without it.
 
 ## Why Hire Me: Fit for SWE and AI Roles
 keywords: hire, why, should, fit, swe, software, engineer, engineering, ai, role, roles, strengths, strongest, value, recruit, choose, good, candidate
@@ -30,6 +30,7 @@ Source: résumé.
 Why Pranav fits a software engineering or applied-AI role, in his own facts:
 - HireLens (Python, FastAPI, Google Gemini API, Pydantic, SQLite): schema-validated model output with the final decision computed in code, blind mode that removes name and contact details before any model call, all 25 shortlist labels matched in a synthetic benchmark at 2.5 s median latency, and 70+ pytest tests run in CI.
 - RaktSetu (TypeScript, React, Node.js, Express.js, MongoDB): atomic MongoDB updates (50 simultaneous accepts for 2 units confirmed exactly 2 and waitlisted 48), geospatial donor search at 312 ms p95 across 100,000 synthetic donors (local benchmark), and live updates over Server-Sent Events.
+- PDF chatbot (TypeScript, Next.js, LangGraph, Ollama): retrieval-augmented generation over uploaded PDFs with models that run locally.
 - He tests what he ships (pytest, Vitest, GitHub Actions), and he has solved 250+ data structures and algorithms problems on LeetCode.
 
 ## Project: HireLens — Explainable AI Resume Screener
@@ -49,9 +50,25 @@ RaktSetu is an emergency blood donor matching platform built with TypeScript, Re
 - Built and deployed a full-stack platform that emails compatible donors in widening circles (5 to 50 km) and shows acceptances to the requester live over Server-Sent Events.
 - Prevented over-booking with atomic MongoDB updates: 50 simultaneous accepts for 2 units confirmed exactly 2 and waitlisted 48. How it works: one database update adds a confirmed unit only while confirmed units are below the units needed, so two donors can't take the same slot.
 - Searched nearby eligible donors with MongoDB geospatial queries (a 2dsphere index with $geoNear; 312 ms p95 across 100,000 synthetic donors in a local benchmark, meaning 95 out of 100 searches finished within 312 ms) and ranked them on 5 factors.
-- Sign-in (login) has no password: the user enters a mobile number and email, and gets a six-digit one-time code by email. Requests are rate limited, and five wrong tries lock the code. Donor alerts also go by email; SMS and WhatsApp are not used.
+- Sign-in (login) has no password: the user enters a mobile number and email, and gets a six-digit one-time code by email. Signed-in requests are authenticated with JWT. Requests are rate limited, and five wrong tries lock the code. Donor alerts also go by email; SMS and WhatsApp are not used.
 - Tested with Vitest in a GitHub Actions pipeline.
 - The donors in the public demo are simulated, not real people. There is no real donor base yet.
+
+## Project: PDF Chatbot — Question Answering with RAG
+keywords: pdf, chatbot, rag, retrieval, augmented, generation, langgraph, langchain, ollama, embeddings, chunks, vector, local, offline, document
+Source: résumé and project repository.
+The PDF chatbot answers questions about uploaded PDFs using retrieval-augmented generation (RAG). It is built with TypeScript, Next.js, LangGraph and Ollama, and its code is on GitHub (github.com/saipranav-2805/local-pdf-rag-chatbot). It runs locally and has no live demo.
+- How it works: the PDF is split into overlapping chunks, each chunk is turned into an embedding (a list of numbers that captures meaning), the closest chunks to a question are fetched, and a local model writes the answer from them.
+- LangGraph runs the steps: it first decides whether the question needs the document, then either searches it or answers directly.
+- Fixed wrong answers on long PDFs by splitting documents into chunks of about 1,000 characters with a 200-character overlap, and fetching 8 chunks per question instead of 5.
+- It is adapted from an open-source LangChain template by Mayo Oshin, not written from scratch. Uploaded documents are kept in memory, so a restart clears them.
+
+## Project: EventX — Event Management Side Project
+keywords: eventx, event, events, management, certificate, express, side, project
+Source: EventX repository (a side project, not on the résumé).
+EventX is an early side project for running events: creating events, registering attendees and issuing PDF certificates. It is built with React, Node.js, Express and MongoDB, and its code is on GitHub (github.com/saipranav-2805/eventX).
+- It has 22 REST endpoints, JWT sign-in with bcrypt password hashing, and certificates generated on the server with pdf-lib.
+- Payments are an unfinished test integration, so it should not be described as a working payment system.
 
 ## How AI Tools Were Used
 keywords: claude, copilot, chatgpt, assistant, assisted, generated, wrote, yourself, himself, alone, help, authorship, versus, ownership

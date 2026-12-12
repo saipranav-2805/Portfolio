@@ -78,6 +78,8 @@ const sourceLabel = (heading: string) => heading.replace(/^Project:\s*/, "").spl
 const PROJECTS: [RegExp, string, string][] = [
   [/hirelens/i, "01", "HireLens"],
   [/raktsetu/i, "02", "RaktSetu"],
+  [/pdf chatbot/i, "03", "PDF Chatbot"],
+  [/eventx/i, "04", "EventX"],
 ];
 
 /** Deterministic, server-chosen actions: the model never decides what the page does. */

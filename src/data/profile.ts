@@ -66,22 +66,22 @@ export const socials = [
 /** Mirrors the "Technical Skills" block of the résumé. Only list what the projects really use. */
 export const techStack = {
   Languages: ["Java", "Python", "TypeScript", "JavaScript", "SQL"],
-  "Backend & Web": ["Node.js", "Express.js", "FastAPI", "REST APIs", "React", "Server-Sent Events", "JWT"],
-  AI: ["Gemini API", "Prompt Engineering", "Structured Outputs", "LLM Evaluation", "Pydantic"],
-  "Databases & Tools": ["MongoDB", "SQLite", "Git", "GitHub Actions (CI)", "pytest", "Vitest"],
+  "Backend & Web": ["Node.js", "Express.js", "FastAPI", "REST APIs", "JWT", "React"],
+  AI: ["RAG", "LangGraph", "Prompt Engineering", "Pydantic"],
+  "Databases & Tools": ["MongoDB", "SQLite", "Docker", "Git", "GitHub Actions (CI/CD)", "pytest", "Claude Code"],
 } as const;
 
 export const capabilities = [
   {
     title: "Backend & API Engineering",
     description:
-      "REST APIs in Node.js/Express and FastAPI, with email-code sign-in, rate limiting, and MongoDB queries that find the nearest donors.",
+      "REST APIs in Node.js/Express and FastAPI, with JWT authentication, email-code sign-in, rate limiting, and MongoDB queries that find the nearest donors.",
     icon: "server",
   },
   {
     title: "Applied AI Systems",
     description:
-      "AI features with guard rails: every model reply is checked against a fixed format, the final decision is made in code, and names and contact details can be hidden first.",
+      "LLM and RAG features with guard rails: answers come from retrieved text, model replies are checked against a fixed format, and final decisions are made in code.",
     icon: "brain",
   },
   {
@@ -178,6 +178,53 @@ export const projects: Project[] = [
     ],
     wake: "https://rakt-setu-6452.onrender.com/health",
   },
+  {
+    index: "03",
+    metric: { value: "0", label: "API keys needed" },
+    title: "PDF Chatbot — Question Answering with RAG",
+    tagline: "RAG chatbot over your own PDFs",
+    summary: "Answers questions about uploaded PDFs with retrieval-augmented generation, using models that run locally.",
+    problem: "A general chatbot hasn't read your document, and some documents shouldn't be uploaded to a cloud service.",
+    decision: "Split PDFs into small overlapping chunks before searching",
+    architecture:
+      "Uploaded PDFs are split into overlapping chunks and turned into embeddings by a local model. LangGraph decides whether a question needs the document, fetches the closest chunks, and a local Ollama model answers from them. Adapted from an open-source LangChain template by Mayo Oshin.",
+    proof: {
+      value: "0",
+      label: "API keys needed: the models run on your own machine",
+      detail: "1,000-character chunks with a 200-character overlap · 8 chunks fetched per question",
+      source: "Project repository",
+    },
+    highlights: [
+      "LangGraph workflow that routes each question: answer directly, or search the PDF first",
+      "Fixed wrong answers on long PDFs by splitting documents into overlapping chunks and fetching more of them per question",
+    ],
+    stack: ["TypeScript", "Next.js", "LangGraph", "RAG", "Ollama"],
+    links: [{ label: "GitHub", href: "https://github.com/saipranav-2805/local-pdf-rag-chatbot" }],
+  },
+  {
+    index: "04",
+    title: "EventX — Event Management",
+    tagline: "Side project: event management app",
+    summary: "Side project for creating events, registering attendees and issuing PDF certificates.",
+    problem: "Running a college event usually means separate tools for sign-ups, attendance and certificates.",
+    decision: "One Express API behind the whole event",
+    architecture:
+      "A React front end on an Express and MongoDB API. Users sign in with JWT, passwords are hashed with bcrypt, and attendee certificates are generated as PDFs on the server.",
+    metric: { value: "22", label: "REST endpoints" },
+    proof: {
+      value: "22",
+      label: "REST endpoints across users, events, registrations and certificates",
+      detail: "Early side project, kept here to show where I started with full-stack work",
+      source: "EventX repository",
+    },
+    highlights: ["JWT sign-in with bcrypt password hashing", "PDF certificates generated on the server with pdf-lib"],
+    stack: ["React", "Node.js", "Express", "MongoDB", "JWT"],
+    links: [
+      { label: "Live demo", href: "https://event-x-lime.vercel.app" },
+      { label: "GitHub", href: "https://github.com/saipranav-2805/eventX" },
+    ],
+    wake: "https://eventx-v1vo.onrender.com/",
+  },
 ];
 
 /**
@@ -192,7 +239,7 @@ export const snapshot = {
   now: [
     { k: "Now", v: "Final-year B.Tech CSE · VIT-AP" },
     { k: "Focus", v: "Backend · full-stack web · applied AI" },
-    { k: "Shipped", v: "HireLens · RaktSetu" },
+    { k: "Shipped", v: "HireLens · RaktSetu · PDF chatbot" },
   ],
   stats: [
     { value: 8.79, decimals: 2, suffix: "", label: "CGPA / 10", note: "B.Tech CSE · VIT-AP" },
@@ -200,5 +247,5 @@ export const snapshot = {
     { value: 25, decimals: 0, suffix: "/25", label: "benchmark labels matched", note: "HireLens · synthetic benchmark" },
     { value: 70, decimals: 0, suffix: "+", label: "automated tests", note: "HireLens" },
   ],
-  flagship: ["01", "02"], // project indexes, in display order
+  flagship: ["01", "02", "03"], // project indexes, in display order
 } as const;
