@@ -22,7 +22,7 @@ Source: résumé (Technical Skills).
 - Languages: Java, Python, TypeScript, JavaScript, SQL.
 - Backend and web: Node.js, Express.js, FastAPI, REST APIs, JWT, React.
 - AI: Retrieval-Augmented Generation (RAG) and LangGraph (used in the PDF chatbot), prompt engineering, Pydantic.
-- Databases and tools: MongoDB, SQLite, Docker, Git, GitHub Actions (CI/CD), pytest, Claude Code. Docker was used during RaktSetu's development; the deployed version runs on Render and Vercel without it.
+- Databases and tools: MongoDB, SQLite, Docker, Git, GitHub Actions (CI/CD), pytest. Docker was used during RaktSetu's development; the deployed version runs on Render and Vercel without it.
 
 ## Why Hire Me: Fit for SWE and AI Roles
 keywords: hire, why, should, fit, swe, software, engineer, engineering, ai, role, roles, strengths, strongest, value, recruit, choose, good, candidate
