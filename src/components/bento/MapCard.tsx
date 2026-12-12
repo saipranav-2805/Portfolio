@@ -137,7 +137,7 @@ export default function MapCard() {
               {time}
               <span className="text-[0.55em] text-accent">{profile.location.tzLabel}</span>
             </span>
-            <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-ctp-overlay1">
+            <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-ctp-subtext0">
               {date}
               {offset && ` · ${offset}`}
             </span>

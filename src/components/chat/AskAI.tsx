@@ -12,13 +12,13 @@ const STYLES = {
   glass: "glass h-9 px-3.5 text-[13px] text-ctp-subtext1",
 };
 
-/** Opens "Chat with Pranav AI" and asks `q` for the visitor. */
-export default function AskAI({ q, label = "Ask AI about this", variant = "chip" }: { q: string; label?: string; variant?: keyof typeof STYLES }) {
+/** Opens "Chat with Pranav AI" and asks `q` for the visitor; without `q` it opens on the one-click starter questions. */
+export default function AskAI({ q, label = "Ask AI about this", variant = "chip" }: { q?: string; label?: string; variant?: keyof typeof STYLES }) {
   return (
     <button
       type="button"
       onClick={() => window.dispatchEvent(new CustomEvent("chat:open", { detail: { q } }))}
-      title={`Ask Pranav AI: “${q}”`}
+      title={q ? `Ask Pranav AI: “${q}”` : "Ask Pranav AI"}
       className={`group inline-flex shrink-0 items-center gap-2 rounded-full transition-colors hover:border-accent hover:text-accent ${STYLES[variant]}`}
     >
       <Sparkles size={variant === "chip" ? 12 : 14} className="text-accent transition-transform duration-500 group-hover:rotate-90" />

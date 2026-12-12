@@ -5,6 +5,7 @@ import { useFrame } from "@react-three/fiber";
 import { useEffect, useLayoutEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { useTheme } from "@/context/theme";
+import { projects } from "@/data/profile";
 import { roomAudio } from "../audio";
 import { useRoom } from "../store";
 import { TERMINAL_LENGTH, canvasTexture, drawLaptop, drawMonitor, siteFonts, woodTexture } from "../textures";
@@ -69,7 +70,7 @@ function Monitor() {
     const frame = Math.floor(clock.elapsedTime * 12);
     if (frame === last.current) return;
     last.current = frame;
-    drawMonitor(screen.ctx, palette, accentHex, Math.floor(t) % 5, t);
+    drawMonitor(screen.ctx, palette, accentHex, Math.floor(t) % projects.length, t);
     if (mat.current?.map) mat.current.map.needsUpdate = true;
   });
 

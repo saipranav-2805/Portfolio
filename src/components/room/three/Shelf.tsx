@@ -137,7 +137,7 @@ export default function Shelf() {
       <Board y={HIGH} />
       <Board y={LOW} />
       <Cert x={X - 0.42} title="Oracle · Java" sub="Certified Foundations Associate" accent={accentHex} />
-      <Cert x={X - 0.06} title="AWS Academy" sub="Cloud Architecting" accent={accentHex} />
+      <Cert x={X - 0.06} title="AWS Skill Badge" sub="Cloud Architecting" accent={accentHex} />
       <Trophy />
       <Books />
     </Station>

@@ -1,8 +1,9 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Copy, FileText, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Copy, Download, FileText, X } from "lucide-react";
 import { useState } from "react";
+import DemoStatus from "@/components/ui/DemoStatus";
 import { usePortal } from "@/components/portal/PortalProvider";
 import { GithubIcon, LinkedinIcon } from "@/components/ui/BrandIcons";
 import { BOOKING_URL, EMAIL, GITHUB_URL, LINKEDIN_URL, RESUME_URL, profile, projects, techStack } from "@/data/profile";
@@ -32,7 +33,7 @@ function Projects() {
           <li key={p.index} className={`flex flex-col gap-2 border-t ${hair} py-4`}>
             <div className="flex items-baseline justify-between gap-3">
               <span className="font-display text-[1.45rem] leading-tight text-ctp-text">
-                <span className="mr-2 font-mono text-[11px] text-ctp-overlay1">{p.index}</span>
+                <span className="mr-2 font-mono text-[11px] text-ctp-subtext0">{p.index}</span>
                 {p.title.split(" — ")[0]}
               </span>
               {p.metric && <span className="shrink-0 font-display text-[1.3rem] italic text-accent">{p.metric.value}</span>}
@@ -48,6 +49,7 @@ function Projects() {
                 Full write-up <ArrowRight size={11} />
               </button>
             </div>
+            {p.wake && <DemoStatus index={p.index} className="pt-1 !text-[10.5px]" />}
           </li>
         ))}
       </ol>
@@ -62,7 +64,7 @@ function Stack() {
       <p className="text-[14px] leading-relaxed text-ctp-subtext0">{profile.headline}</p>
       {Object.entries(techStack).map(([group, items]) => (
         <div key={group} className={`flex flex-col gap-2.5 border-t ${hair} pt-4`}>
-          <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-ctp-overlay1">{group}</span>
+          <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-ctp-subtext0">{group}</span>
           <div className="flex flex-wrap gap-1.5">
             {items.map((i) => (
               <span key={i} className={`rounded-full border ${hair} px-2.5 py-1 font-mono text-[11px] text-ctp-subtext1`}>
@@ -96,9 +98,19 @@ function Contact() {
           <span className="truncate font-mono text-[12.5px]">{EMAIL}</span>
           {copied ? <Check size={15} className="text-ctp-green" /> : <Copy size={15} className="text-ctp-overlay1" />}
         </button>
-        <a href={RESUME_URL} target="_blank" rel="noreferrer" className="flex items-center justify-center gap-2 rounded-2xl bg-accent px-4 py-3 text-[14px] font-medium text-on-accent">
-          <FileText size={15} /> Open résumé
-        </a>
+        <div className="flex gap-2">
+          <a href={RESUME_URL} target="_blank" rel="noreferrer" className="flex flex-1 items-center justify-center gap-2 rounded-2xl bg-accent px-4 py-3 text-[14px] font-medium text-on-accent">
+            <FileText size={15} /> Open résumé
+          </a>
+          <a
+            href={RESUME_URL}
+            download="Sai-Pranav-Yellaram-Resume.pdf"
+            aria-label="Download résumé (PDF)"
+            className={`grid place-items-center rounded-2xl border ${hair} px-4 text-ctp-text transition-colors hover:border-accent hover:text-accent`}
+          >
+            <Download size={15} />
+          </a>
+        </div>
         <a href={BOOKING_URL} className={`flex items-center justify-center gap-2 rounded-2xl border ${hair} px-4 py-3 text-[14px] text-ctp-text hover:border-accent`}>
           Book a chat <ArrowUpRight size={14} />
         </a>
@@ -123,7 +135,7 @@ function Shelf() {
         {profile.certifications.map((c) => (
           <li key={c.name} className={`flex flex-col gap-1 border-t ${hair} py-3.5`}>
             <span className="text-[15px] text-ctp-text">{c.name}</span>
-            <span className="font-mono text-[11px] text-ctp-overlay1">
+            <span className="font-mono text-[11px] text-ctp-subtext0">
               {c.issuer}
               {c.year && ` · ${c.year}`}
             </span>
@@ -149,7 +161,7 @@ function Vadodara() {
       <Title a={`${profile.location.city},`} b="now." />
       <div className="flex flex-col gap-1">
         <span className="font-display text-[4rem] leading-none tracking-[-0.03em] text-ctp-text tabular-nums">{time.slice(0, 5)}</span>
-        <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-ctp-overlay1">
+        <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-ctp-subtext0">
           {date} · IST · {rel}
         </span>
       </div>
@@ -185,8 +197,8 @@ function OffScreen() {
           {sound ? "Pause the lo-fi" : "Play some lo-fi"}
         </button>
       </div>
-      <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-ctp-overlay0">
-        Look around: the scarf, the poster, the reactor on the shelf. The desk speaker plays lo-fi too.
+      <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-ctp-subtext0">
+        Look around: the Madrid jersey (give it a nudge), the poster, the reactor on the shelf. The desk speaker plays lo-fi too.
       </p>
     </div>
   );
@@ -247,7 +259,7 @@ export default function StationPanel() {
               exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
             >
-              <p className="mb-4 font-mono text-[10px] uppercase tracking-[0.24em] text-ctp-overlay1">
+              <p className="mb-4 font-mono text-[10px] uppercase tracking-[0.24em] text-ctp-subtext0">
                 ({station.index}) {station.hint} · {station.label}
               </p>
               <Body />

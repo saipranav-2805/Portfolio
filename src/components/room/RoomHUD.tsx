@@ -11,21 +11,22 @@ import { STATIONS } from "./stations";
 
 const hair = "border-[color-mix(in_srgb,var(--ctp-text)_10%,transparent)]";
 
-/** "Minimal (2D)" switch: back to the regular site through the portal. */
+/** "Exit 3D": back to the regular site (résumé, projects, contact) in one click, through the portal. */
 export function MinimalSwitch() {
   const { go } = usePortal();
   return (
     <Magnetic strength={0.3}>
       <button
         type="button"
-        data-cursor="2D"
+        data-cursor="exit"
+        aria-label="Exit 3D and return to the main site"
         onClick={(e) => {
           const r = e.currentTarget.getBoundingClientRect();
           go("/", { x: r.left + r.width / 2, y: r.top + r.height / 2 }, "minimal");
         }}
         className="glass flex items-center gap-3 rounded-full py-1.5 pl-4 pr-1.5 text-sm text-ctp-text"
       >
-        Minimal (2D)
+        Exit 3D
         <span className="relative h-6 w-11 rounded-full bg-ctp-surface1">
           <motion.span layout className="absolute left-1 top-1 h-4 w-4 rounded-full bg-accent" />
         </span>
@@ -69,25 +70,31 @@ export default function RoomHUD() {
   }, []);
 
   return (
-    <div className="pointer-events-none fixed inset-0 z-20 flex flex-col justify-between p-[var(--gutter)]">
+    // above the station panel (z-30), so "Exit 3D" is never covered
+    <div className="pointer-events-none fixed inset-0 z-[35] flex flex-col justify-between p-[var(--gutter)]">
       {/* top bar */}
       <motion.div
-        className="pointer-events-auto flex items-start justify-between gap-4"
+        className="pointer-events-auto relative flex items-start justify-between gap-4"
         initial={{ opacity: 0, y: -16 }}
         animate={ready ? { opacity: 1, y: 0 } : {}}
         transition={{ delay: 0.6, type: "spring", stiffness: 200, damping: 26 }}
       >
-        <div className="flex flex-col gap-1.5">
+        <div className={`flex flex-col gap-1.5 transition-opacity duration-300 ${focused ? "max-[899px]:opacity-0" : ""}`}>
           <span className="font-display text-[1.6rem] italic leading-none text-ctp-text">sp.</span>
-          <span className="font-mono text-[10px] uppercase tracking-[0.24em] text-ctp-overlay1">/room · the studio, late</span>
+          <span className="font-mono text-[10px] uppercase tracking-[0.24em] text-ctp-subtext0">/room · the studio, late</span>
         </div>
-        <div className={`flex items-center gap-2 transition-opacity duration-300 ${focused ? "pointer-events-none opacity-0 min-[900px]:pointer-events-auto min-[900px]:opacity-100 min-[900px]:mr-[min(460px,36vw)]" : ""}`}>
+        {/* Exit 3D never hides: getting back to the résumé is always one click. Sound steps aside on narrow screens while a panel is open. */}
+        <div
+          className={`flex items-center gap-2 transition-[margin] duration-300 ${
+            focused ? "min-[900px]:mr-[min(460px,36vw)] max-[899px]:absolute max-[899px]:left-0 max-[899px]:top-0" : ""
+          }`}
+        >
           <button
             type="button"
             onClick={() => roomStore.set((s) => ({ sound: !s.sound }))}
             aria-pressed={sound}
             aria-label={sound ? "Turn sound off" : "Turn sound on"}
-            className="glass flex h-10 items-center gap-2 rounded-full px-4 text-[13px] text-ctp-subtext1 transition-colors hover:text-accent"
+            className={`glass flex h-10 items-center gap-2 rounded-full px-4 text-[13px] text-ctp-subtext1 transition-[color,opacity] hover:text-accent ${focused ? "max-[899px]:pointer-events-none max-[899px]:opacity-0" : ""}`}
           >
             {sound ? <Volume2 size={15} className="text-accent" /> : <VolumeX size={15} />}
             {sound ? "Sound on" : "Sound off"}
@@ -130,7 +137,7 @@ export default function RoomHUD() {
             <motion.p
               key="hint"
               exit={{ opacity: 0, y: 8 }}
-              className="hidden max-w-[22ch] text-right font-mono text-[10px] uppercase leading-relaxed tracking-[0.2em] text-ctp-overlay1 sm:block"
+              className="hidden max-w-[22ch] text-right font-mono text-[10px] uppercase leading-relaxed tracking-[0.2em] text-ctp-subtext0 sm:block"
             >
               Click anything that glows · Esc steps back · keys 1–6 jump
             </motion.p>

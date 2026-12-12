@@ -52,7 +52,10 @@ function firstSentence(prose: string) {
 /** One-line lead (rendered as an editorial pull-quote) + the top three points of the best section. */
 export function offlineAnswer(chunks: Chunk[]) {
   const c = chunks[0];
-  const lines = c.body.split("\n").map((l) => l.trim()).filter(Boolean);
+  const lines = c.body
+    .split("\n")
+    .map((l) => l.trim())
+    .filter((l) => l && !/^Source:/i.test(l)); // provenance tags are for the model and maintainers, not the reader
   const prose = lines.filter((l) => !BULLET.test(l)).join(" ");
   const bullets = lines.filter((l) => BULLET.test(l)).map((l) => l.replace(BULLET, ""));
 
@@ -68,11 +71,12 @@ export function offlineAnswer(chunks: Chunk[]) {
 
 /* ── greetings, deflections, follow-ups ─────────────────────────────── */
 
+/** One-click recruiter prompts shown above the input when the chat is empty. Each retrieves its own section. */
 export const STARTERS = [
-  "What's your strongest project?",
-  "Are you open to internships?",
-  "What's your backend stack?",
-  "How did you test HireLens?",
+  "Summarize Sai's backend & AI stack",
+  "Walk through HireLens's architecture",
+  "Why is he a fit for SWE / AI roles?",
+  "Confirm graduation date & availability",
 ];
 
 const pick = <T,>(list: T[], seed: string) => list[[...seed].reduce((a, ch) => a + ch.charCodeAt(0), 0) % list.length];
@@ -106,7 +110,7 @@ export const isRude = (q: string) =>
 /** Every number here is quoted from knowledge.md — keep them in sync if the notes change. */
 const RUDE: { text: string; actions: ChatAction[] }[] = [
   {
-    text: "Fair thing to wonder about a stranger. The evidence so far: an **8.79 CGPA**, **250+ LeetCode problems**, and a screener that matched **all 25 benchmark labels**. You be the judge.",
+    text: "Fair thing to wonder about a stranger. The evidence so far: an **8.79 CGPA**, **250+ LeetCode problems**, and a screener that matched **all 25 shortlist labels** in its benchmark. You be the judge.",
     actions: [{ kind: "project", index: "01", label: "HireLens" }, { kind: "resume" }],
   },
   {
@@ -118,7 +122,7 @@ const RUDE: { text: string; actions: ChatAction[] }[] = [
 const OFF_TOPIC = [
   "Good question, wrong bot. My notes only cover my own work, and I'd rather not guess. Ask me about my projects, my stack, or whether I'm open to internships (I am).",
   "That's outside my notes, and I'd rather say so than make something up. I'm much better on backend systems, LLM pipelines and how I test them.",
-  "I'm a portfolio, not a search engine. But ask me about RaktSetu's real-time matching or HireLens's blind screening and I'll happily go deep.",
+  "I'm a portfolio, not a search engine. But ask me about RaktSetu's real-time matching or HireLens's blind mode and I'll happily go deep.",
 ];
 
 export const rudeReply = (q: string) => pick(RUDE, q);
@@ -126,19 +130,18 @@ export const offTopicReply = (q: string) => pick(OFF_TOPIC, q);
 
 /** Two next questions per knowledge section. Each one is checked to retrieve its own section. */
 const FOLLOW_UPS: [RegExp, string[]][] = [
-  [/^about/i, ["What's your strongest project?", "What's your backend stack?"]],
-  [/^education/i, ["What certifications do you have?", "Are you open to internships?"]],
-  [/^tech stack/i, ["Have you worked with vector databases?", "How did you test HireLens?"]],
-  [/^experience/i, ["Tell me about RaktSetu", "How did you test HireLens?"]],
-  [/hirelens/i, ["How does HireLens redact PII?", "What did the benchmark catch?"]],
+  [/^about/i, ["Why is he a fit for SWE / AI roles?", "Walk through HireLens's architecture"]],
+  [/^education/i, ["What certifications do you have?", "Summarize Sai's backend & AI stack"]],
+  [/^tech stack/i, ["Walk through HireLens's architecture", "How do you stop over-booking donors?"]],
+  [/^why hire/i, ["Walk through HireLens's architecture", "How fast is the donor search?"]],
+  [/hirelens/i, ["How does HireLens's blind mode work?", "What did the benchmark catch?"]],
   [/raktsetu/i, ["How do you stop over-booking donors?", "How fast is the donor search?"]],
-  [/eventx/i, ["How did you handle payments in EventX?", "What's your backend stack?"]],
-  [/top ai/i, ["How did you test HireLens?", "How does HireLens redact PII?"]],
-  [/certifications/i, ["What's your education?", "What's your backend stack?"]],
-  [/contact/i, ["Where are you based?", "What's your strongest project?"]],
-  [/location/i, ["Are you open to internships?", "What's your strongest project?"]],
-  [/hobbies/i, ["What's your strongest project?", "Where are you based?"]],
-  [/portfolio website/i, ["How was this portfolio built?", "What's your strongest project?"]],
+  [/eventx/i, ["How does EventX verify payments?", "Summarize Sai's backend & AI stack"]],
+  [/certifications/i, ["Confirm graduation date & availability", "Summarize Sai's backend & AI stack"]],
+  [/contact/i, ["Why is he a fit for SWE / AI roles?", "Where are you based?"]],
+  [/location/i, ["Confirm graduation date & availability", "Why is he a fit for SWE / AI roles?"]],
+  [/hobbies/i, ["Why is he a fit for SWE / AI roles?", "Where are you based?"]],
+  [/portfolio website/i, ["Walk through HireLens's architecture", "Summarize Sai's backend & AI stack"]],
 ];
 
 export function followUpsFor(heading: string | undefined, asked: string) {

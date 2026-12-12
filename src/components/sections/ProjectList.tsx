@@ -8,6 +8,7 @@ import { useLenis } from "@/components/motion/SmoothScroll";
 import { projects, type Project } from "@/data/profile";
 import Reveal from "@/components/motion/Reveal";
 import Magnetic from "@/components/ui/Magnetic";
+import DemoStatus from "@/components/ui/DemoStatus";
 import SectionHead from "./SectionHead";
 import AskAI from "@/components/chat/AskAI";
 
@@ -15,7 +16,7 @@ const hair = "border-[color-mix(in_srgb,var(--ctp-text)_12%,transparent)]";
 
 /** Generated stand-in until a real screenshot exists. */
 function GeneratedVisual({ p, i }: { p: Project; i: number }) {
-  const metric = p.highlights[0];
+  const metric = `${p.proof.value} — ${p.proof.label}`;
   return (
     <div className="relative h-full w-full overflow-hidden bg-ctp-mantle">
       <div
@@ -59,14 +60,15 @@ function Row({ p, open, onToggle, onHover }: { p: Project; open: boolean; onTogg
         className="work-row group relative grid w-full grid-cols-[3rem_1fr_auto] items-center gap-x-4 py-[clamp(16px,2.4vw,28px)] text-left md:grid-cols-[4.5rem_1fr_auto_auto]"
       >
         <span aria-hidden className="work-fill absolute inset-0 origin-left bg-[color-mix(in_srgb,var(--accent)_7%,transparent)]" />
-        <span className="relative font-mono text-[12px] text-ctp-overlay1 transition-colors duration-500 group-hover:text-accent">{p.index}</span>
+        <span className="relative font-mono text-[12px] text-ctp-subtext0 transition-colors duration-500 group-hover:text-accent">{p.index}</span>
         <span className="relative flex min-w-0 flex-col gap-2">
           <span className="work-title font-display text-[clamp(1.9rem,3.6vw,3.6rem)] leading-[0.95] tracking-[-0.03em] text-ctp-text">
             {title}
             {sub && <span className="italic text-ctp-overlay2"> — {sub}</span>}
           </span>
           <span className="text-[14px] text-ctp-subtext0">
-            {p.tagline}
+            <span className="mr-1.5 font-mono text-[10.5px] uppercase tracking-[0.16em] text-ctp-subtext0">Key decision</span>
+            <span className="text-ctp-subtext1">{p.decision}</span>
             {p.metric && (
               <span className="ml-2 font-mono text-[11px] text-accent md:hidden">
                 {p.metric.value} · {p.metric.label}
@@ -80,7 +82,7 @@ function Row({ p, open, onToggle, onHover }: { p: Project; open: boolean; onTogg
               <span className="font-display text-[clamp(1.8rem,2.6vw,2.6rem)] italic leading-none tracking-[-0.02em] text-accent">
                 {p.metric.value}
               </span>
-              <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-ctp-overlay1">{p.metric.label}</span>
+              <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-ctp-subtext0">{p.metric.label}</span>
             </span>
           )}
           <span className="hidden max-w-[17rem] flex-wrap justify-end gap-1.5 xl:flex">
@@ -106,26 +108,39 @@ function Row({ p, open, onToggle, onHover }: { p: Project; open: boolean; onTogg
             transition={{ type: "spring", stiffness: 180, damping: 26 }}
             className="overflow-hidden"
           >
-            <div className="grid grid-cols-1 gap-8 pb-10 md:grid-cols-[4.5rem_1fr_1fr] md:gap-x-4">
+            <div className="grid grid-cols-1 gap-8 pb-10 md:grid-cols-[4.5rem_1.25fr_1fr] md:gap-x-4 lg:gap-x-10">
               <span className="hidden md:block" />
               <div className="flex flex-col gap-6">
-                <p className="max-w-[52ch] text-[16px] leading-relaxed text-ctp-subtext1">{p.summary}</p>
-                <div className="flex flex-wrap gap-2">
-                  {p.links.map((l) => (
-                    <Magnetic key={l.href + l.label} strength={0.25}>
-                      <a
-                        href={l.href}
-                        target="_blank"
-                        rel="noreferrer"
-                        className={`flex items-center gap-2 rounded-full px-4 py-2 text-sm ${
-                          l.label === "Live" ? "bg-accent text-on-accent" : `border text-ctp-text hover:border-accent ${hair}`
-                        }`}
-                      >
-                        {l.label} <ArrowUpRight size={14} />
-                      </a>
-                    </Magnetic>
-                  ))}
-                  <AskAI variant="pill" q={`Tell me more about ${p.title.split(" — ")[0]}`} label="Ask AI about it" />
+                <dl className="flex flex-col gap-5">
+                  <div className="flex flex-col gap-1.5">
+                    <dt className="font-mono text-[10.5px] uppercase tracking-[0.22em] text-accent">01 · Problem</dt>
+                    <dd className="max-w-[58ch] text-[16px] leading-relaxed text-ctp-text">{p.problem}</dd>
+                  </div>
+                  <div className="flex flex-col gap-1.5">
+                    <dt className="font-mono text-[10.5px] uppercase tracking-[0.22em] text-accent">02 · Architecture</dt>
+                    <dd className="max-w-[58ch] text-[15px] leading-relaxed text-ctp-subtext1">{p.architecture}</dd>
+                  </div>
+                </dl>
+                <div className="flex flex-col gap-2.5">
+                  <div className="flex flex-wrap gap-2">
+                    {p.links.map((l) => (
+                      <Magnetic key={l.href + l.label} strength={0.25}>
+                        <a
+                          href={l.href}
+                          target="_blank"
+                          rel="noreferrer"
+                          data-cursor={l.label === "Live demo" ? "live" : "code"}
+                          className={`flex items-center gap-2 rounded-full px-4 py-2 text-sm ${
+                            l.label === "Live demo" ? "bg-accent text-on-accent" : `border text-ctp-text hover:border-accent ${hair}`
+                          }`}
+                        >
+                          {l.label} <ArrowUpRight size={14} />
+                        </a>
+                      </Magnetic>
+                    ))}
+                    <AskAI variant="pill" q={`Walk me through ${p.title.split(" — ")[0]}'s architecture`} label="Ask AI about it" />
+                  </div>
+                  {p.wake && <DemoStatus index={p.index} />}
                 </div>
                 <div className="flex flex-wrap gap-1.5">
                   {p.stack.map((s) => (
@@ -135,14 +150,15 @@ function Row({ p, open, onToggle, onHover }: { p: Project; open: boolean; onTogg
                   ))}
                 </div>
               </div>
-              <ol className="flex flex-col">
-                {p.highlights.map((h, k) => (
-                  <li key={k} className={`grid grid-cols-[2rem_1fr] gap-2 border-t py-3 text-[14px] leading-relaxed text-ctp-subtext1 ${hair}`}>
-                    <span className="font-mono text-[11px] text-accent">{String(k + 1).padStart(2, "0")}</span>
-                    {h}
-                  </li>
-                ))}
-              </ol>
+              <figure className={`flex flex-col gap-3 self-start rounded-[22px] border p-6 ${hair} bg-[color-mix(in_srgb,var(--ctp-mantle)_70%,transparent)]`}>
+                <span className="font-mono text-[10.5px] uppercase tracking-[0.22em] text-accent">03 · Verified metric</span>
+                <span className="font-display text-[clamp(2.6rem,4.4vw,4rem)] italic leading-[0.9] tracking-[-0.03em] text-ctp-text">{p.proof.value}</span>
+                <figcaption className="flex flex-col gap-2">
+                  <span className="text-[15px] leading-snug text-ctp-text">{p.proof.label}</span>
+                  <span className="text-[13px] leading-relaxed text-ctp-subtext0">{p.proof.detail}</span>
+                  <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-ctp-subtext0">Source · {p.proof.source}</span>
+                </figcaption>
+              </figure>
             </div>
           </motion.div>
         )}
@@ -152,7 +168,8 @@ function Row({ p, open, onToggle, onHover }: { p: Project; open: boolean; onTogg
 }
 
 export default function ProjectList({ images }: { images: Record<string, string | null> }) {
-  const [open, setOpen] = useState<string | null>(null);
+  // the first project starts open so the Problem → Architecture → Metric format is visible without a click
+  const [open, setOpen] = useState<string | null>(projects[0]?.index ?? null);
   const [hovered, setHovered] = useState<number | null>(null);
   const x = useMotionValue(0);
   const y = useMotionValue(0);
@@ -184,7 +201,7 @@ export default function ProjectList({ images }: { images: Record<string, string 
 
   return (
     <Reveal as="section" id="work" className="relative flex flex-col gap-[clamp(28px,3.6vw,48px)] px-[var(--gutter)] py-[clamp(64px,9vh,112px)]">
-      <SectionHead index="004" label="Selected work" lines={["Selected", "work."]} aside={`${String(projects.length).padStart(2, "0")} projects · click a row`} ask="What's your strongest project?" />
+      <SectionHead index="004" label="Selected work" lines={["Selected", "work."]} aside={`${String(projects.length).padStart(2, "0")} shipped projects · live demos`} ask="What's your strongest project?" />
 
       <ul
         className={`border-t ${hair}`}

@@ -22,7 +22,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
   return (
     <>
       <article className="mx-auto flex max-w-[760px] flex-col px-[var(--gutter)] pt-[clamp(120px,18vh,180px)]">
-        <Link href="/#playground" className="inline-flex items-center gap-2 self-start font-mono text-[11px] uppercase tracking-[0.2em] text-ctp-overlay1 transition-colors hover:text-accent">
+        <Link href="/#playground" className="inline-flex items-center gap-2 self-start font-mono text-[11px] uppercase tracking-[0.2em] text-ctp-subtext0 transition-colors hover:text-accent">
           <ArrowLeft size={14} /> Back home
         </Link>
         <p className="mt-12 font-mono text-[11px] uppercase tracking-[0.2em] text-accent">

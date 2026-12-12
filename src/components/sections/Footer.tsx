@@ -94,7 +94,7 @@ export default function Footer() {
     <Reveal as="footer" id="contact" className="relative overflow-hidden">
       {/* CTA */}
       <div className="flex flex-col gap-10 px-[var(--gutter)] pb-[clamp(56px,9vh,110px)] pt-[clamp(64px,9vh,112px)]">
-        <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.28em] text-ctp-overlay1">
+        <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.28em] text-ctp-subtext0">
           <span className="overflow-hidden">
             <span data-r="mask" className="block">
               (006) Contact

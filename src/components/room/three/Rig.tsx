@@ -2,15 +2,15 @@
 
 import { Environment, Lightformer, PerformanceMonitor } from "@react-three/drei";
 import { useFrame, useThree } from "@react-three/fiber";
-import { Bloom, DepthOfField, EffectComposer, Noise, Outline, ToneMapping, Vignette } from "@react-three/postprocessing";
-import { BlendFunction, type DepthOfFieldEffect, ToneMappingMode } from "postprocessing";
-import { useEffect, useRef } from "react";
+import { Bloom, EffectComposer, Noise, Outline, SMAA, ToneMapping, Vignette } from "@react-three/postprocessing";
+import { BlendFunction, ToneMappingMode } from "postprocessing";
+import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { useTheme } from "@/context/theme";
 import { OVERVIEW, stationById } from "../stations";
 import { roomStore, useRoom } from "../store";
 
-/** Where the camera is looking; shared with depth of field so focus follows the framed object. */
+/** Where the camera is looking (damped), so glides between stations stay smooth. */
 export const focusTarget = new THREE.Vector3(...OVERVIEW.target);
 
 const damp = THREE.MathUtils.damp;
@@ -61,7 +61,8 @@ export function Ambience() {
   return (
     <>
       <color attach="background" args={["#07070c"]} />
-      <fog attach="fog" args={["#07070c", 7, 15]} />
+      {/* far enough that it only softens the room's back corners, never the object in frame */}
+      <fog attach="fog" args={["#07070c", 11, 24]} />
       <ambientLight intensity={0.07} color="#8a90c0" />
       <hemisphereLight args={["#2b3160", "#140e0a", 0.34]} />
       <Environment resolution={128} frames={1}>
@@ -73,50 +74,62 @@ export function Ambience() {
   );
 }
 
-/** Bloom, depth of field, hover outline, film grain, vignette and AgX tone mapping. Low tier drops the costly ones. */
+/**
+ * Bloom, hover outline, a whisper of grain, vignette and tone mapping. No depth of field: it made the
+ * room read as blurry. Neutral tone mapping keeps contrast and colour (AgX looked washed out and foggy).
+ * Anti-aliasing is SMAA: at 2× DPR, 4× MSAA on half-float buffers cost ~10 ms a frame (50 fps on an M4);
+ * SMAA looks the same there and holds 60 fps.
+ */
 export function Effects() {
   const tier = useRoom((s) => s.tier);
   const { accentHex } = useTheme();
-  const dof = useRef<DepthOfFieldEffect>(null);
-
-  useEffect(() => {
-    if (dof.current) dof.current.target = focusTarget;
-  }, [tier]);
 
   const accent = new THREE.Color(accentHex).getHex();
   const high = tier === "high";
 
   const effects = [
-    <Bloom key="bloom" mipmapBlur intensity={0.85} luminanceThreshold={0.9} luminanceSmoothing={0.25} radius={0.72} />,
-    high ? <DepthOfField key="dof" ref={dof} worldFocusRange={2.4} bokehScale={2.2} resolutionScale={0.5} /> : null,
-    high ? <Outline key="outline" blur edgeStrength={4} width={1200} visibleEdgeColor={accent} hiddenEdgeColor={accent} pulseSpeed={0.35} xRay={false} /> : null,
+    <Bloom key="bloom" mipmapBlur intensity={0.7} luminanceThreshold={0.95} luminanceSmoothing={0.2} radius={0.6} />,
+    high ? <Outline key="outline" blur edgeStrength={3.2} width={1024} visibleEdgeColor={accent} hiddenEdgeColor={accent} pulseSpeed={0.35} xRay={false} /> : null,
     // tone map first: grain and vignette are display-space effects and misbehave on HDR values
-    <ToneMapping key="tone" mode={ToneMappingMode.AGX} />,
-    <Noise key="noise" opacity={0.2} blendFunction={BlendFunction.SOFT_LIGHT} />,
-    <Vignette key="vignette" offset={0.28} darkness={0.72} />,
+    <ToneMapping key="tone" mode={ToneMappingMode.NEUTRAL} />,
+    <SMAA key="smaa" />,
+    <Noise key="noise" opacity={0.045} blendFunction={BlendFunction.SOFT_LIGHT} />,
+    <Vignette key="vignette" offset={0.32} darkness={0.55} />,
   ].filter((e): e is React.JSX.Element => e !== null);
 
   return (
-    <EffectComposer multisampling={high ? 4 : 0} enableNormalPass={false}>
+    <EffectComposer multisampling={0} enableNormalPass={false} autoClear={false}>
       {effects}
     </EffectComposer>
   );
 }
 
-/** Drops to the low tier when the frame rate dips; if even that struggles, suggest the 2D site. */
+/**
+ * Drops to the low tier when the frame rate really dips; if even that struggles, suggest the 2D site.
+ * Monitoring starts only after the room has been on screen for a few seconds: shader compilation and
+ * texture uploads in the first frames used to trip it, leaving the room at low resolution for good.
+ */
 export function Performance() {
+  const ready = useRoom((s) => s.ready);
+  const [armed, setArmed] = useState(false);
+  useEffect(() => {
+    if (!ready) return;
+    const t = window.setTimeout(() => setArmed(true), 3500);
+    return () => window.clearTimeout(t);
+  }, [ready]);
+  if (!armed) return null;
   return (
     <PerformanceMonitor
-      flipflops={3}
+      // Upper bound out of reach: drei counts "inclines" toward its flip-flop fallback too, so a fast
+      // machine at a steady 60 fps used to hit the fallback within ~8 s and drop to low quality.
+      bounds={(refresh) => (refresh > 100 ? [58, 1000] : [42, 1000])}
       onDecline={() => {
         if (roomStore.get().tier === "high") roomStore.set({ tier: "low" });
         else roomStore.set({ slow: true });
       }}
-      onFallback={() => roomStore.set({ tier: "low", slow: true })}
     />
   );
 }
-
 /** Marks the room ready after two rendered frames (shaders compiled, first image on screen). */
 export function ReadySignal() {
   const frames = useRef(0);

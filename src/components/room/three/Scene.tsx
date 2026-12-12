@@ -42,7 +42,7 @@ export default function Scene() {
   return (
     <Canvas
       shadows={{ type: THREE.PCFSoftShadowMap }}
-      dpr={tier === "high" ? [1, 1.75] : 1}
+      dpr={tier === "high" ? [1, 2] : [1, 1.5]} // capped: retina-sharp on high, never below 1.5× unless the screen is 1×
       flat
       camera={{ fov: 38, near: 0.05, far: 40, position: [5.2, 3.1, 5.4] }}
       gl={{ antialias: false, powerPreference: "high-performance", stencil: false }}

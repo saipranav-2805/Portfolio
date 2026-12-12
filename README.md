@@ -8,11 +8,13 @@ The site is built so a recruiter gets the essentials in the first screen — rol
 
 ## Featured projects
 
-| Project | What it is | Stack |
-| --- | --- | --- |
-| [HireLens](https://github.com/saipranav-2805/hirelens) | Explainable LLM resume screener with blind PII redaction, strict JSON schemas, a 25-label benchmark and 70 pytest tests in CI | Python, FastAPI, Pydantic, SQLite |
-| [RaktSetu](https://github.com/saipranav-2805/Rakt-Setu) | Emergency blood-donor matching: geospatial search (312 ms p95 over 100k synthetic donors), live updates over SSE, atomic booking | TypeScript, Node.js, Express, MongoDB |
-| [EventX](https://github.com/saipranav-2805/eventX) | Event platform with 30+ REST endpoints, JWT/bcrypt auth, Razorpay payments and generated certificates | React, Node.js, Express, MongoDB |
+| Project | What it is | Live | Stack |
+| --- | --- | --- | --- |
+| [HireLens](https://github.com/saipranav-2805/hirelens) | Explainable LLM resume screener: strict Pydantic schemas, decision computed in code, blind mode, 25/25 benchmark labels, 70 pytest tests in CI | [demo](https://smart-resume-screener-1-363b.onrender.com) | Python, FastAPI, Gemini API, Pydantic, SQLite |
+| [EventX](https://github.com/saipranav-2805/eventX) | Event platform: 22 REST endpoints, JWT/bcrypt auth, Razorpay HMAC signature checks, pdf-lib certificates | [demo](https://event-x-lime.vercel.app) | React, Node.js, Express, MongoDB |
+| [RaktSetu](https://github.com/saipranav-2805/Rakt-Setu) | Emergency blood-donor matching: 2dsphere geo search (312 ms p95 over 100,000 synthetic donors), live updates over SSE, atomic booking | [demo](https://raktsetu-pranav.vercel.app) | TypeScript, React, Node.js, Express, MongoDB |
+
+The demo backends run on Render's free tier. The site pings their health URLs quietly when a visitor lands, and each project card shows "Waking backend (~20–30s)…" until they answer.
 
 ## What's inside this site
 

@@ -7,7 +7,7 @@ export const alt = `${profile.name} — ${profile.headline}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-const STACK = ["Java", "Python", "TypeScript", "FastAPI", "Node.js", "React", "MongoDB", "PostgreSQL"];
+const STACK = ["Java", "Python", "TypeScript", "FastAPI", "Node.js", "React", "MongoDB", "Gemini API"];
 
 export default function Image() {
   const c = PALETTES.mocha;

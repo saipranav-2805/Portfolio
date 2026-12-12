@@ -16,7 +16,7 @@ export default function SectionHead({
 }) {
   return (
     <div className="flex flex-col gap-5">
-      <div className="flex items-center justify-between gap-4 font-mono text-[10px] uppercase tracking-[0.28em] text-ctp-overlay1">
+      <div className="flex items-center justify-between gap-4 font-mono text-[10px] uppercase tracking-[0.28em] text-ctp-subtext0">
         <span className="overflow-hidden">
           <span data-r="mask" className="block">
             ({index}) {label}

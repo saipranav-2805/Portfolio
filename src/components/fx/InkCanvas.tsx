@@ -54,11 +54,11 @@ export default function InkCanvas({ className = "" }: { className?: string }) {
     host.appendChild(canvas);
     const fluid = createFluid(canvas, {
       simRes: 128,
-      dyeRes: window.innerWidth < 768 ? 512 : 1024,
+      dyeRes: window.innerWidth < 768 ? 384 : 768,
       densityDissipation: 1.5,
       velocityDissipation: 1.1,
       pressure: 0.8,
-      pressureIterations: 20,
+      pressureIterations: 14,
       curl: 11,
       splatRadius: 0.18,
     });
@@ -81,11 +81,19 @@ export default function InkCanvas({ className = "" }: { className?: string }) {
     const colorTimer = window.setInterval(() => colorIdx++, 700);
 
     // ── pointer ────────────────────────────────────────────────────────────
+    // Events only record the latest position; the frame loop turns it into ink once per frame,
+    // so fast mice (or 1000 Hz polling) never force extra layout reads or GPU work.
     let last: { x: number; y: number } | null = null;
+    let pending: { x: number; y: number } | null = null;
     const onMove = (e: PointerEvent) => {
+      pending = { x: e.clientX, y: e.clientY };
+    };
+    const drainPointer = () => {
+      if (!pending) return;
       const r = canvas.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width;
-      const y = 1 - (e.clientY - r.top) / r.height;
+      const x = (pending.x - r.left) / r.width;
+      const y = 1 - (pending.y - r.top) / r.height;
+      pending = null;
       if (x < 0 || x > 1 || y < 0 || y > 1) {
         last = null;
         return;
@@ -156,9 +164,13 @@ export default function InkCanvas({ className = "" }: { className?: string }) {
       raf = requestAnimationFrame(loop);
       const dt = Math.min((now - prev) / 1000, 1 / 60);
       prev = now;
-      if (!onScreen || document.hidden || !activeRef.current) return;
+      if (!onScreen || document.hidden || !activeRef.current) {
+        last = pending = null;
+        return;
+      }
       if (reduced && frames > 240) return; // settle into a still composition
       frames++;
+      drainPointer();
       for (let i = queue.length - 1; i >= 0; i--) {
         if (queue[i].at <= now) {
           queue[i].run(fluid);

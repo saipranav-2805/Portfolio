@@ -11,7 +11,7 @@ export default function ThemePanel() {
   return (
     <div className="flex flex-col gap-5">
       <div className="flex items-baseline justify-between">
-        <span className="font-mono text-[10px] uppercase tracking-[0.28em] text-ctp-overlay1">Theme engine</span>
+        <span className="font-mono text-[10px] uppercase tracking-[0.28em] text-ctp-subtext0">Theme engine</span>
         <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--accent)]">
           {FLAVOR_LABELS[flavor]} / {accent}
         </span>
@@ -83,7 +83,7 @@ export default function ThemePanel() {
       >
         <span className="flex flex-col items-start">
           <span className="text-sm text-[var(--ctp-text)]">Ambient ink</span>
-          <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-ctp-overlay1">WebGL fluid background</span>
+          <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-ctp-subtext0">WebGL fluid background</span>
         </span>
         <span
           className="relative h-6 w-11 rounded-full transition-colors"

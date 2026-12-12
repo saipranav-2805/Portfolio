@@ -4,6 +4,6 @@ const NOISE =
 
 export default function Grain() {
   return (
-    <div aria-hidden className="grain pointer-events-none fixed -inset-[50%] z-[90]" style={{ backgroundImage: NOISE }} />
+    <div aria-hidden className="grain pointer-events-none fixed -inset-[12%] z-[90]" style={{ backgroundImage: NOISE }} />
   );
 }

@@ -170,7 +170,7 @@ export default function ClickerCard() {
             transition={{ type: "spring", stiffness: 200, damping: 26 }}
           />
         </div>
-        <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-ctp-overlay1">
+        <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-ctp-subtext0">
           next milestone {next.toLocaleString("en-IN")} · {next - shown} to go
         </span>
       </div>

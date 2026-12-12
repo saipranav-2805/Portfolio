@@ -44,9 +44,9 @@ export const profile = {
   },
   certifications: [
     { name: "Oracle Certified Foundations Associate — Java", issuer: "Oracle", year: "July 2026" },
-    { name: "AWS Academy Cloud Architecting (+ CloudFormation badge)", issuer: "Amazon Web Services", year: "" },
+    { name: "AWS Skill Badges — Cloud Architecting, CloudFormation", issuer: "Amazon Web Services", year: "" },
   ],
-  achievements: ["Solved 250+ DSA problems on LeetCode (Java)"],
+  achievements: ["Solved 250+ data structures and algorithms problems on LeetCode"],
   hobbies: [
     { name: "Football · Real Madrid", note: "Playing on weekends, and never missing a Madrid night. Hala Madrid." },
     { name: "Marvel & Nolan", note: "Superhero marathons, and sci-fi that bends time and space." },
@@ -63,36 +63,37 @@ export const socials = [
   { label: "Resume", href: RESUME_URL },
 ] as const;
 
+/** Mirrors the "Technical Skills" block of public/resume.pdf, so the site and the PDF never disagree. */
 export const techStack = {
-  Languages: ["Java (primary DSA)", "Python", "TypeScript", "JavaScript", "SQL"],
-  "Backend & Web": ["Node.js", "Express.js", "FastAPI", "REST APIs", "Server-Sent Events", "JWT / bcrypt", "React", "Next.js"],
-  "AI & Data": ["Groq / Gemini APIs", "Pydantic", "Structured outputs", "Qdrant", "Sentence Transformers", "LLM evaluation"],
-  "Databases & Tools": ["MongoDB", "PostgreSQL / Supabase", "SQLite", "Git", "GitHub Actions", "Docker", "pytest", "Vitest"],
+  Languages: ["Java", "Python", "TypeScript", "JavaScript", "SQL"],
+  "Backend & Web": ["Node.js", "Express.js", "FastAPI", "REST APIs", "React", "Server-Sent Events", "JWT"],
+  AI: ["Gemini API", "Prompt Engineering", "Structured Outputs", "LLM Evaluation", "Pydantic"],
+  "Databases & Tools": ["MongoDB", "SQLite", "Git", "GitHub Actions (CI)", "Docker", "pytest", "Vitest"],
 } as const;
 
 export const capabilities = [
   {
     title: "Backend & API Engineering",
     description:
-      "Scalable REST APIs, auth flows, payment integrations, and clean data modeling in Java, FastAPI, and Node.js.",
+      "REST APIs in Node.js/Express and FastAPI: JWT auth, rate limiting, signature-verified idempotent webhooks, and MongoDB geospatial queries.",
     icon: "server",
   },
   {
-    title: "Applied AI & RAG Systems",
+    title: "Applied AI Systems",
     description:
-      "End-to-end LLM pipelines, semantic retrieval with Qdrant & Sentence Transformers, structured JSON outputs, and PII redaction.",
+      "LLM features you can trust: schema-validated structured outputs with Pydantic, decisions computed in code, and personal data removed before any model call.",
     icon: "brain",
   },
   {
     title: "Full-Stack Web Apps",
     description:
-      "Responsive React/Next.js interfaces backed by Express, MongoDB, and automated CI/CD deployments.",
+      "React and TypeScript front ends on Express and MongoDB, with live updates streamed over Server-Sent Events.",
     icon: "layout",
   },
   {
-    title: "Embedded & Security Research",
+    title: "Testing & Evaluation",
     description:
-      "Raspberry Pi hardware prototyping and ML-based wireless network intrusion detection research.",
+      "70 pytest tests and a Vitest suite running in GitHub Actions, plus benchmarks that measure latency, cost and model bias.",
     icon: "cpu",
   },
 ] as const;
@@ -105,60 +106,106 @@ export type Project = {
   highlights: string[];
   stack: string[];
   links: { label: string; href: string }[];
-  /** Headline number shown on the work row. Must restate a fact from `highlights`. */
+  /** Headline number shown on the work row. Must restate a fact from `proof`. */
   metric?: { value: string; label: string };
+  /** Problem → Architecture → Verified metric, the order the expanded card reads in. */
+  problem: string;
+  decision: string;
+  architecture: string;
+  proof: { value: string; label: string; detail: string; source: string };
+  /** Health URL of a free-tier backend (Render spins these down when idle); pinged quietly so demos are warm. */
+  wake?: string;
 };
 
 export const projects: Project[] = [
   {
     index: "01",
     metric: { value: "25/25", label: "benchmark labels matched" },
-    title: "HireLens — Smart Resume Screener",
+    title: "HireLens — Explainable AI Resume Screener",
     tagline: "Explainable LLM candidate screening",
     summary:
-      "FastAPI pipeline that parses PDF/DOCX resumes, scores them against a job description with schema-validated LLM output, and explains matched skills, gaps and the shortlist decision.",
+      "Scores a resume against a job description and explains the matched skills, missing skills and shortlist decision.",
+    problem: "An LLM shortlist is useless to a recruiter if it can't explain itself, or if it can be swayed by who the candidate is.",
+    decision: "Strict Pydantic schemas + blind screening",
+    architecture:
+      "FastAPI service calling the Gemini API. Model output must validate against a strict Pydantic JSON schema, and the shortlist decision is computed in code, not by the model. Blind mode removes name and contact details before any model call.",
+    proof: {
+      value: "25/25",
+      label: "shortlist labels matched in a synthetic benchmark",
+      detail: "2.5 s median latency · about $1.70 per 1,000 resumes · 70 pytest tests in CI",
+      source: "HireLens benchmark",
+    },
     highlights: [
-      "Blind Screening mode strips names and contact details before any model call",
-      "Strict Pydantic JSON schema; the final decision is computed in code, not by the model",
-      "Matched all 25 labels in a synthetic benchmark at 2.5 s median latency (~$1.70 / 1,000 resumes)",
-      "Benchmark caught a bias against overqualified candidates; 70 pytest tests run in CI",
+      "Schema-validated model output; the final decision is computed in code",
+      "Blind mode removes name and contact details before any model call",
+      "Matched all 25 shortlist labels in a synthetic benchmark at 2.5 s median latency and about $1.70 per 1,000 resumes",
+      "The benchmark caught a bias against overqualified candidates, fixed in the prompt; 70 pytest tests run in CI",
     ],
-    stack: ["Python", "FastAPI", "Pydantic", "LLM API", "PyPDF", "python-docx", "SQLite", "pytest"],
-    links: [{ label: "GitHub", href: "https://github.com/saipranav-2805/hirelens" }],
+    stack: ["Python", "FastAPI", "Gemini API", "Pydantic", "SQLite", "pytest"],
+    links: [
+      { label: "Live demo", href: "https://smart-resume-screener-1-363b.onrender.com" },
+      { label: "GitHub", href: "https://github.com/saipranav-2805/hirelens" },
+    ],
+    wake: "https://smart-resume-screener-1-363b.onrender.com/health",
   },
   {
     index: "02",
-    metric: { value: "30+", label: "REST endpoints" },
+    metric: { value: "22", label: "REST endpoints" },
     title: "EventX",
     tagline: "Full-stack event management platform",
     summary:
-      "Event platform with ticketing, payments and automatic certificates: 30+ REST endpoints behind JWT/bcrypt auth, Razorpay checkout with verified webhooks, and pdf-lib certificate generation.",
+      "Event platform covering sign-up, registration, Razorpay payments, attendance and certificates, on a React front end and an Express API.",
+    problem: "A paid event needs accounts, payments, attendance and certificates, and nobody should get a seat on a payment that can't be verified.",
+    decision: "JWT/bcrypt auth + Razorpay signature checks + pdf-lib certificates",
+    architecture:
+      "Express 5 REST API on MongoDB with JWT auth and bcrypt password hashing. Razorpay orders are created server-side and every payment is checked with an HMAC-SHA256 signature before it's accepted. pdf-lib generates each attendee's certificate, with a public endpoint to verify it.",
+    proof: {
+      value: "22",
+      label: "REST endpoints across events, registrations, payments and certificates",
+      detail: "HMAC-SHA256 payment verification · pdf-lib certificates and invoices · public certificate check",
+      source: "EventX repository",
+    },
     highlights: [
-      "30+ REST endpoints with role-based JWT auth and bcrypt password hashing",
-      "Razorpay order + signature-verified webhook flow for paid registrations",
-      "Automated pdf-lib participation certificates generated per attendee",
+      "JWT auth with bcrypt password hashing and express-validator input checks",
+      "Razorpay order creation plus HMAC-SHA256 signature verification for paid registrations",
+      "pdf-lib certificates and invoices, with a public certificate-verification endpoint",
     ],
     stack: ["React", "Node.js", "Express", "MongoDB", "JWT", "Razorpay", "pdf-lib"],
-    links: [{ label: "GitHub", href: "https://github.com/saipranav-2805/eventX" }],
+    links: [
+      { label: "Live demo", href: "https://event-x-lime.vercel.app" },
+      { label: "GitHub", href: "https://github.com/saipranav-2805/eventX" },
+    ],
+    wake: "https://eventx-v1vo.onrender.com/",
   },
   {
     index: "03",
-    metric: { value: "312ms", label: "p95 · 100k donors" },
-    title: "RaktSetu",
+    metric: { value: "312 ms", label: "p95 · 100k donors" },
+    title: "RaktSetu — Emergency Blood Donor Matching",
     tagline: "Emergency blood-donor matching",
     summary:
-      "Alerts compatible donors in widening waves (5 → 50 km) and streams acceptances to the requester live over Server-Sent Events, with atomic updates that prevent over-booking.",
+      "Alerts compatible donors in widening waves (5 to 50 km) and shows acceptances to the requester live over Server-Sent Events.",
+    problem: "In an emergency, compatible donors nearby have to be found in seconds, and no request should confirm more donors than the units it needs.",
+    decision: "2dsphere geospatial index + atomic MongoDB updates",
+    architecture:
+      "MongoDB 2dsphere index with $geoNear queries finds nearby eligible donors and ranks them on 5 factors. Alerts go out in widening waves from 5 to 50 km, acceptances stream to the requester over Server-Sent Events, and atomic MongoDB updates stop over-booking.",
+    proof: {
+      value: "312 ms",
+      label: "p95 geo search across 100,000 synthetic donors",
+      detail: "local benchmark · 50 simultaneous accepts for 2 units → exactly 2 confirmed, 48 waitlisted",
+      source: "RaktSetu benchmark",
+    },
     highlights: [
-      "50 simultaneous accepts for 2 units → exactly 2 confirmed, 48 waitlisted (atomic MongoDB updates)",
-      "Geospatial donor search: 312 ms p95 across 100,000 synthetic donors, ranked on 5 factors",
-      "WhatsApp OTP login, rate limiting, signature-verified idempotent webhooks",
-      "Vitest suite running in a GitHub Actions pipeline",
+      "Geospatial donor search: 312 ms p95 across 100,000 synthetic donors (local benchmark), ranked on 5 factors",
+      "50 simultaneous accepts for 2 units confirmed exactly 2 and waitlisted 48 (atomic MongoDB updates)",
+      "WhatsApp OTP login, rate limiting, and signature-verified, idempotent webhooks",
+      "Tested with Vitest in a GitHub Actions pipeline",
     ],
     stack: ["TypeScript", "React", "Node.js", "Express", "MongoDB", "SSE", "Vitest", "GitHub Actions"],
     links: [
-      { label: "Live", href: "https://raktsetu-pranav.vercel.app" },
+      { label: "Live demo", href: "https://raktsetu-pranav.vercel.app" },
       { label: "GitHub", href: "https://github.com/saipranav-2805/Rakt-Setu" },
     ],
+    wake: "https://rakt-setu-6452.onrender.com/health",
   },
 ];
 
@@ -173,13 +220,13 @@ export const snapshot = {
   status: "Open to SWE / AI engineering roles & internships",
   now: [
     { k: "Now", v: "Final-year B.Tech CSE · VIT-AP" },
-    { k: "Focus", v: "Backend · RAG / LLM pipelines · real-time" },
+    { k: "Focus", v: "Backend · LLM pipelines · real-time systems" },
     { k: "Shipped", v: "HireLens · RaktSetu · EventX" },
   ],
   stats: [
     { value: 8.79, decimals: 2, suffix: "", label: "CGPA / 10", note: "B.Tech CSE · VIT-AP" },
-    { value: 250, decimals: 0, suffix: "+", label: "DSA problems", note: "LeetCode · Java" },
     { value: 312, decimals: 0, suffix: "ms", label: "p95 geo search", note: "100k synthetic donors · RaktSetu" },
+    { value: 25, decimals: 0, suffix: "/25", label: "benchmark labels matched", note: "HireLens · synthetic benchmark" },
     { value: 70, decimals: 0, suffix: "", label: "pytest tests in CI", note: "HireLens" },
   ],
   flagship: ["01", "03", "02"], // project indexes, in display order

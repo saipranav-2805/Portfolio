@@ -11,79 +11,252 @@ import { canvasTexture, siteFonts } from "../textures";
 import { MAT } from "./parts";
 
 /**
- * Small things that say who lives here: a Madrid scarf over the guitar, a space-time poster for the
+ * Small things that say who lives here: a Madrid home jersey over the guitar, a space-time poster for the
  * Nolan / sci-fi side, a glowing reactor for the superhero side, a controller and a lo-fi speaker.
- * Everything is generic and drawn in code: no crests, logos or film art.
+ * Everything is generic and drawn in code: no real crests, sponsor or maker logos, or film art.
  */
 
 const DESK_Y = 0.757;
 const WALL_Z = -2.487;
 
-/* ── Real Madrid scarf, pinned at both ends so it sags ─────────────────── */
+/* ── Real Madrid home jersey on a hanger, over the guitar ─────────────── */
 
-function Scarf() {
-  const { geo, tex } = useMemo(() => {
-    const W = 1.15;
-    const H = 0.15;
-    const g = new THREE.PlaneGeometry(W, H, 48, 2);
-    const p = g.attributes.position as THREE.BufferAttribute;
-    for (let i = 0; i < p.count; i++) {
-      const u = p.getX(i) / (W / 2); // -1..1
-      p.setY(i, p.getY(i) - 0.085 * (1 - u * u));
-      p.setZ(i, 0.018 * (1 - u * u) + Math.sin(u * 9) * 0.003);
-    }
-    g.computeVertexNormals();
+// Outline of a long-sleeved shirt hanging on a hanger (metres, origin at the collar, y up).
+function shirtShape() {
+  const s = new THREE.Shape();
+  s.moveTo(-0.075, 0.012); // left side of the neck
+  s.quadraticCurveTo(-0.17, -0.005, -0.235, -0.035); // shoulder seam
+  s.quadraticCurveTo(-0.3, -0.06, -0.325, -0.13); // shoulder drop into the sleeve
+  s.lineTo(-0.36, -0.6); // outer sleeve
+  s.quadraticCurveTo(-0.355, -0.64, -0.315, -0.645); // cuff
+  s.lineTo(-0.275, -0.64);
+  s.lineTo(-0.252, -0.21); // inner sleeve up to the armpit
+  s.lineTo(-0.248, -0.7); // body side
+  s.quadraticCurveTo(0, -0.725, 0.248, -0.7); // hem
+  s.lineTo(0.252, -0.21);
+  s.lineTo(0.275, -0.64);
+  s.lineTo(0.315, -0.645);
+  s.quadraticCurveTo(0.355, -0.64, 0.36, -0.6);
+  s.lineTo(0.325, -0.13);
+  s.quadraticCurveTo(0.3, -0.06, 0.235, -0.035);
+  s.quadraticCurveTo(0.17, -0.005, 0.075, 0.012);
+  s.quadraticCurveTo(0.04, -0.07, 0, -0.085); // V-neck
+  s.quadraticCurveTo(-0.04, -0.07, -0.075, 0.012);
+  return s;
+}
+const SHIRT = { minX: -0.37, maxX: 0.37, minY: -0.735, maxY: 0.02 };
 
-    const { ctx, tex } = canvasTexture(1536, 200);
-    const f = siteFonts();
-    ctx.fillStyle = "#f4f2ec";
-    ctx.fillRect(0, 0, 1536, 200);
-    const band = (y: number, h: number, c: string) => {
-      ctx.fillStyle = c;
-      ctx.fillRect(0, y, 1536, h);
-    };
-    band(10, 12, "#1d2a5c");
-    band(26, 5, "#d7b04b");
-    band(169, 5, "#d7b04b");
-    band(178, 12, "#1d2a5c");
-    // knitted rows
-    ctx.globalAlpha = 0.06;
-    for (let y = 0; y < 200; y += 4) band(y, 1, "#000");
-    ctx.globalAlpha = 1;
-    ctx.fillStyle = "#1d2a5c";
-    ctx.font = `800 96px ${f.sans}`;
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    ctx.fillText("HALA  MADRID", 768, 104);
-    ctx.fillStyle = "#d7b04b";
-    [150, 1386].forEach((x) => {
+function drawJersey(ctx: CanvasRenderingContext2D, W: number, H: number) {
+  const f = siteFonts();
+  const X = (x: number) => ((x - SHIRT.minX) / (SHIRT.maxX - SHIRT.minX)) * W;
+  const Y = (y: number) => ((SHIRT.maxY - y) / (SHIRT.maxY - SHIRT.minY)) * H;
+  const navy = "#1b2a5e";
+  const teal = "#1f9fae";
+  const gold = "#d4af4a";
+
+  ctx.fillStyle = "#f6f6f2";
+  ctx.fillRect(0, 0, W, H);
+  // the fabric's subtle diagonal weave
+  ctx.save();
+  ctx.globalAlpha = 0.05;
+  ctx.strokeStyle = "#9aa4b4";
+  ctx.lineWidth = 6;
+  for (let i = -H; i < W; i += 22) {
+    ctx.beginPath();
+    ctx.moveTo(i, 0);
+    ctx.lineTo(i + H, H);
+    ctx.stroke();
+  }
+  ctx.restore();
+
+  // shoulder trim: teal band with a navy pinline, running from the collar down the outer sleeve
+  const trim = (side: 1 | -1) => {
+    ctx.save();
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    const path = () => {
       ctx.beginPath();
-      ctx.arc(x, 100, 14, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.moveTo(X(side * 0.09), Y(0.0));
+      ctx.quadraticCurveTo(X(side * 0.2), Y(-0.02), X(side * 0.27), Y(-0.06));
+      ctx.quadraticCurveTo(X(side * 0.31), Y(-0.1), X(side * 0.322), Y(-0.17));
+    };
+    path();
+    ctx.strokeStyle = teal;
+    ctx.lineWidth = W * 0.03;
+    ctx.stroke();
+    path();
+    ctx.strokeStyle = navy;
+    ctx.lineWidth = W * 0.006;
+    ctx.stroke();
+    // cuff
+    ctx.fillStyle = teal;
+    ctx.beginPath();
+    ctx.moveTo(X(side * 0.358), Y(-0.575));
+    ctx.lineTo(X(side * 0.272), Y(-0.585));
+    ctx.lineTo(X(side * 0.276), Y(-0.65));
+    ctx.lineTo(X(side * 0.362), Y(-0.65));
+    ctx.closePath();
+    ctx.fill();
+    ctx.fillStyle = navy;
+    ctx.fillRect(Math.min(X(side * 0.272), X(side * 0.36)), Y(-0.588), Math.abs(X(0.36) - X(0.272)), W * 0.004);
+    ctx.restore();
+  };
+  trim(1);
+  trim(-1);
+
+  // V-neck collar: navy with a teal inner edge
+  ctx.save();
+  ctx.lineJoin = "round";
+  ctx.beginPath();
+  ctx.moveTo(X(-0.082), Y(0.012));
+  ctx.quadraticCurveTo(X(-0.042), Y(-0.072), X(0), Y(-0.09));
+  ctx.quadraticCurveTo(X(0.042), Y(-0.072), X(0.082), Y(0.012));
+  ctx.strokeStyle = navy;
+  ctx.lineWidth = W * 0.026;
+  ctx.stroke();
+  ctx.strokeStyle = teal;
+  ctx.lineWidth = W * 0.008;
+  ctx.stroke();
+  ctx.restore();
+
+  // generic gold crest (crown over a ring): a nod to the club, not its badge
+  const cx = X(0.115);
+  const cy = Y(-0.2);
+  const r = W * 0.04;
+  ctx.save();
+  ctx.fillStyle = gold;
+  ctx.strokeStyle = gold;
+  ctx.lineWidth = W * 0.007;
+  ctx.beginPath();
+  ctx.arc(cx, cy, r, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(cx - r * 0.8, cy - r * 1.05);
+  ctx.lineTo(cx - r * 0.8, cy - r * 1.7);
+  ctx.lineTo(cx - r * 0.4, cy - r * 1.35);
+  ctx.lineTo(cx, cy - r * 1.85);
+  ctx.lineTo(cx + r * 0.4, cy - r * 1.35);
+  ctx.lineTo(cx + r * 0.8, cy - r * 1.7);
+  ctx.lineTo(cx + r * 0.8, cy - r * 1.05);
+  ctx.closePath();
+  ctx.fill();
+  ctx.fillStyle = navy;
+  ctx.font = `700 ${Math.round(r * 1.05)}px ${f.display}`;
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillText("M", cx, cy + r * 0.05);
+  ctx.restore();
+
+  // chest text where a sponsor would sit
+  ctx.save();
+  ctx.fillStyle = navy;
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.font = `italic 600 ${Math.round(W * 0.058)}px ${f.display}`;
+  ctx.fillText("Hala", X(0), Y(-0.315));
+  ctx.font = `800 ${Math.round(W * 0.075)}px ${f.sans}`;
+  ctx.fillText("MADRID", X(0), Y(-0.385));
+  ctx.restore();
+
+  // soft vertical folds from hanging
+  const folds = [-0.17, -0.06, 0.05, 0.16];
+  folds.forEach((fx, i) => {
+    const g = ctx.createLinearGradient(X(fx - 0.03), 0, X(fx + 0.03), 0);
+    g.addColorStop(0, "rgba(30,40,70,0)");
+    g.addColorStop(0.5, `rgba(30,40,70,${0.05 + (i % 2) * 0.03})`);
+    g.addColorStop(1, "rgba(30,40,70,0)");
+    ctx.fillStyle = g;
+    ctx.fillRect(X(fx - 0.03), Y(-0.24), X(fx + 0.03) - X(fx - 0.03), H);
+  });
+  // a little shade under the arms and at the hem
+  const hem = ctx.createLinearGradient(0, Y(-0.62), 0, H);
+  hem.addColorStop(0, "rgba(20,25,45,0)");
+  hem.addColorStop(1, "rgba(20,25,45,0.12)");
+  ctx.fillStyle = hem;
+  ctx.fillRect(0, Y(-0.62), W, H);
+}
+
+function Jersey() {
+  const { geo, tex } = useMemo(() => {
+    const g = new THREE.ExtrudeGeometry(shirtShape(), {
+      depth: 0.008,
+      bevelEnabled: true,
+      bevelThickness: 0.006,
+      bevelSize: 0.005,
+      bevelSegments: 3,
+      curveSegments: 18,
     });
+    // map every vertex's x/y onto the canvas, so the print lines up with the outline
+    const pos = g.attributes.position as THREE.BufferAttribute;
+    const uv = g.attributes.uv as THREE.BufferAttribute;
+    for (let i = 0; i < pos.count; i++) {
+      uv.setXY(
+        i,
+        (pos.getX(i) - SHIRT.minX) / (SHIRT.maxX - SHIRT.minX),
+        (pos.getY(i) - SHIRT.minY) / (SHIRT.maxY - SHIRT.minY),
+      );
+    }
+    uv.needsUpdate = true;
+    g.computeVertexNormals();
+    const W = 1024;
+    const H = Math.round((W * (SHIRT.maxY - SHIRT.minY)) / (SHIRT.maxX - SHIRT.minX));
+    const { ctx, tex } = canvasTexture(W, H);
+    drawJersey(ctx, W, H);
     return { geo: g, tex };
   }, []);
 
+  const swing = useRef<THREE.Group>(null);
+  const push = useRef(0);
+  useFrame(({ clock }, dt) => {
+    if (!swing.current) return;
+    push.current = THREE.MathUtils.damp(push.current, 0, 1.6, dt);
+    const t = clock.elapsedTime;
+    swing.current.rotation.z = Math.sin(t * 0.7) * 0.006 + Math.sin(t * 3.1) * push.current * 0.05;
+  });
+
+  const hookY = 0.09;
   return (
-    <group position={[1.98, 1.56, WALL_Z + 0.01]}>
-      <mesh geometry={geo} castShadow receiveShadow>
-        <meshStandardMaterial map={tex} roughness={0.95} side={THREE.DoubleSide} />
+    <group position={[1.98, 1.74, WALL_Z + 0.006]} scale={0.8}>
+      {/* wall peg */}
+      <mesh position={[0, hookY + 0.012, 0.012]} rotation-x={Math.PI / 2}>
+        <cylinderGeometry args={[0.008, 0.01, 0.028, 16]} />
+        <meshStandardMaterial color="#b8b2a6" metalness={0.85} roughness={0.3} />
       </mesh>
-      {/* pins and tassels */}
-      {[-1, 1].map((s) => (
-        <group key={s} position={[s * 0.575, 0, 0.01]}>
-          <mesh>
-            <sphereGeometry args={[0.009, 10, 10]} />
-            <meshStandardMaterial color="#d7b04b" metalness={0.8} roughness={0.3} />
+      <group
+        ref={swing}
+        position={[0, hookY, 0.03]}
+        onClick={(e) => {
+          e.stopPropagation();
+          push.current = 1;
+          roomAudio.blip(true);
+        }}
+        onPointerOver={(e) => {
+          e.stopPropagation();
+          document.body.style.cursor = "pointer";
+        }}
+        onPointerOut={() => (document.body.style.cursor = "")}
+      >
+        {/* hook */}
+        <mesh position={[0, -0.012, 0]} rotation-z={Math.PI * 0.1}>
+          <torusGeometry args={[0.018, 0.0022, 8, 24, Math.PI * 1.4]} />
+          <meshStandardMaterial color="#c9c4b8" metalness={0.9} roughness={0.25} />
+        </mesh>
+        <mesh position={[0, -0.05, 0]}>
+          <cylinderGeometry args={[0.0022, 0.0022, 0.04, 8]} />
+          <meshStandardMaterial color="#c9c4b8" metalness={0.9} roughness={0.25} />
+        </mesh>
+        {/* wooden hanger arms, sitting just inside the shoulders */}
+        {[-1, 1].map((side) => (
+          <mesh key={side} position={[side * 0.11, -0.095, -0.004]} rotation-z={side * -0.26}>
+            <boxGeometry args={[0.235, 0.016, 0.02]} />
+            <meshStandardMaterial color="#8a5a32" roughness={0.55} />
           </mesh>
-          {Array.from({ length: 6 }, (_, i) => (
-            <mesh key={i} position={[s * 0.012, -0.03 + (i - 2.5) * 0.024, 0]} rotation-z={s * 0.08}>
-              <boxGeometry args={[0.05, 0.006, 0.003]} />
-              <meshStandardMaterial color={i % 2 ? "#f4f2ec" : "#1d2a5c"} roughness={1} />
-            </mesh>
-          ))}
-        </group>
-      ))}
+        ))}
+        <mesh geometry={geo} position={[0, -hookY, -0.012]} rotation-x={-0.035} castShadow receiveShadow>
+          {/* a faint self-light from its own print keeps the white reading white under the room's warm lamps */}
+          <meshStandardMaterial map={tex} emissiveMap={tex} emissive="#ffffff" emissiveIntensity={0.14} roughness={0.82} />
+        </mesh>
+      </group>
     </group>
   );
 }
@@ -369,7 +542,7 @@ function Speaker() {
 export default function Personality() {
   return (
     <>
-      <Scarf />
+      <Jersey />
       <SpacetimePoster />
       <Reactor />
       <Controller />

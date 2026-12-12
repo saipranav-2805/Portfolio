@@ -270,7 +270,7 @@ export function drawMonitor(ctx: CanvasRenderingContext2D, p: Palette, accent: s
   ctx.fillRect(0, H - 34, W, 34);
   ctx.fillStyle = p.crust;
   ctx.font = `14px ${f.mono}`;
-  ctx.fillText("●  main   ·   5 projects   ·   click the monitor to open", 20, H - 12);
+  ctx.fillText(`●  main   ·   ${projects.length} projects   ·   click the monitor to open`, 20, H - 12);
 
   // faint scanlines
   ctx.fillStyle = "rgba(0,0,0,0.06)";
@@ -280,7 +280,7 @@ export function drawMonitor(ctx: CanvasRenderingContext2D, p: Palette, accent: s
 const TERMINAL_SCRIPT: { cmd: string; out: string[] }[] = [
   { cmd: "whoami", out: ["pranav — backend & applied-AI engineer"] },
   { cmd: "cat stack.txt", out: Object.entries(techStack).map(([label, items]) => `${label.split(" ")[0].padEnd(10)} ${items.slice(0, 4).join(" · ")}`) },
-  { cmd: "pytest -q hirelens/", out: ["......................................  [100%]", "70 passed in 3.41s"] },
+  { cmd: "pytest -q hirelens/", out: ["......................................  [100%]", "70 passed"] },
 ];
 
 /** Total characters typed per loop, used to drive the typing animation. */

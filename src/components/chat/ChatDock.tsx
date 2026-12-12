@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion, useDragControls } from "framer-motion";
-import { ArrowUp, ArrowUpRight, Check, Copy, CornerDownRight, FileText, RotateCcw, Sparkles, Square, X } from "lucide-react";
+import { ArrowUp, ArrowUpRight, Check, Copy, CornerDownRight, Download, Mail, RotateCcw, Sparkles, Square, X } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useLenis } from "@/components/motion/SmoothScroll";
@@ -21,11 +21,12 @@ type Message = {
 };
 
 const STORE_KEY = "sp-chat-v1";
+/** One-click recruiter prompts (same list as the server's persona STARTERS). */
 const STARTERS = [
-  "What's your strongest project?",
-  "Are you open to internships?",
-  "What's your backend stack?",
-  "How did you test HireLens?",
+  "Summarize Sai's backend & AI stack",
+  "Walk through HireLens's architecture",
+  "Why is he a fit for SWE / AI roles?",
+  "Confirm graduation date & availability",
 ];
 const hair = "border-[color-mix(in_srgb,var(--ctp-text)_10%,transparent)]";
 const spring = { type: "spring", stiffness: 280, damping: 32 } as const;
@@ -115,15 +116,20 @@ function ActionChip({ a, onRun, copied }: { a: ChatAction; onRun: (a: ChatAction
   const cls = `inline-flex items-center gap-1.5 rounded-full border ${hair} bg-ctp-base/40 px-3 py-1.5 font-mono text-[11px] text-ctp-subtext1 transition-colors hover:border-accent hover:text-accent`;
   if (a.kind === "resume")
     return (
-      <a href={RESUME_URL} target="_blank" rel="noreferrer" className={cls}>
-        <FileText size={12} /> Résumé
+      <a href={RESUME_URL} download="Sai-Pranav-Yellaram-Resume.pdf" className={cls}>
+        <Download size={12} /> Download résumé
       </a>
     );
   if (a.kind === "email")
     return (
-      <button type="button" className={cls} onClick={() => onRun(a)}>
-        {copied ? <Check size={12} /> : <Copy size={12} />} {copied ? "Copied" : "Copy email"}
-      </button>
+      <span className="inline-flex items-center gap-1">
+        <a href={`mailto:${EMAIL}`} className={cls}>
+          <Mail size={12} /> {EMAIL}
+        </a>
+        <button type="button" aria-label={copied ? "Email copied" : "Copy email address"} title="Copy email" className={`${cls} !px-2`} onClick={() => onRun(a)}>
+          {copied ? <Check size={12} /> : <Copy size={12} />}
+        </button>
+      </span>
     );
   return (
     <button type="button" className={cls} onClick={() => onRun(a)}>
@@ -304,7 +310,7 @@ export default function ChatDock() {
   const asked = new Set(messages.filter((m) => m.role === "user").map((m) => m.content.trim().toLowerCase()));
   const followUps = (lastBot?.followUps ?? []).filter((q) => !asked.has(q.toLowerCase()));
 
-  const status = mode === "groq" ? "llama 3.3 · live" : mode === "local" ? "offline notes" : "answers from my notes";
+  const status = mode === "local" ? "offline notes" : "résumé-grounded";
 
   return (
     <>
@@ -382,7 +388,7 @@ export default function ChatDock() {
                   <span className="font-display text-[1.4rem] leading-none tracking-[-0.02em] text-ctp-text">
                     Pranav <em className="text-accent">AI</em>
                   </span>
-                  <span className="mt-1.5 truncate font-mono text-[10px] uppercase tracking-[0.18em] text-ctp-overlay1">
+                  <span className="mt-1.5 truncate font-mono text-[10px] uppercase tracking-[0.18em] text-ctp-subtext0">
                     AI version of me · {status}
                   </span>
                 </div>
@@ -408,15 +414,16 @@ export default function ChatDock() {
                 {messages.length === 0 ? (
                   <div className="flex min-h-full flex-col justify-end gap-7">
                     <div>
-                      <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-ctp-overlay1">(007) Ask me</p>
+                      <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-ctp-subtext0">(007) Ask me</p>
                       <h3 className="mt-3 font-display text-[clamp(2.4rem,9vw,3rem)] leading-[0.95] tracking-[-0.03em] text-ctp-text">
                         Ask me <em className="text-accent">anything.</em>
                       </h3>
-                      <p className="mt-3 max-w-[36ch] text-[14px] leading-relaxed text-ctp-subtext0">
-                        I&apos;m an AI version of Pranav. I answer only from his notes: projects, stack, education and availability.
+                      <p className="mt-3 max-w-[38ch] text-[14px] leading-relaxed text-ctp-subtext0">
+                        I&apos;m an AI version of Pranav. I answer only from his résumé and project notes, and point you to his email for anything else.
                       </p>
                     </div>
-                    <ul className="flex flex-col gap-2">
+                    <p className="-mb-4 font-mono text-[10px] uppercase tracking-[0.22em] text-ctp-subtext0">Quick questions · one click</p>
+                    <ul className="flex flex-col gap-2" aria-label="Suggested questions">
                       {STARTERS.map((s, i) => (
                         <motion.li key={s} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ ...spring, delay: 0.15 + i * 0.06 }}>
                           <button
@@ -442,7 +449,7 @@ export default function ChatDock() {
                         </motion.li>
                       ) : (
                         <motion.li key={m.id} className="flex flex-col gap-2.5" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={spring}>
-                          <span className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-ctp-overlay1">
+                          <span className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-ctp-subtext0">
                             <span className={`h-1.5 w-1.5 rounded-full ${m.error ? "bg-ctp-red" : "bg-accent"}`} /> Pranav AI
                           </span>
                           {m.content ? (
@@ -456,7 +463,7 @@ export default function ChatDock() {
                             <motion.p
                               initial={{ opacity: 0 }}
                               animate={{ opacity: 1 }}
-                              className="font-mono text-[10px] uppercase tracking-[0.16em] text-ctp-overlay0"
+                              className="font-mono text-[10px] uppercase tracking-[0.16em] text-ctp-subtext0"
                             >
                               from · {m.sources.join(" · ")}
                             </motion.p>
@@ -545,7 +552,7 @@ export default function ChatDock() {
                     </motion.button>
                   )}
                 </div>
-                <p className="mt-2 px-2 font-mono text-[9.5px] uppercase tracking-[0.16em] text-ctp-overlay0">
+                <p className="mt-2 px-2 font-mono text-[9.5px] uppercase tracking-[0.16em] text-ctp-subtext0">
                   AI · grounded in Pranav&apos;s notes · can still be wrong
                 </p>
               </form>

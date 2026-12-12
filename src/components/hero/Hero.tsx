@@ -1,7 +1,7 @@
 "use client";
 
 import { gsap } from "gsap";
-import { ArrowDownRight, ArrowUpRight, FileText, Mail } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, Download, FileText, Mail } from "lucide-react";
 import { useEffect, useLayoutEffect, useRef } from "react";
 import AskAI from "@/components/chat/AskAI";
 import InkCanvas from "@/components/fx/InkCanvas";
@@ -18,7 +18,8 @@ const useIso = typeof window === "undefined" ? useEffect : useLayoutEffect;
 const hair = "border-[color-mix(in_srgb,var(--ctp-text)_12%,transparent)]";
 
 /** The stack a recruiter scans for, in plain sight. */
-const CORE_STACK = ["Java", "Python", "TypeScript", "FastAPI", "Node.js", "React / Next.js", "PostgreSQL", "MongoDB", "Qdrant", "Docker"];
+// Straight from the résumé's Technical Skills, so the two never disagree.
+const CORE_STACK = ["Java", "Python", "TypeScript", "Node.js", "Express.js", "FastAPI", "React", "MongoDB", "Gemini API", "Docker"];
 
 /** "*word*" → italic display + accent. */
 export function Em({ text }: { text: string }) {
@@ -159,16 +160,29 @@ export default function Hero() {
                   See my work <ArrowDownRight size={16} />
                 </a>
               </Magnetic>
-              <a
-                href={RESUME_URL}
-                target="_blank"
-                rel="noreferrer"
-                data-cursor="pdf"
-                className={`flex items-center gap-2 rounded-full border px-4 py-2.5 text-[14px] text-[var(--ctp-text)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] ${hair}`}
-              >
-                <FileText size={15} /> Résumé
-              </a>
-              <AskAI variant="glass" q="Who is Pranav?" label="Ask my AI" />
+              {/* opens the one-page PDF in a new tab; the arrow beside it downloads it directly */}
+              <span className={`flex items-stretch overflow-hidden rounded-full border transition-colors hover:border-[var(--accent)] ${hair}`}>
+                <a
+                  href={RESUME_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                  data-cursor="pdf"
+                  className="flex items-center gap-2 py-2.5 pl-4 pr-3 text-[14px] text-[var(--ctp-text)] transition-colors hover:text-[var(--accent)]"
+                >
+                  <FileText size={15} /> Résumé
+                </a>
+                <a
+                  href={RESUME_URL}
+                  download="Sai-Pranav-Yellaram-Resume.pdf"
+                  aria-label="Download résumé (PDF)"
+                  title="Download résumé (PDF)"
+                  data-cursor="save"
+                  className={`grid place-items-center border-l px-3 text-[var(--ctp-subtext1)] transition-colors hover:text-[var(--accent)] ${hair}`}
+                >
+                  <Download size={15} />
+                </a>
+              </span>
+              <AskAI variant="glass" label="Ask my AI" />
               <span className="mx-1 hidden h-5 w-px bg-[color-mix(in_srgb,var(--ctp-text)_14%,transparent)] sm:block" />
               {[
                 { href: GITHUB_URL, label: "GitHub", Icon: GithubIcon },
@@ -201,12 +215,12 @@ export default function Hero() {
             <dl className="flex flex-col gap-3.5">
               {snapshot.now.map((n) => (
                 <div key={n.k} className="grid grid-cols-[4.6rem_1fr] gap-3">
-                  <dt className="pt-0.5 font-mono text-[10px] uppercase tracking-[0.2em] text-ctp-overlay1">{n.k}</dt>
+                  <dt className="pt-0.5 font-mono text-[10px] uppercase tracking-[0.2em] text-ctp-subtext0">{n.k}</dt>
                   <dd className="text-[14.5px] leading-snug text-[var(--ctp-text)]">{n.v}</dd>
                 </div>
               ))}
               <div className="grid grid-cols-[4.6rem_1fr] gap-3">
-                <dt className="pt-0.5 font-mono text-[10px] uppercase tracking-[0.2em] text-ctp-overlay1">Certified</dt>
+                <dt className="pt-0.5 font-mono text-[10px] uppercase tracking-[0.2em] text-ctp-subtext0">Certified</dt>
                 <dd className="text-[14.5px] leading-snug text-[var(--ctp-text)]">Oracle Java · AWS Cloud Architecting</dd>
               </div>
             </dl>
@@ -237,7 +251,7 @@ export default function Hero() {
                 <span className="text-[0.5em] italic text-[var(--accent)]">{s.suffix}</span>
               </span>
               <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-[var(--ctp-text)]">{s.label}</span>
-              <span className="text-[12px] text-ctp-overlay1">{s.note}</span>
+              <span className="text-[12px] text-ctp-subtext0">{s.note}</span>
             </div>
           ))}
         </div>
@@ -246,11 +260,11 @@ export default function Hero() {
       {/* the rest of the 20-second read, right under the fold */}
       <Reveal id="snapshot" className="relative z-10 grid grid-cols-1 gap-x-10 gap-y-8 px-[var(--gutter)] pb-[clamp(40px,7vh,80px)] pt-[clamp(18px,3vh,32px)] lg:grid-cols-[1.35fr_1fr]">
         <div className="flex flex-col">
-          <span data-r="rise" className="mb-2 font-mono text-[10px] uppercase tracking-[0.28em] text-ctp-overlay1">
+          <span data-r="rise" className="mb-2 font-mono text-[10px] uppercase tracking-[0.28em] text-ctp-subtext0">
             Flagship work
           </span>
           {flagship.map((p) => {
-            const link = p.links.find((l) => l.label === "Live") ?? p.links[0];
+            const link = p.links.find((l) => l.label === "Live demo") ?? p.links[0];
             return (
               <a
                 key={p.index}
@@ -258,7 +272,7 @@ export default function Hero() {
                 href={link.href}
                 target="_blank"
                 rel="noreferrer"
-                data-cursor={link.label === "Live" ? "live" : "code"}
+                data-cursor={link.label === "Live demo" ? "live" : "code"}
                 className={`snap-row group grid grid-cols-[2.2rem_1fr_auto] items-center gap-x-3 border-t py-[clamp(10px,1.6vh,16px)] ${hair}`}
               >
                 <span className="font-mono text-[11px] text-[var(--accent)]">{p.index}</span>
@@ -279,17 +293,17 @@ export default function Hero() {
         </div>
 
         <dl className="flex flex-col gap-3 text-[13.5px] leading-snug">
-          <span data-r="rise" className="mb-1 font-mono text-[10px] uppercase tracking-[0.28em] text-ctp-overlay1">
+          <span data-r="rise" className="mb-1 font-mono text-[10px] uppercase tracking-[0.28em] text-ctp-subtext0">
             Toolkit
           </span>
           {Object.entries(techStack).map(([k, v]) => (
             <div key={k} data-r="rise" className="grid grid-cols-[7rem_1fr] gap-x-4">
-              <dt className="pt-0.5 font-mono text-[10px] uppercase tracking-[0.2em] text-ctp-overlay1">{k.replace(" & ", " / ")}</dt>
+              <dt className="pt-0.5 font-mono text-[10px] uppercase tracking-[0.2em] text-ctp-subtext0">{k.replace(" & ", " / ")}</dt>
               <dd className="text-[var(--ctp-subtext1)]">{v.join(" · ")}</dd>
             </div>
           ))}
           <div data-r="rise" className="grid grid-cols-[7rem_1fr] gap-x-4">
-            <dt className="pt-0.5 font-mono text-[10px] uppercase tracking-[0.2em] text-ctp-overlay1">Education</dt>
+            <dt className="pt-0.5 font-mono text-[10px] uppercase tracking-[0.2em] text-ctp-subtext0">Education</dt>
             <dd className="text-[var(--ctp-subtext1)]">
               B.Tech CSE, VIT-AP · {profile.education.detail.split(" · ").slice(1).join(" · ")}
             </dd>

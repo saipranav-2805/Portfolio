@@ -274,7 +274,7 @@ export function createFluid(canvas: HTMLCanvasElement, cfg: FluidConfig = DEFAUL
   };
 
   const sizeCanvas = () => {
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    const dpr = 1; // the ink is soft and blurry by nature: extra pixels cost GPU time and add nothing visible
     const w = Math.max(1, Math.floor(canvas.clientWidth * dpr));
     const h = Math.max(1, Math.floor(canvas.clientHeight * dpr));
     if (canvas.width !== w || canvas.height !== h) {

@@ -68,15 +68,67 @@ body {
   html.has-cursor * {
     cursor: none !important;
   }
+  html.has-cursor :is(input, textarea, [contenteditable="true"]) {
+    cursor: text !important;
+  }
 }
+.cursor-root {
+  transition: opacity 0.25s ease;
+  contain: strict;
+}
+/* size changes are scale transforms (compositor-only), never width/height */
 .cursor-ring {
-  border: 1px solid color-mix(in srgb, var(--ctp-text) 55%, transparent);
-  color: var(--ctp-crust);
-  backdrop-filter: invert(0);
+  width: 84px;
+  height: 84px;
+  margin: -42px 0 0 -42px;
+  border: 1.5px solid color-mix(in srgb, var(--ctp-text) 55%, transparent);
+  color: var(--on-accent, var(--ctp-crust));
+  transform: scale(0.4);
+  transition:
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    opacity 0.25s ease;
 }
-.cursor-ring:has(span:not(:empty)) {
+.cursor-ring > span {
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.cursor-dot {
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+}
+.cursor-root[data-mode="link"] .cursor-ring {
+  transform: scale(0.62);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  border-color: var(--accent);
+}
+.cursor-root[data-mode="link"] .cursor-dot {
+  transform: scale(0.5);
+}
+.cursor-root[data-mode="label"] .cursor-ring {
+  transform: scale(1);
   background: var(--accent);
   border-color: transparent;
+}
+.cursor-root[data-mode="label"] .cursor-ring > span {
+  opacity: 1;
+  transition-delay: 0.08s;
+}
+.cursor-root:is([data-mode="label"], [data-mode="hide"], [data-mode="text"]) .cursor-dot,
+.cursor-root:is([data-mode="hide"], [data-mode="text"]) .cursor-ring {
+  opacity: 0;
+}
+.cursor-root[data-down="1"] .cursor-ring {
+  transform: scale(0.32);
+}
+.cursor-root[data-down="1"][data-mode="link"] .cursor-ring {
+  transform: scale(0.5);
+}
+.cursor-root[data-down="1"][data-mode="label"] .cursor-ring {
+  transform: scale(0.88);
 }
 
 /* ── glass pill ───────────────────────────────────────────────────────── */
@@ -90,6 +142,16 @@ body {
   -webkit-backdrop-filter: blur(18px) saturate(1.6);
 }
 
+/* Safari only (the -apple-system-body font exists nowhere else): it re-blurs every glass element on every
+   frame of the animated ink behind the hero, which halves the frame rate. Over the ink, use solid tint instead. */
+@supports (font: -apple-system-body) and (-webkit-appearance: none) {
+  #top .glass {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: color-mix(in srgb, var(--ctp-mantle) 86%, transparent);
+  }
+}
+
 /* denser glass for popovers that sit over busy type */
 .glass.glass-solid {
   background: color-mix(in srgb, var(--ctp-mantle) 90%, transparent);
@@ -99,6 +161,7 @@ body {
 .grain {
   opacity: 0.075;
   animation: grain 0.9s steps(6) infinite;
+  will-change: transform; /* its own compositor layer: the jitter never repaints the page */
 }
 html[data-flavor="latte"] .grain {
   opacity: 0.11;

@@ -11,14 +11,14 @@ const CAPTION: Record<SceneName, string> = {
   server: "packets / 3 nodes",
   brain: "signal / 3-4-2 net",
   layout: "render / layout pass",
-  cpu: "gpio / trace bus",
+  cpu: "ci / test bus",
 };
 // A few concrete tools per card, pulled from the stack so the cards stay in sync with profile.ts.
 const TOOLS: Record<string, string[]> = {
-  server: ["Java", "FastAPI", "Node.js", "PostgreSQL"],
-  brain: ["Qdrant", "Pydantic", "Groq / Gemini", "Evals"],
-  layout: ["React", "Next.js", "TypeScript", "MongoDB"],
-  cpu: ["Raspberry Pi 4", "Python", "GPIO", "ML-IDS"],
+  server: ["Node.js", "Express.js", "FastAPI", "MongoDB"],
+  brain: ["Gemini API", "Pydantic", "Structured Outputs", "LLM Evaluation"],
+  layout: ["React", "TypeScript", "Server-Sent Events", "JWT"],
+  cpu: ["pytest", "Vitest", "GitHub Actions (CI)", "Docker"],
 };
 
 function Card({ i, title, description, icon }: { i: number; title: string; description: string; icon: string }) {

@@ -4,8 +4,6 @@ import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "framer-
 import { Palette, X } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { profile } from "@/data/profile";
-import { useClock } from "@/hooks/useClock";
 import ThemePanel from "@/components/theme/ThemePanel";
 import RollText from "@/components/ui/RollLink";
 import Magnetic from "@/components/ui/Magnetic";
@@ -25,7 +23,6 @@ export default function Navbar() {
   const [tucked, setTucked] = useState(false);
   const [open, setOpen] = useState(false);
   const { scrollY } = useScroll();
-  const { time } = useClock(profile.location.timeZone);
   const lenis = useLenis();
   const { go } = usePortal();
   const router = useRouter();
@@ -101,14 +98,7 @@ export default function Navbar() {
             ))}
           </ul>
 
-          <span className="mx-2 hidden h-4 w-px bg-[color-mix(in_srgb,var(--ctp-text)_14%,transparent)] sm:block" />
-          <span className="hidden items-center gap-2 px-2 font-mono text-[11px] tabular-nums text-ctp-overlay2 sm:flex">
-            <span className="relative flex h-1.5 w-1.5">
-              <span className="absolute inset-0 animate-ping rounded-full bg-[var(--ctp-green)] opacity-60" />
-              <span className="relative h-1.5 w-1.5 rounded-full bg-[var(--ctp-green)]" />
-            </span>
-            {time.slice(0, 5)} {profile.location.tzLabel}
-          </span>
+          <span className="mx-1.5 hidden h-4 w-px bg-[color-mix(in_srgb,var(--ctp-text)_14%,transparent)] md:block" />
 
           <button
             type="button"
