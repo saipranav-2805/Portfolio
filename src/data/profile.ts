@@ -68,7 +68,7 @@ export const techStack = {
   Languages: ["Java", "Python", "TypeScript", "JavaScript", "SQL"],
   "Backend & Web": ["Node.js", "Express.js", "FastAPI", "REST APIs", "JWT", "React"],
   AI: ["RAG", "LangGraph", "Prompt Engineering", "Pydantic"],
-  "Databases & Tools": ["MongoDB", "SQLite", "Docker", "Git", "GitHub Actions (CI/CD)", "pytest"],
+  "Databases & Tools": ["MongoDB", "SQLite", "Docker", "Git", "GitHub Actions", "CI/CD", "pytest"],
 } as const;
 
 export const capabilities = [

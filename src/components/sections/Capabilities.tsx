@@ -18,7 +18,7 @@ const TOOLS: Record<string, string[]> = {
   server: ["Node.js", "Express.js", "FastAPI", "MongoDB"],
   brain: ["RAG", "LangGraph", "Prompt Engineering", "Pydantic"],
   layout: ["React", "TypeScript", "Server-Sent Events", "REST APIs"],
-  cpu: ["pytest", "Vitest", "GitHub Actions (CI/CD)", "Docker"],
+  cpu: ["pytest", "Vitest", "GitHub Actions", "CI/CD", "Docker"],
 };
 
 function Card({ i, title, description, icon }: { i: number; title: string; description: string; icon: string }) {
