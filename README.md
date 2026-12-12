@@ -2,7 +2,7 @@
 
 Personal portfolio of **Sai Pranav Yellaram**: backend engineer, full-stack developer and applied-AI builder, graduating 2027 (B.Tech CSE, VIT-AP).
 
-**Live:** _deploying soon_ · [LinkedIn](https://www.linkedin.com/in/sai-pranav-/) · [GitHub](https://github.com/saipranav-2805)
+**Live:** [portfolio-saipranavyellaram.vercel.app](https://portfolio-saipranavyellaram.vercel.app) · [LinkedIn](https://www.linkedin.com/in/sai-pranav-/) · [GitHub](https://github.com/saipranav-2805)
 
 The site is built so a recruiter gets the essentials in the first screen — role, status, core stack, flagship work and numbers — and anyone curious can go deeper: a live playground, an AI assistant that answers from my notes, and a 3D room of my desk.
 
