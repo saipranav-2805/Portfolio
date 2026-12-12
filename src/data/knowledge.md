@@ -37,7 +37,7 @@ keywords: hirelens, resume, screener, screening, architecture, walk, through, de
 Source: résumé.
 HireLens is an explainable AI resume screener built with Python, FastAPI, the Google Gemini API, Pydantic and SQLite. It has a live demo (hosted on Render) and its code is on GitHub (github.com/saipranav-2805/hirelens).
 - Built and deployed an LLM application that scores a resume against a job description and explains the matched skills, missing skills and shortlist decision.
-- Architecture: a FastAPI service calls the Gemini API; every reply from the model is checked against a fixed format with Pydantic, and the final shortlist decision is made in code from the score, not by the model. Blind mode removes name and contact details before any model call.
+- Architecture: a FastAPI service calls the Gemini API; every reply from the model is checked against a fixed format with Pydantic, Gemini gives the match score from 1 to 10, and the code (not the model) makes the final shortlist decision by applying a cutoff: 7 or more is shortlisted. Blind mode removes name and contact details before any model call.
 - Matched all 25 shortlist labels in a synthetic benchmark, at 2.5 s median latency and about $1.70 per 1,000 resumes.
 - Used the benchmark to catch a bias against overqualified candidates and fixed the prompt; the code is covered by 70+ pytest tests run in CI.
 - Limits: the benchmark is small and uses made-up resumes, and the prompt was tuned on the same cases, so it is a sanity check rather than proof of accuracy on real hiring.
@@ -47,9 +47,9 @@ keywords: raktsetu, rakt, setu, blood, donor, emergency, matching, architecture,
 Source: résumé.
 RaktSetu is an emergency blood donor matching platform built with TypeScript, React, Node.js, Express.js and MongoDB. It is live at raktsetu-pranav.vercel.app and its code is on GitHub (github.com/saipranav-2805/Rakt-Setu).
 - Built and deployed a full-stack platform that emails compatible donors in widening circles (5 to 50 km) and shows acceptances to the requester live over Server-Sent Events.
-- Prevented over-booking with atomic MongoDB updates: 50 simultaneous accepts for 2 units confirmed exactly 2 and waitlisted 48.
+- Prevented over-booking with atomic MongoDB updates: 50 simultaneous accepts for 2 units confirmed exactly 2 and waitlisted 48. How it works: one database update adds a confirmed unit only while confirmed units are below the units needed, so two donors can't take the same slot.
 - Searched nearby eligible donors with MongoDB geospatial queries (a 2dsphere index with $geoNear; 312 ms p95 across 100,000 synthetic donors in a local benchmark, meaning 95 out of 100 searches finished within 312 ms) and ranked them on 5 factors.
-- Sign-in (login) uses a six-digit one-time code sent by email, with rate limiting. Donor alerts also go by email; SMS and WhatsApp are not used.
+- Sign-in (login) has no password: the user enters a mobile number and email, and gets a six-digit one-time code by email. Requests are rate limited, and five wrong tries lock the code. Donor alerts also go by email; SMS and WhatsApp are not used.
 - Tested with Vitest in a GitHub Actions pipeline.
 - The donors in the public demo are simulated, not real people. There is no real donor base yet.
 
