@@ -88,9 +88,10 @@ export default function Navbar() {
             sp<span className="text-[var(--accent)]">.</span>
           </a>
 
-          <ul className="hidden items-center md:flex">
+          <ul className="flex items-center">
             {LINKS.map((l) => (
-              <li key={l.href}>
+              /* phones get the two links recruiters need; the rest is one scroll away */
+              <li key={l.href} className={l.href === "#work" || l.href === "#contact" ? "" : "hidden md:block"}>
                 <a href={l.href} onClick={jump(l.href)} className="block rounded-full px-3 py-2 text-[var(--ctp-subtext1)]">
                   <RollText>{l.label}</RollText>
                 </a>

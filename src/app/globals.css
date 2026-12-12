@@ -319,6 +319,11 @@ a:focus-visible .roll-b {
   .chat-ping, .chat-word { animation: none; }
 }
 
+/* ── phones: no label smaller than 11px ── */
+@media (max-width: 767px) {
+  .text-\[10px\] { font-size: 11px; }
+}
+
 /* ── 3D room: desktop-class devices only (same query as RoomExperience's PHONE_QUERY) ── */
 @media (max-width: 767px), (pointer: coarse) and (max-height: 520px) {
   .room-entry { display: none !important; }

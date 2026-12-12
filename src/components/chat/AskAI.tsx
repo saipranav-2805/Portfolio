@@ -19,7 +19,7 @@ export default function AskAI({ q, label = "Ask AI about this", variant = "chip"
       type="button"
       onClick={() => window.dispatchEvent(new CustomEvent("chat:open", { detail: { q } }))}
       title={q ? `Ask Pranav AI: “${q}”` : "Ask Pranav AI"}
-      className={`group inline-flex shrink-0 items-center gap-2 rounded-full transition-colors hover:border-accent hover:text-accent ${STYLES[variant]}`}
+      className={`group inline-flex shrink-0 items-center gap-2 rounded-full pointer-coarse:min-h-10 transition-colors hover:border-accent hover:text-accent ${STYLES[variant]}`}
     >
       <Sparkles size={variant === "chip" ? 12 : 14} className="text-accent transition-transform duration-500 group-hover:rotate-90" />
       {label}
