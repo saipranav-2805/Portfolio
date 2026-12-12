@@ -56,7 +56,7 @@ RaktSetu is an emergency blood donor matching platform built with TypeScript, Re
 
 ## Project: PDF Chatbot — Question Answering with RAG
 keywords: pdf, chatbot, rag, retrieval, augmented, generation, langgraph, langchain, ollama, embeddings, chunks, vector, local, offline, document
-Source: résumé and project repository.
+Source: project repository (not on the résumé).
 The PDF chatbot answers questions about uploaded PDFs using retrieval-augmented generation (RAG). It is built with TypeScript, Next.js, LangGraph and Ollama, and its code is on GitHub (github.com/saipranav-2805/local-pdf-rag-chatbot). It runs locally and has no live demo.
 - How it works: the PDF is split into overlapping chunks, each chunk is turned into an embedding (a list of numbers that captures meaning), the closest chunks to a question are fetched, and a local model writes the answer from them.
 - LangGraph runs the steps: it first decides whether the question needs the document, then either searches it or answers directly.
