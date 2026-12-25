@@ -1,7 +1,7 @@
 import Navbar from "@/components/nav/Navbar";
 import SmoothScroll from "@/components/motion/SmoothScroll";
 import ChatDock from "@/components/chat/ChatDock";
-import Preloader from "@/components/motion/Preloader";
+import PageArrival from "@/components/motion/PageArrival";
 
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -12,7 +12,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       >
         Skip to content
       </a>
-      <Preloader />
+      <PageArrival />
       <Navbar />
       <main id="main" tabIndex={-1} className="relative outline-none">{children}</main>
       <ChatDock />

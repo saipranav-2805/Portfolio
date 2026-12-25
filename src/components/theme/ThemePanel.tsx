@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { ACCENTS, FLAVORS, FLAVOR_LABELS, PALETTES } from "@/lib/catppuccin";
 import { useTheme } from "@/context/theme";
 

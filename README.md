@@ -19,13 +19,15 @@ The demo backends run on Render's free tier. The site pings their health URLs qu
 
 ## What's inside this site
 
-- **Greeting preloader** in Telugu, Hindi, Gujarati, English and more, with live load progress.
+- **No loading screen**: the first screen is readable straight from the HTML, before any JavaScript runs. A small greeting beside the status pill says hello in Telugu, Hindi, Gujarati and more.
 - **Plain-sight hero**: everything a recruiter needs above the fold.
 - **Motion that respects the reader**: GSAP + ScrollTrigger reveals play once; Lenis smooth scrolling hands back to native scrolling after the first full pass. Honours `prefers-reduced-motion`.
 - **Theme engine**: four Catppuccin flavours × fourteen accents, switched with a circular View Transition. Every combination meets WCAG AA text contrast.
 - **Live playground**: a global click counter and visitor count on [Abacus](https://v2.jasoncameron.dev/abacus/) (throttled to stay within rate limits), and a real OpenStreetMap view of Vadodara with local time.
-- **AI assistant**: a small RAG system — keyword retrieval over a markdown knowledge file, answers streamed from Groq, grounded by strict rules, with a deterministic offline fallback when no key is set.
+- **AI assistant**: a small RAG system — keyword retrieval over a markdown knowledge file, answers streamed from Groq, grounded by strict rules, with a deterministic offline fallback when no key is set, or when Groq is slow, busy or drops out mid-answer.
 - **3D developer room** (desktop only): React Three Fiber scene with six interactive stations, a sky that follows the real time in Vadodara, and procedurally generated lo-fi music (Web Audio, no audio files).
+- **On-demand code**: the chat drawer, the animation engine and the 3D room are only downloaded when they're needed.
+- **Safe defaults**: security headers with a content security policy, a chat rate limit and size limit, and one structured log line per chat request (never the message or IP).
 - **SEO & sharing**: generated Open Graph card, canonical URL, `robots.txt` and `sitemap.xml`.
 
 ## Tech stack
@@ -40,7 +42,12 @@ cp .env.example .env.local   # optional: add GROQ_API_KEY for AI answers
 npm run dev                  # http://localhost:3000
 ```
 
-Everything works without environment variables: the assistant falls back to offline answers, and counters use a separate development namespace.
+Everything works without environment variables: the assistant falls back to offline answers, and counters use a separate namespace in development and preview deployments.
+
+```bash
+npm run lint && npm run typecheck
+npm run build && npm test    # starts the built site with a fake AI server; nothing external is called
+```
 
 | Variable | Purpose |
 | --- | --- |

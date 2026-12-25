@@ -15,11 +15,16 @@ import {
   rudeReply,
 } from "@/lib/persona";
 import type { ChatAction, ChatEvent } from "@/lib/chat-protocol";
+import { logChat, readLimited, watchdog, type ChatOutcome } from "@/lib/chat-guards";
 import { EMAIL } from "@/data/profile";
 
 type Msg = { role: "user" | "assistant"; content: string };
 
 const MODEL = process.env.GROQ_MODEL || "openai/gpt-oss-120b";
+
+/** Groq normally starts answering in 1–2 s. Past these limits the visitor gets the answer from the local notes instead. */
+const FIRST_WORD_MS = Number(process.env.CHAT_FIRST_WORD_MS) || 8_000;
+const BETWEEN_WORDS_MS = Number(process.env.CHAT_BETWEEN_WORDS_MS) || 5_000;
 
 const SYSTEM_PROMPT = `You are the AI version of Sai Pranav Yellaram ("Pranav"), answering visitors (mostly recruiters and engineers) on his portfolio website.
 Speak AS Pranav, in the first person ("I built…", "my stack…").
@@ -123,9 +128,19 @@ const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 /* ── handler ─────────────────────────────────────────────────────────── */
 
 export async function POST(req: Request) {
+  const started = Date.now();
+  let outcome: ChatOutcome = "canned";
+  let firstWordMs: number | undefined;
+  let reason: string | undefined;
+
   let messages: Msg[] = [];
   try {
-    messages = sanitize((await req.json())?.messages);
+    const body = await readLimited(req);
+    if (body === null) {
+      logChat({ outcome: "too_large", ms: Date.now() - started });
+      return Response.json({ error: "Message too long" }, { status: 413 });
+    }
+    messages = sanitize(JSON.parse(body)?.messages);
   } catch {
     /* empty body → greeting below */
   }
@@ -153,6 +168,7 @@ export async function POST(req: Request) {
         };
         if (!lastUser) return await reply("Ask me anything about my work!");
         if (limited(ip)) {
+          outcome = "limited";
           return await reply("You're asking faster than I can think. Give me a minute, or just email me directly.", [{ kind: "email" }], []);
         }
 
@@ -180,11 +196,16 @@ export async function POST(req: Request) {
         const actions = actionsFor(relevant);
         const followUps = followUpsFor(relevant[0]?.heading, question);
 
+        outcome = "offline";
         const apiKey = process.env.GROQ_API_KEY;
         if (apiKey) {
+          let said = "";
+          let finished = false;
+          const guard = watchdog(req.signal, FIRST_WORD_MS);
           try {
             const context = hits.map((h) => `### ${h.chunk.heading}\n${h.chunk.body}`).join("\n\n") || "(no relevant context found)";
-            const groq = new Groq({ apiKey });
+            // no retries: on "too busy" the SDK would sleep for up to a minute, while the local notes answer at once
+            const groq = new Groq({ apiKey, maxRetries: 0 });
             const completion = await groq.chat.completions.create(
               {
                 model: MODEL,
@@ -196,26 +217,40 @@ export async function POST(req: Request) {
                 stream: true,
                 messages: [{ role: "system", content: `${SYSTEM_PROMPT}\n\nCONTEXT:\n${context}` }, ...messages],
               },
-              { signal: req.signal }
+              { signal: guard.signal }
             );
             // nothing in the notes matched: whatever the model says, offer the human route up front
             send({ t: "meta", mode: "groq", sources, actions: relevant.length ? actions : CONTACT, followUps });
-            let said = "";
             for await (const chunk of completion) {
+              if (chunk.choices[0]?.finish_reason) finished = true;
               const v = chunk.choices[0]?.delta?.content;
               // the model likes non-breaking hyphens (U+2011), which some fonts lack
               if (v) {
+                firstWordMs ??= Date.now() - started;
+                guard.kick(BETWEEN_WORDS_MS);
                 const clean = v.replace(/[\u2010\u2011]/g, "-").replace(/\u202f/g, " ");
                 said += clean;
                 send({ t: "delta", v: clean });
               }
             }
+            // the SDK ends the loop quietly when its signal aborts, so check why it ended
+            if (req.signal.aborted) return;
+            if (guard.timedOut()) throw new Error("timeout");
+            if (!finished) throw new Error("cut off");
+            if (!said.trim()) throw new Error("empty answer");
+            outcome = "groq";
             // it couldn't answer from the notes: show the email and résumé buttons, and drop source labels
             if (DEFERRED.test(said)) send({ t: "meta", mode: "groq", sources: [], actions: withContact([]), followUps });
             return;
           } catch (err) {
             if (req.signal.aborted) return;
-            console.error("[chat] Groq request failed, using local retriever:", (err as Error).message);
+            outcome = "fallback";
+            const e = err as Error & { status?: number };
+            // the provider's own message can quote the request, so log only the kind of failure
+            reason = guard.timedOut() ? "timeout" : e.status ? `http ${e.status}` : ["cut off", "empty answer"].includes(e.message) ? e.message : e.name;
+            if (said) send({ t: "reset" });
+          } finally {
+            guard.stop();
           }
         }
 
@@ -223,11 +258,18 @@ export async function POST(req: Request) {
         send({ t: "meta", mode: "local", sources, actions, followUps });
         await typeOut(offlineAnswer(relevant, question));
       } catch (err) {
-        console.error("[chat] failed:", (err as Error).message);
+        if (req.signal.aborted) return;
+        outcome = "error";
+        reason = (err as Error).name;
         send({ t: "error", v: "I'm having trouble reading my notes right now. Please email me directly." });
       } finally {
-        if (!req.signal.aborted) send({ t: "done" });
-        controller.close();
+        logChat({ outcome: req.signal.aborted ? "aborted" : outcome, ms: Date.now() - started, firstWordMs, reason });
+        try {
+          if (!req.signal.aborted) send({ t: "done" });
+          controller.close();
+        } catch {
+          /* the visitor already left */
+        }
       }
     },
   });

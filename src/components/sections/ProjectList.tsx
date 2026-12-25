@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion, useMotionValue, useSpring } from "framer-motion";
+import { AnimatePresence, m as motion, useMotionValue, useSpring } from "framer-motion";
 import { ArrowUpRight, Plus } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useState } from "react";

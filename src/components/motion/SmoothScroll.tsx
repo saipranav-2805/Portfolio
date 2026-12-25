@@ -4,7 +4,6 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
 import { createContext, useContext, useEffect, useState } from "react";
-import { onIntro } from "@/lib/intro";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -42,16 +41,11 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
       if (l.limit > 0 && l.scroll >= l.limit - 2) teardown();
     });
 
-    // The preloader holds the page still until its curtain lifts.
-    if (document.documentElement.classList.contains("is-loading")) l.stop();
-    const off = onIntro(() => alive && l.start());
-
     gsap.ticker.add(tick);
     gsap.ticker.lagSmoothing(0);
     // eslint-disable-next-line react-hooks/set-state-in-effect -- expose the instance once it exists
     setLenis(l);
     return () => {
-      off();
       if (alive) {
         alive = false;
         gsap.ticker.remove(tick);
