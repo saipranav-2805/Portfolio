@@ -1,6 +1,6 @@
 "use client";
 
-import { m as motion } from "framer-motion";
+import { motion } from "framer-motion";
 import { type ComponentType, useEffect, useState } from "react";
 import { usePortal } from "@/components/portal/PortalProvider";
 import { MinimalSwitch } from "./RoomHUD";

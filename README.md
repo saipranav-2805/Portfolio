@@ -26,7 +26,7 @@ The demo backends run on Render's free tier. The site pings their health URLs qu
 - **Live playground**: a global click counter and visitor count on [Abacus](https://v2.jasoncameron.dev/abacus/) (throttled to stay within rate limits), and a real OpenStreetMap view of Vadodara with local time.
 - **AI assistant**: a small RAG system — keyword retrieval over a markdown knowledge file, answers streamed from Groq, grounded by strict rules, with a deterministic offline fallback when no key is set, or when Groq is slow, busy or drops out mid-answer.
 - **3D developer room** (desktop only): React Three Fiber scene with six interactive stations, a sky that follows the real time in Vadodara, and procedurally generated lo-fi music (Web Audio, no audio files).
-- **On-demand code**: the chat drawer, the animation engine and the 3D room are only downloaded when they're needed.
+- **On-demand code**: the chat drawer and the 3D room are only downloaded when someone opens them.
 - **Safe defaults**: security headers with a content security policy, a chat rate limit and size limit, and one structured log line per chat request (never the message or IP).
 - **SEO & sharing**: generated Open Graph card, canonical URL, `robots.txt` and `sitemap.xml`.
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, m as motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { createHitQueue, getCount, NAMESPACE, watch } from "@/lib/abacus";
 import { ACCENTS } from "@/lib/catppuccin";

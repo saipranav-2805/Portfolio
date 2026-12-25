@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, m as motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Copy, Download, FileText, X } from "lucide-react";
 import { useState } from "react";
 import DemoStatus from "@/components/ui/DemoStatus";

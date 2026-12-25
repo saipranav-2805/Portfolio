@@ -1,7 +1,7 @@
 "use client";
 
 import { Box } from "lucide-react";
-import { m as motion } from "framer-motion";
+import { motion } from "framer-motion";
 import { forwardRef, useState } from "react";
 import Magnetic from "@/components/ui/Magnetic";
 import { usePortal } from "./PortalProvider";

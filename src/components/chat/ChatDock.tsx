@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, m } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { Sparkles } from "lucide-react";
 import { type ComponentType, useCallback, useEffect, useRef, useState } from "react";
 import type { Ask, ChatPanelProps } from "./ChatPanel";
@@ -65,7 +65,7 @@ export default function ChatDock() {
     <>
       <AnimatePresence>
         {visible && (
-          <m.button
+          <motion.button
             key="chat-pill"
             ref={pill}
             type="button"
@@ -95,7 +95,7 @@ export default function ChatDock() {
                 Chat with <span className="font-display text-[1.08em] italic">Pranav AI</span>
               </span>
             )}
-          </m.button>
+          </motion.button>
         )}
       </AnimatePresence>
       {Panel && <Panel open={open} ask={ask} onClose={close} />}

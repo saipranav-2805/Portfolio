@@ -1,6 +1,6 @@
 "use client";
 
-import { m as motion, useMotionValue, useSpring } from "framer-motion";
+import { motion, useMotionValue, useSpring } from "framer-motion";
 import { useRef } from "react";
 
 /** Pulls its child toward the pointer with spring physics, snaps back on leave. */

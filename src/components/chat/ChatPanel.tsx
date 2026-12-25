@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, m as motion, useDragControls } from "framer-motion";
+import { AnimatePresence, motion, useDragControls } from "framer-motion";
 import { ArrowUp, ArrowUpRight, Check, Copy, CornerDownRight, Download, Mail, RotateCcw, Square, X } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useEffectEvent, useRef, useState, useSyncExternalStore } from "react";
