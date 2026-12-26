@@ -45,10 +45,24 @@ export default function ClickerCard() {
       setLive(true);
     };
     queue.current = createHitQueue("clicks", show);
-    getCount("clicks")
-      .then(show)
-      .catch(() => setLive(false));
-    return watch("clicks", show);
+    // The live connection waits until the card is nearly on screen: most of a first visit never needs it.
+    let stop = () => {};
+    const near = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        near.disconnect();
+        getCount("clicks")
+          .then(show)
+          .catch(() => setLive(false));
+        stop = watch("clicks", show);
+      },
+      { rootMargin: "400px" },
+    );
+    if (card.current) near.observe(card.current);
+    return () => {
+      near.disconnect();
+      stop();
+    };
   }, []);
 
   const confetti = (cx: number, cy: number, label: string) => {

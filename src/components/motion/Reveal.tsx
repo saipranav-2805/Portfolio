@@ -12,7 +12,8 @@ const useIso = typeof window === "undefined" ? useEffect : useLayoutEffect;
  *   data-r="mask"  – slides up out of an overflow-hidden parent
  *   data-r="rise"  – lifts and fades in (transform + opacity only, so it stays smooth)
  *   data-r="line"  – draws in from the left (hairlines)
- * Elements entering together are staggered.
+ * Elements entering together are staggered. Anything already on screen when the page loads is left alone:
+ * hiding it just to fade it back in would make the page flicker.
  */
 export default function Reveal({ children, className, as: Tag = "div", id }: { children: React.ReactNode; className?: string; as?: "div" | "section" | "footer"; id?: string }) {
   const ref = useRef<HTMLElement>(null);
@@ -20,9 +21,10 @@ export default function Reveal({ children, className, as: Tag = "div", id }: { c
   useIso(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const ctx = gsap.context(() => {
-      const mask = gsap.utils.toArray<HTMLElement>('[data-r="mask"]');
-      const rise = gsap.utils.toArray<HTMLElement>('[data-r="rise"]');
-      const line = gsap.utils.toArray<HTMLElement>('[data-r="line"]');
+      const below = (sel: string) => gsap.utils.toArray<HTMLElement>(sel).filter((el) => el.getBoundingClientRect().top > window.innerHeight * 0.9);
+      const mask = below('[data-r="mask"]');
+      const rise = below('[data-r="rise"]');
+      const line = below('[data-r="line"]');
       // only touch lists that exist: gsap warns on empty targets
       if (mask.length) gsap.set(mask, { yPercent: 110 });
       if (rise.length) gsap.set(rise, { autoAlpha: 0, y: 28 });

@@ -1,12 +1,26 @@
 /**
  * Abacus (https://v2.jasoncameron.dev/abacus/) — a free, keyless counting API.
- * Counters live under a namespace; development uses its own namespace so local testing never
+ * Counters live under a namespace; development and preview deployments use their own so testing never
  * inflates the real numbers. Limit: 30 requests / 10 s per visitor IP, so clicks are queued.
  */
 const BASE = "https://abacus.jasoncameron.dev";
 // Set NEXT_PUBLIC_ABACUS_NAMESPACE to your domain once deployed (e.g. "yourname.dev").
 const ROOT = process.env.NEXT_PUBLIC_ABACUS_NAMESPACE || "pf-site-7c41e9";
-export const NAMESPACE = process.env.NODE_ENV === "production" ? ROOT : `${ROOT}-dev`;
+
+/**
+ * Only the live site touches the real numbers. Vercel says which kind of deployment this is (see next.config.ts);
+ * without that, a production build opened on this computer still counts as a test.
+ */
+function isLiveSite() {
+  const env = process.env.NEXT_PUBLIC_DEPLOY_ENV;
+  if (env) return env === "production";
+  if (process.env.NODE_ENV !== "production") return false;
+  return typeof location === "undefined" || !/^(localhost|127\.0\.0\.1|\[::1\]|.*\.local)$/.test(location.hostname);
+}
+export const NAMESPACE = isLiveSite() ? ROOT : `${ROOT}-dev`;
+
+const TIMEOUT_MS = 8_000;
+const MAX_FAILURES = 5; // in a row, before unsent clicks are dropped
 
 const url = (op: "get" | "hit" | "stream", key: string) => `${BASE}/${op}/${NAMESPACE}/${key}`;
 
@@ -17,8 +31,8 @@ async function read(res: Response) {
   return value;
 }
 
-export const getCount = (key: string) => fetch(url("get", key), { cache: "no-store" }).then(read);
-export const hit = (key: string) => fetch(url("hit", key), { cache: "no-store" }).then(read);
+export const getCount = (key: string) => fetch(url("get", key), { cache: "no-store", signal: AbortSignal.timeout(TIMEOUT_MS) }).then(read);
+export const hit = (key: string) => fetch(url("hit", key), { cache: "no-store", signal: AbortSignal.timeout(TIMEOUT_MS) }).then(read);
 
 /** Live value via Server-Sent Events; falls back to polling if streams are unavailable. Returns a stop function. */
 export function watch(key: string, onValue: (v: number) => void, pollMs = 10000) {
@@ -60,13 +74,18 @@ export function createHitQueue(key: string, onSent: (v: number) => void, gapMs =
   const run = async () => {
     if (running) return;
     running = true;
+    let failures = 0;
     while (queued > 0) {
       try {
         const v = await hit(key);
         queued--;
+        failures = 0;
         onSent(v);
         await new Promise((r) => setTimeout(r, gapMs));
       } catch (e) {
+        // timed out: it may well have been counted, so sending it again could count it twice
+        if ((e as Error).name === "TimeoutError") queued--;
+        if (++failures >= MAX_FAILURES) queued = 0;
         const retry = (e as { retry?: number }).retry;
         // rate-limited: wait as told; network error: try again shortly
         await new Promise((r) => setTimeout(r, retry && retry > 0 ? retry : 2500));

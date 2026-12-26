@@ -1,6 +1,7 @@
 "use client";
 
 import { Sparkles } from "lucide-react";
+import { warmChatPanel } from "./loadChatPanel";
 
 const hair = "border-[color-mix(in_srgb,var(--ctp-text)_12%,transparent)]";
 const STYLES = {
@@ -18,6 +19,8 @@ export default function AskAI({ q, label = "Ask AI about this", variant = "chip"
     <button
       type="button"
       onClick={() => window.dispatchEvent(new CustomEvent("chat:open", { detail: { q } }))}
+      onPointerEnter={warmChatPanel}
+      onFocus={warmChatPanel}
       title={q ? `Ask Pranav AI: “${q}”` : "Ask Pranav AI"}
       className={`group inline-flex shrink-0 items-center gap-2 rounded-full pointer-coarse:min-h-10 transition-colors hover:border-accent hover:text-accent ${STYLES[variant]}`}
     >

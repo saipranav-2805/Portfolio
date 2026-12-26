@@ -42,10 +42,6 @@ html {
   background: var(--ctp-base);
 }
 
-html.is-loading {
-  overflow: hidden;
-}
-
 body {
   min-height: 100dvh;
   background: var(--ctp-base);
@@ -329,7 +325,14 @@ a:focus-visible .roll-b {
   .room-entry { display: none !important; }
 }
 
-/* ── preloader greetings: each word arrives with a short lift ── */
+/* ── hero entrance: movement only, never opacity, so the text is readable from the first paint ── */
+.hero-rise { animation: hero-rise 0.7s var(--ease-out-expo) both; }
+@keyframes hero-rise { from { transform: translateY(16px); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .hero-rise, .greet { animation: none; }
+}
+
+/* ── greeting words: each arrives with a short lift ── */
 .greet { animation: greet-in 0.22s cubic-bezier(0.16, 1, 0.3, 1) both; }
 @keyframes greet-in { from { opacity: 0; transform: translateY(0.25em); } to { opacity: 1; transform: none; } }
 

@@ -19,7 +19,6 @@ const LINKS = [
 
 /** Floating glass pill. Hides on scroll down, returns on scroll up; theme engine lives in its popover. */
 export default function Navbar() {
-  const [shown, setShown] = useState(false);
   const [tucked, setTucked] = useState(false);
   const [open, setOpen] = useState(false);
   const { scrollY } = useScroll();
@@ -28,23 +27,13 @@ export default function Navbar() {
   const router = useRouter();
   const panelRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    const show = () => setShown(true);
-    window.addEventListener("intro:start", show);
-    const t = window.setTimeout(show, 2600);
-    return () => {
-      window.removeEventListener("intro:start", show);
-      window.clearTimeout(t);
-    };
-  }, []);
-
   useMotionValueEvent(scrollY, "change", (y) => {
     const prev = scrollY.getPrevious() ?? 0;
     if (y < 240) setTucked(false);
     else if (Math.abs(y - prev) > 2) setTucked(y > prev && !open);
   });
 
-  // The intro choreography assumes we start at the top.
+  // A reload starts at the top.
   useEffect(() => {
     history.scrollRestoration = "manual";
   }, []);
@@ -78,8 +67,8 @@ export default function Navbar() {
     <motion.header
       ref={panelRef}
       className="fixed inset-x-0 top-4 z-50 flex justify-center px-4"
-      initial={{ y: -120 }}
-      animate={{ y: shown && !tucked ? 0 : -120 }}
+      initial={false}
+      animate={{ y: tucked ? -120 : 0 }}
       transition={{ type: "spring", stiffness: 260, damping: 28 }}
     >
       <div className="relative">

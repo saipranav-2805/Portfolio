@@ -1,8 +1,6 @@
 "use client";
 
-import { gsap } from "gsap";
 import { ArrowDownRight, ArrowUpRight, Download, FileText, Mail } from "lucide-react";
-import { useEffect, useLayoutEffect, useRef } from "react";
 import AskAI from "@/components/chat/AskAI";
 import InkCanvas from "@/components/fx/InkCanvas";
 import { useLenis } from "@/components/motion/SmoothScroll";
@@ -10,11 +8,10 @@ import Reveal from "@/components/motion/Reveal";
 import PortalButton from "@/components/portal/PortalButton";
 import { GithubIcon, LinkedinIcon } from "@/components/ui/BrandIcons";
 import Magnetic from "@/components/ui/Magnetic";
+import Greeting from "./Greeting";
 import { EMAIL, GITHUB_URL, LINKEDIN_URL, RESUME_URL, profile, projects, snapshot, techStack } from "@/data/profile";
 import { useClock } from "@/hooks/useClock";
-import { onIntro } from "@/lib/intro";
 
-const useIso = typeof window === "undefined" ? useEffect : useLayoutEffect;
 const hair = "border-[color-mix(in_srgb,var(--ctp-text)_12%,transparent)]";
 
 /** The stack a recruiter scans for, in plain sight. */
@@ -42,45 +39,11 @@ const fmt = (v: number, d: number) => v.toFixed(d);
 
 /**
  * The first screen: who I am, what I build, whether I'm available, my stack and proof — all above the fold.
- * Everything enters once, after the preloader lifts; nothing here is tied to scroll.
+ * It is readable in the HTML itself: the entrance is a CSS transform that never hides the text, so it needs no JavaScript.
  */
 export default function Hero() {
-  const root = useRef<HTMLElement>(null);
   const { time } = useClock(profile.location.timeZone);
   const lenis = useLenis();
-
-  useIso(() => {
-    const el = root.current!;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const counts = gsap.utils.toArray<HTMLElement>("[data-count]", el);
-    const setCounts = (p: number) =>
-      counts.forEach((n) => (n.textContent = fmt(parseFloat(n.dataset.count!) * p, parseInt(n.dataset.decimals ?? "0", 10))));
-
-    const ctx = gsap.context(() => {
-      gsap.set("[data-line]", { yPercent: 108 });
-      gsap.set("[data-in]", { autoAlpha: 0, y: 22 });
-      gsap.set("[data-portal]", { scale: 0.6, autoAlpha: 0 });
-      setCounts(0);
-    }, el);
-
-    const off = onIntro(() =>
-      ctx.add(() => {
-        const n = { p: 0 };
-        gsap
-          .timeline({ defaults: { ease: "power3.out" } })
-          .to("[data-line]", { yPercent: 0, duration: 1.05, stagger: 0.09, ease: "expo.out" }, 0.1)
-          .to("[data-in]", { autoAlpha: 1, y: 0, duration: 0.85, stagger: 0.055 }, 0.25)
-          .to("[data-portal]", { scale: 1, autoAlpha: 1, duration: 1.1, ease: "back.out(1.6)" }, 0.6)
-          .to(n, { p: 1, duration: 1.6, ease: "power2.out", onUpdate: () => setCounts(n.p) }, 0.55);
-      })
-    );
-
-    return () => {
-      off();
-      ctx.revert();
-      setCounts(1);
-    };
-  }, []);
 
   const toWork = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -95,7 +58,7 @@ export default function Hero() {
     .filter((p): p is (typeof projects)[number] => Boolean(p));
 
   return (
-    <section id="top" ref={root} aria-label="Introduction" className="relative">
+    <section id="top" aria-label="Introduction" className="relative">
       {/* ink field behind the first screen, faded on the text side so it never fights the copy */}
       <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[100svh] overflow-hidden">
         <InkCanvas className="pointer-events-auto absolute inset-0" />
@@ -112,36 +75,39 @@ export default function Hero() {
         <div className="grid grid-cols-1 items-end gap-x-[5vw] gap-y-10 lg:grid-cols-[minmax(0,1.35fr)_minmax(300px,0.8fr)]">
           {/* who + what */}
           <div className="flex flex-col gap-6">
-            <span data-in className="glass inline-flex w-fit items-center gap-2.5 rounded-full px-3.5 py-1.5 text-[13px] text-[var(--ctp-text)]">
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inset-0 animate-ping rounded-full bg-[var(--ctp-green)] opacity-60" />
-                <span className="relative h-2 w-2 rounded-full bg-[var(--ctp-green)]" />
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
+              <span className="hero-rise glass inline-flex w-fit items-center gap-2.5 rounded-full px-3.5 py-1.5 text-[13px] text-[var(--ctp-text)]">
+                <span className="relative flex h-2 w-2">
+                  <span className="absolute inset-0 animate-ping rounded-full bg-[var(--ctp-green)] opacity-60" />
+                  <span className="relative h-2 w-2 rounded-full bg-[var(--ctp-green)]" />
+                </span>
+                {snapshot.status} · graduating 2027
               </span>
-              {snapshot.status} · graduating 2027
-            </span>
+              <Greeting />
+            </div>
 
             <h1 aria-label={`Hey, I'm ${profile.name}`} className="font-display text-[clamp(2.7rem,5.6vw,5.6rem)] leading-[0.98] tracking-[-0.035em] text-[var(--ctp-text)]">
               <span aria-hidden className="block overflow-hidden pb-[0.06em]">
-                <span data-line className="block">
+                <span className="hero-rise block">
                   Hey, I&apos;m <em className="italic text-[var(--accent)]">Sai Pranav</em>
                 </span>
               </span>
               <span aria-hidden className="block overflow-hidden pb-[0.08em]">
-                <span data-line className="block">
+                <span className="hero-rise block">
                   Yellaram<span className="text-[var(--accent)]">.</span>
                 </span>
               </span>
             </h1>
 
-            <p data-in className="font-mono text-[12px] uppercase tracking-[0.18em] text-ctp-subtext0">
+            <p className="hero-rise font-mono text-[12px] uppercase tracking-[0.18em] text-ctp-subtext0">
               {profile.headline.split(" • ").join("  /  ")}
             </p>
 
-            <p data-in className="max-w-[46ch] text-[clamp(1.08rem,1.4vw,1.32rem)] leading-[1.5] text-[var(--ctp-subtext1)]">
+            <p className="hero-rise max-w-[46ch] text-[clamp(1.08rem,1.4vw,1.32rem)] leading-[1.5] text-[var(--ctp-subtext1)]">
               <Em text={profile.heroStatement} />
             </p>
 
-            <ul data-in aria-label="Core stack" className="flex max-w-[60ch] flex-wrap gap-1.5">
+            <ul aria-label="Core stack" className="hero-rise flex max-w-[60ch] flex-wrap gap-1.5">
               {CORE_STACK.map((t) => (
                 <li key={t} className={`rounded-full border px-2.5 py-1 font-mono text-[11.5px] text-[var(--ctp-subtext1)] ${hair}`}>
                   {t}
@@ -149,7 +115,7 @@ export default function Hero() {
               ))}
             </ul>
 
-            <div data-in className="flex flex-wrap items-center gap-2.5 pt-1">
+            <div className="hero-rise flex flex-wrap items-center gap-2.5 pt-1">
               <Magnetic strength={0.25}>
                 <a
                   href="#work"
@@ -205,7 +171,7 @@ export default function Hero() {
           </div>
 
           {/* right now + the door to the room */}
-          <aside data-in aria-label="Right now" className="glass flex flex-col gap-5 rounded-[26px] p-6">
+          <aside aria-label="Right now" className="hero-rise glass flex flex-col gap-5 rounded-[26px] p-6">
             <div className="flex items-baseline justify-between gap-4">
               <span className="font-mono text-[10px] uppercase tracking-[0.26em] text-[var(--accent)]">Right now</span>
               <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-ctp-subtext0 tabular-nums">
@@ -225,7 +191,7 @@ export default function Hero() {
               </div>
             </dl>
             <div className={`room-entry flex items-center gap-4 border-t pt-4 ${hair}`}>
-              <div data-portal className="shrink-0">
+              <div className="shrink-0">
                 <PortalButton size={104} />
               </div>
               <p className="text-[13.5px] leading-snug text-ctp-subtext0">
@@ -236,7 +202,7 @@ export default function Hero() {
         </div>
 
         {/* proof */}
-        <div data-in className={`grid grid-cols-2 border-y lg:grid-cols-4 ${hair}`}>
+        <div className={`hero-rise grid grid-cols-2 border-y lg:grid-cols-4 ${hair}`}>
           {snapshot.stats.map((s, i) => (
             <div
               key={s.label}
@@ -245,7 +211,7 @@ export default function Hero() {
               } ${i % 2 ? `border-l ${hair}` : ""} ${i > 1 ? `border-t lg:border-t-0 ${hair}` : ""}`}
             >
               <span className="flex items-baseline gap-1 font-display text-[clamp(2.2rem,3.8vw,3.6rem)] leading-[0.9] tracking-[-0.03em] text-[var(--ctp-text)]">
-                <span data-count={s.value} data-decimals={s.decimals} className="tabular-nums">
+                <span className="tabular-nums">
                   {fmt(s.value, s.decimals)}
                 </span>
                 <span className="text-[0.5em] italic text-[var(--accent)]">{s.suffix}</span>

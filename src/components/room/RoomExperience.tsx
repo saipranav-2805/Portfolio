@@ -50,10 +50,15 @@ export default function RoomExperience() {
   // Plain import() rather than next/dynamic: dynamic() emits preload links for the chunk, so phones
   // would download three.js even though they never render the room.
   const [Scene, setScene] = useState<ComponentType | null>(null);
+  const [failure, setFailure] = useState<Error | null>(null);
+  if (failure) throw failure; // the error page offers a retry; otherwise the screen would stay dark
   useEffect(() => {
     if (gate !== "go") return;
     let live = true;
-    import("./three/Scene").then((m) => live && setScene(() => m.default));
+    import("./three/Scene").then(
+      (m) => live && setScene(() => m.default),
+      (e) => live && setFailure(e),
+    );
     return () => {
       live = false;
     };
