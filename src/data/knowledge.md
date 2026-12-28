@@ -22,7 +22,7 @@ Source: résumé (Technical Skills).
 - Languages: Java, Python, TypeScript, JavaScript, SQL.
 - Backend and web: Node.js, Express.js, FastAPI, REST APIs, JWT, React.
 - AI: Retrieval-Augmented Generation (RAG) and LangGraph (used in the PDF chatbot), prompt engineering, Pydantic.
-- Databases and tools: MongoDB, SQLite, Docker, Git, GitHub Actions, CI/CD, pytest. GitHub Actions only runs the tests; it does not deploy anything. Vercel and Render are connected to GitHub and deploy on their own when main changes. Docker was used during RaktSetu's development; the deployed version runs on Render and Vercel without it.
+- Databases and tools: MongoDB, SQLite, Git, GitHub Actions, CI/CD, pytest. GitHub Actions only runs the tests; it does not deploy anything. Vercel and Render are connected to GitHub and deploy on their own when main changes. Docker was used during RaktSetu's development; the deployed version runs on Render and Vercel without it.
 
 ## Why Hire Me: Fit for SWE and AI Roles
 keywords: hire, why, should, fit, swe, software, engineer, engineering, ai, role, roles, strengths, strongest, value, recruit, choose, good, candidate
@@ -33,10 +33,10 @@ Why Pranav fits a software engineering or applied-AI role, in his own facts:
 - PDF chatbot (TypeScript, Next.js, LangGraph, Ollama): retrieval-augmented generation over uploaded PDFs with models that run locally.
 - He tests what he ships (pytest, Vitest, GitHub Actions), and he has solved 250+ data structures and algorithms problems on LeetCode.
 
-## Project: HireLens — Explainable AI Resume Screener
+## Project: HireLens — AI Resume Screener
 keywords: hirelens, resume, screener, screening, architecture, walk, through, design, llm, ai, fastapi, pydantic, schema, pii, redaction, blind, gemini, benchmark, pytest, candidate, bias
 Source: résumé.
-HireLens is an explainable AI resume screener built with Python, FastAPI, the Google Gemini API, Pydantic and SQLite. It has a live demo (hosted on Render) and its code is on GitHub (github.com/saipranav-2805/hirelens).
+HireLens is an AI resume screener built with Python, FastAPI, the Google Gemini API, Pydantic and SQLite. It has a live demo (hosted on Render) and its code is on GitHub (github.com/saipranav-2805/hirelens).
 - Built and deployed an LLM application that scores a resume against a job description and explains the matched skills, missing skills and shortlist decision.
 - Architecture: a FastAPI service calls the Gemini API; every reply from the model is checked against a fixed format with Pydantic, Gemini gives the match score from 1 to 10, and the code (not the model) makes the final shortlist decision by applying a cutoff: 7 or more is shortlisted. Blind mode removes name and contact details before any model call.
 - Matched all 25 shortlist labels in a synthetic benchmark, at 2.5 s median latency and about $1.70 per 1,000 resumes.
@@ -75,10 +75,10 @@ keywords: claude, copilot, chatgpt, assistant, assisted, generated, wrote, yours
 Pranav used Claude as an AI assistant on HireLens, RaktSetu and this website. It helped with research, parts of the code, tests and documentation. He owns the projects. He decides what gets built and what ships, and he answers for how it works.
 
 ## Certifications and Achievements
-keywords: certifications, certificates, certified, oracle, java, aws, amazon, cloud, architecting, cloudformation, badges, leetcode, dsa, achievements, awards
+keywords: certifications, certificates, certified, oracle, java, aws, amazon, cloud, architecting, foundations, academy, badges, leetcode, dsa, achievements, awards
 Source: résumé.
 - Oracle Certified Foundations Associate, Java (July 2026).
-- AWS Skill Badges: Cloud Architecting, CloudFormation.
+- AWS Academy Graduate badges: Cloud Architecting, Cloud Foundations.
 - Solved 250+ data structures and algorithms problems on LeetCode.
 
 ## Contact and Availability
