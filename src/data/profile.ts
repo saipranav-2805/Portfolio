@@ -44,7 +44,7 @@ export const profile = {
   },
   certifications: [
     { name: "Oracle Certified Foundations Associate — Java", issuer: "Oracle", year: "July 2026" },
-    { name: "AWS Skill Badges — Cloud Architecting, CloudFormation", issuer: "Amazon Web Services", year: "" },
+    { name: "AWS Academy Graduate — Cloud Architecting, Cloud Foundations", issuer: "Amazon Web Services", year: "" },
   ],
   achievements: ["Solved 250+ data structures and algorithms problems on LeetCode"],
   hobbies: [
@@ -68,7 +68,7 @@ export const techStack = {
   Languages: ["Java", "Python", "TypeScript", "JavaScript", "SQL"],
   "Backend & Web": ["Node.js", "Express.js", "FastAPI", "REST APIs", "JWT", "React"],
   AI: ["RAG", "LangGraph", "Prompt Engineering", "Pydantic"],
-  "Databases & Tools": ["MongoDB", "SQLite", "Docker", "Git", "GitHub Actions", "CI/CD", "pytest"],
+  "Databases & Tools": ["MongoDB", "SQLite", "Git", "GitHub Actions", "CI/CD", "pytest"],
 } as const;
 
 export const capabilities = [
@@ -121,8 +121,8 @@ export const projects: Project[] = [
   {
     index: "01",
     metric: { value: "25/25", label: "benchmark labels matched" },
-    title: "HireLens — Explainable AI Resume Screener",
-    tagline: "Explainable LLM candidate screening",
+    title: "HireLens — AI Resume Screener",
+    tagline: "AI resume screening with clear reasons",
     summary:
       "Scores a resume against a job description and explains the matched skills, missing skills and shortlist decision.",
     problem: "An LLM shortlist is useless to a recruiter if it can't explain itself, or if it can be swayed by who the candidate is.",
