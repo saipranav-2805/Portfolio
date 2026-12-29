@@ -92,7 +92,7 @@ export default function ClickerCard() {
     setRipples((rs) => [...rs.slice(-4), nextId.current++]);
 
     if (Math.floor(after / GLOBAL_STEP) > Math.floor(before / GLOBAL_STEP)) confetti(cx, cy, `${after.toLocaleString("en-IN")} clicks from everyone`);
-    else if (MY_MILESTONES.includes(myNext)) confetti(cx, cy, myNext === 1 ? "Your first click" : `${myNext} clicks from you`);
+    else if (MY_MILESTONES.includes(myNext)) confetti(cx, cy, myNext === 1 ? "Your first click — welcome" : `${myNext} clicks from you`);
   };
 
   const shown = total ?? 0;
@@ -128,7 +128,7 @@ export default function ClickerCard() {
           {toast && (
             <motion.span
               key={toast}
-              className="absolute left-1/2 top-4 -translate-x-1/2 whitespace-nowrap rounded-full bg-accent px-3 py-1 text-[12.5px] text-on-accent"
+              className="absolute left-1/2 top-4 -translate-x-1/2 whitespace-nowrap rounded-full bg-accent px-3 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-on-accent"
               initial={{ y: -30, opacity: 0, scale: 0.8 }}
               animate={{ y: 0, opacity: 1, scale: 1 }}
               exit={{ y: -20, opacity: 0 }}
@@ -170,7 +170,7 @@ export default function ClickerCard() {
             transition={{ type: "spring", stiffness: 200, damping: 26 }}
           />
         </div>
-        <span className="text-[12.5px] text-ctp-subtext0">
+        <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-ctp-subtext0">
           next milestone {next.toLocaleString("en-IN")} · {next - shown} to go
         </span>
       </div>
@@ -194,7 +194,7 @@ export default function ClickerCard() {
           whileHover={{ y: -2 }}
           whileTap={{ y: 6, scaleX: 1.03, scaleY: 0.94 }}
           transition={{ type: "spring", stiffness: 700, damping: 18 }}
-          className="keycap relative z-10 flex h-16 w-full items-center justify-center gap-3 rounded-[18px] bg-accent text-[13px] text-on-accent"
+          className="keycap relative z-10 flex h-16 w-full items-center justify-center gap-3 rounded-[18px] bg-accent font-mono text-[13px] uppercase tracking-[0.24em] text-on-accent"
         >
           <span className="text-xl leading-none">+1</span> Press
         </motion.button>

@@ -11,8 +11,8 @@ export default function ThemePanel() {
   return (
     <div className="flex flex-col gap-5">
       <div className="flex items-baseline justify-between">
-        <span className="text-[12.5px] text-ctp-subtext0">Theme</span>
-        <span className="text-[12.5px] text-[var(--accent)]">
+        <span className="font-mono text-[10px] uppercase tracking-[0.28em] text-ctp-subtext0">Theme engine</span>
+        <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--accent)]">
           {FLAVOR_LABELS[flavor]} / {accent}
         </span>
       </div>
@@ -82,8 +82,8 @@ export default function ThemePanel() {
         className="flex items-center justify-between rounded-xl border border-[color-mix(in_srgb,var(--ctp-text)_10%,transparent)] px-3 py-2.5"
       >
         <span className="flex flex-col items-start">
-          <span className="text-sm text-[var(--ctp-text)]">Background animation</span>
-          <span className="text-[12.5px] text-ctp-subtext0">Moving ink</span>
+          <span className="text-sm text-[var(--ctp-text)]">Ambient ink</span>
+          <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-ctp-subtext0">WebGL fluid background</span>
         </span>
         <span
           className="relative h-6 w-11 rounded-full transition-colors"
