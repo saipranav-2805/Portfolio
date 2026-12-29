@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Hanken_Grotesk, Instrument_Serif, JetBrains_Mono } from "next/font/google";
+import { Hanken_Grotesk, JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "lenis/dist/lenis.css";
 import "./globals.css";
 import { THEME_INIT_SCRIPT, buildThemeCss, DEFAULT_ACCENT, DEFAULT_FLAVOR } from "@/lib/catppuccin";
@@ -7,7 +8,8 @@ import { profile } from "@/data/profile";
 import { SITE_URL } from "@/lib/site";
 import Providers from "@/components/Providers";
 
-const display = Instrument_Serif({ variable: "--font-display-face", subsets: ["latin"], weight: "400", style: ["normal", "italic"] });
+/** Archivo at its narrowest width, cut down to one file (SIL Open Font License, see fonts/archivo-LICENSE.txt). */
+const display = localFont({ src: "./fonts/archivo-condensed.woff2", variable: "--font-display-face", weight: "100 900" });
 const sans = Hanken_Grotesk({ variable: "--font-sans-face", subsets: ["latin"] });
 const mono = JetBrains_Mono({ variable: "--font-mono-face", subsets: ["latin"] });
 

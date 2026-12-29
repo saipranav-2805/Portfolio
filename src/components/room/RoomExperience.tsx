@@ -34,7 +34,7 @@ function looksWeak() {
 function GateCard({ title, body, children }: { title: React.ReactNode; body: string; children: React.ReactNode }) {
   return (
     <main className="relative flex min-h-[100svh] flex-col justify-end gap-6 overflow-hidden bg-ctp-crust p-[var(--gutter)] pb-[12vh]">
-      <h1 className="max-w-[14ch] font-display text-[clamp(2.8rem,9vw,7rem)] leading-[0.9] tracking-[-0.03em] text-ctp-text">{title}</h1>
+      <h1 className="max-w-[14ch] font-display text-[clamp(2.8rem,9vw,7rem)] leading-[0.9] text-ctp-text">{title}</h1>
       <p className="max-w-[44ch] text-[15px] leading-relaxed text-ctp-subtext0">{body}</p>
       <div className="flex flex-wrap items-center gap-3">{children}</div>
     </main>

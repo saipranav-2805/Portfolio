@@ -113,7 +113,7 @@ function IconBtn({ label, onClick, children }: { label: string; onClick: () => v
 }
 
 function ActionChip({ a, onRun, copied }: { a: ChatAction; onRun: (a: ChatAction) => void; copied: boolean }) {
-  const cls = `inline-flex items-center gap-1.5 rounded-full border ${hair} bg-ctp-base/40 px-3 py-1.5 font-mono text-[11px] text-ctp-subtext1 transition-colors hover:border-accent hover:text-accent`;
+  const cls = `inline-flex items-center gap-1.5 rounded-full border ${hair} bg-ctp-base/40 px-3 py-1.5 text-[13px] text-ctp-subtext1 transition-colors hover:border-accent hover:text-accent`;
   if (a.kind === "resume")
     return (
       <a href={RESUME_URL} download="Sai-Pranav-Yellaram-Resume.pdf" className={cls}>
@@ -133,7 +133,7 @@ function ActionChip({ a, onRun, copied }: { a: ChatAction; onRun: (a: ChatAction
     );
   return (
     <button type="button" className={cls} onClick={() => onRun(a)}>
-      <ArrowUpRight size={12} /> Open {a.index} · {a.label}
+      <ArrowUpRight size={12} /> Open {a.label}
     </button>
   );
 }
@@ -310,7 +310,6 @@ export default function ChatDock() {
   const asked = new Set(messages.filter((m) => m.role === "user").map((m) => m.content.trim().toLowerCase()));
   const followUps = (lastBot?.followUps ?? []).filter((q) => !asked.has(q.toLowerCase()));
 
-  const status = mode === "local" ? "offline notes" : "résumé-grounded";
 
   return (
     <>
@@ -335,7 +334,7 @@ export default function ChatDock() {
               <span aria-hidden className="chat-ping absolute inset-0 rounded-full border border-accent" />
             </span>
             <span>
-              Chat with <span className="font-display text-[1.08em] italic">Pranav AI</span>
+              Ask about my work
             </span>
           </motion.button>
         )}
@@ -360,7 +359,7 @@ export default function ChatDock() {
               aria-modal="true"
               aria-label="Chat with Pranav AI"
               className={`glass glass-solid fixed z-[71] flex flex-col overflow-hidden ${
-                desktop ? "bottom-3 right-3 top-3 w-[min(460px,calc(100vw-24px))] rounded-[28px]" : "inset-x-0 bottom-0 h-[88svh] rounded-t-[28px]"
+                desktop ? "bottom-3 right-3 top-3 w-[min(460px,calc(100vw-24px))] rounded-[16px]" : "inset-x-0 bottom-0 h-[88svh] rounded-t-[16px]"
               }`}
               initial={desktop ? { x: "110%" } : { y: "100%" }}
               animate={desktop ? { x: 0 } : { y: 0 }}
@@ -380,16 +379,16 @@ export default function ChatDock() {
               )}
 
               <header onPointerDown={startDrag} className={`flex items-center gap-3 border-b ${hair} px-5 py-4 ${desktop ? "" : "touch-none pt-2"}`}>
-                <span className="relative grid h-10 w-10 shrink-0 place-items-center rounded-full bg-accent font-display text-[1.15rem] italic text-on-accent">
-                  sp.
+                <span className="relative grid h-10 w-10 shrink-0 place-items-center rounded-full bg-accent font-display text-[1.3rem] text-on-accent">
+                  SP
                   <span className="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full border-2 border-ctp-mantle bg-ctp-green" />
                 </span>
                 <div className="flex min-w-0 flex-1 flex-col">
-                  <span className="font-display text-[1.4rem] leading-none tracking-[-0.02em] text-ctp-text">
-                    Pranav <em className="text-accent">AI</em>
+                  <span className="font-display text-[1.6rem] leading-none text-ctp-text">
+                    Pranav AI
                   </span>
                   <span className="mt-1.5 truncate text-[12.5px] text-ctp-subtext0">
-                    AI version of me · {status}
+                    {mode === "local" ? "Offline, answering from saved notes" : "An AI that answers from my résumé"}
                   </span>
                 </div>
                 {messages.length > 0 && (
@@ -414,7 +413,7 @@ export default function ChatDock() {
                 {messages.length === 0 ? (
                   <div className="flex min-h-full flex-col justify-end gap-7">
                     <div>
-                      <h3 className="mt-3 font-display text-[clamp(2.4rem,9vw,3rem)] leading-[0.95] tracking-[-0.03em] text-ctp-text">
+                      <h3 className="mt-3 font-display text-[clamp(2.8rem,9vw,3.6rem)] leading-[0.95] text-ctp-text">
                         Ask about my work
                       </h3>
                       <p className="mt-3 max-w-[38ch] text-[14px] leading-relaxed text-ctp-subtext0">
@@ -464,7 +463,7 @@ export default function ChatDock() {
                               animate={{ opacity: 1 }}
                               className="text-[12.5px] text-ctp-subtext0"
                             >
-                              from · {m.sources.join(" · ")}
+                              From: {m.sources.join(", ")}
                             </motion.p>
                           )}
                           {!m.streaming && !!m.actions?.length && (
@@ -552,7 +551,7 @@ export default function ChatDock() {
                   )}
                 </div>
                 <p className="mt-2 px-2 text-[9.5px] text-ctp-subtext0">
-                  AI · grounded in Pranav&apos;s notes · can still be wrong
+                  This is an AI. It answers from my notes and can still be wrong.
                 </p>
               </form>
             </motion.aside>

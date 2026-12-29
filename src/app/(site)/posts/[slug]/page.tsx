@@ -22,13 +22,13 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
   return (
     <>
       <article className="mx-auto flex max-w-[760px] flex-col px-[var(--gutter)] pt-[clamp(120px,18vh,180px)]">
-        <Link href="/#playground" className="inline-flex items-center gap-2 self-start text-[12.5px] text-ctp-subtext0 transition-colors hover:text-accent">
+        <Link href="/" className="inline-flex items-center gap-2 self-start text-[12.5px] text-ctp-subtext0 transition-colors hover:text-accent">
           <ArrowLeft size={14} /> Back home
         </Link>
         <p className="mt-12 text-[12.5px] text-accent">
-          {formatPostDate(post.date)} · {post.readMinutes} min read
+          {formatPostDate(post.date)}, {post.readMinutes} minute read
         </p>
-        <h1 className="mt-4 font-display text-[clamp(2.6rem,6vw,4.6rem)] leading-[0.95] tracking-[-0.03em] text-ctp-text">{post.title}</h1>
+        <h1 className="mt-4 font-display text-[clamp(2.6rem,6vw,4.6rem)] leading-[0.95] text-ctp-text">{post.title}</h1>
         <p className="mt-6 text-[18px] leading-relaxed text-ctp-subtext0">{post.summary}</p>
         <div className="mt-12 border-t border-[color-mix(in_srgb,var(--ctp-text)_12%,transparent)] pt-10 text-[17px] leading-[1.75] text-ctp-subtext1">
           <Markdown source={post.body} />

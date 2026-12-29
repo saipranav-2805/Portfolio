@@ -190,7 +190,7 @@ function Folder() {
     ctx.fillText("Sai Pranav Yellaram", 34, 70);
     ctx.fillStyle = "#6c6f85";
     ctx.font = `13px ${f.mono}`;
-    ctx.fillText("BACKEND · APPLIED AI · VADODARA", 36, 96);
+    ctx.fillText("AI and full-stack developer", 36, 96);
     const sections = ["EXPERIENCE", "PROJECTS", "SKILLS", "EDUCATION"];
     sections.forEach((s, i) => {
       const y = 140 + i * 112;

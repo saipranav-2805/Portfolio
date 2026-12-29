@@ -1,7 +1,5 @@
-Drop project screenshots here, named by project index:
-  01.webp  HireLens
-  02.webp  RaktSetu
-  03.webp  PDF Chatbot
-  04.webp  EventX
-Any of .webp .jpg .png .avif works. 4:3 crops look best (shown at 320x240).
-Missing ones fall back to a generated preview card.
+Pictures used in the Projects section (src/components/sections/Projects.tsx):
+  01.webp, 01-phone.webp       HireLens result screen (wide and phone versions)
+  02-demo.mp4, 02-demo-phone.mp4   Recording of RaktSetu's simulated demo
+  02.webp, 02-phone.webp       Still pictures shown until the recording plays
+To replace one, save the new file with the same name and shape.

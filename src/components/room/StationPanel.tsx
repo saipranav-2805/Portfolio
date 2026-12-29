@@ -13,11 +13,11 @@ import { roomStore, useRoom } from "./store";
 import { STATIONS, type StationId, stationById } from "./stations";
 
 const hair = "border-[color-mix(in_srgb,var(--ctp-text)_10%,transparent)]";
-const pill = `inline-flex items-center gap-1.5 rounded-full border ${hair} px-3 py-1.5 font-mono text-[11px] text-ctp-subtext1 transition-colors hover:border-accent hover:text-accent`;
+const pill = `inline-flex items-center gap-1.5 rounded-full border ${hair} px-3 py-1.5 text-[13px] text-ctp-subtext1 transition-colors hover:border-accent hover:text-accent`;
 
 function Title({ text }: { text: string }) {
   return (
-    <h2 className="font-display text-[2.6rem] leading-[0.95] tracking-[-0.03em] text-ctp-text">
+    <h2 className="font-display text-[2.6rem] leading-[0.95] text-ctp-text">
       {text}
     </h2>
   );
@@ -32,11 +32,10 @@ function Projects() {
         {projects.map((p) => (
           <li key={p.index} className={`flex flex-col gap-2 border-t ${hair} py-4`}>
             <div className="flex items-baseline justify-between gap-3">
-              <span className="font-display text-[1.45rem] leading-tight text-ctp-text">
-                <span className="mr-2 font-mono text-[11px] text-ctp-subtext0">{p.index}</span>
+              <span className="font-display text-[1.7rem] leading-tight text-ctp-text">
                 {p.title.split(" — ")[0]}
               </span>
-              {p.metric && <span className="shrink-0 font-display text-[1.3rem] italic text-accent">{p.metric.value}</span>}
+              {p.metric && <span className="shrink-0 font-display text-[1.5rem] text-accent">{p.metric.value}</span>}
             </div>
             <p className="text-[13.5px] leading-relaxed text-ctp-subtext0">{p.summary}</p>
             <div className="flex flex-wrap gap-1.5 pt-1">
@@ -49,7 +48,7 @@ function Projects() {
                 Full write-up <ArrowRight size={11} />
               </button>
             </div>
-            {p.wake && <DemoStatus index={p.index} className="pt-1 !text-[10.5px]" />}
+            {p.wake && <DemoStatus index={p.index} className="pt-1 !text-[13px]" />}
           </li>
         ))}
       </ol>
@@ -67,7 +66,7 @@ function Stack() {
           <span className="text-[12.5px] text-ctp-subtext0">{group}</span>
           <div className="flex flex-wrap gap-1.5">
             {items.map((i) => (
-              <span key={i} className={`rounded-full border ${hair} px-2.5 py-1 font-mono text-[11px] text-ctp-subtext1`}>
+              <span key={i} className={`rounded-full border ${hair} px-2.5 py-1 text-[13px] text-ctp-subtext1`}>
                 {i}
               </span>
             ))}
@@ -95,7 +94,7 @@ function Contact() {
           }
           className={`flex items-center justify-between rounded-2xl border ${hair} px-4 py-3 text-left text-[14px] text-ctp-text transition-colors hover:border-accent`}
         >
-          <span className="truncate font-mono text-[12.5px]">{EMAIL}</span>
+          <span className="truncate text-[14px]">{EMAIL}</span>
           {copied ? <Check size={15} className="text-ctp-green" /> : <Copy size={15} className="text-ctp-overlay1" />}
         </button>
         <div className="flex gap-2">
@@ -112,7 +111,7 @@ function Contact() {
           </a>
         </div>
         <a href={BOOKING_URL} className={`flex items-center justify-center gap-2 rounded-2xl border ${hair} px-4 py-3 text-[14px] text-ctp-text hover:border-accent`}>
-          Book a chat <ArrowUpRight size={14} />
+          Write to me <ArrowUpRight size={14} />
         </a>
       </div>
       <div className="flex gap-2">
@@ -135,15 +134,15 @@ function Shelf() {
         {profile.certifications.map((c) => (
           <li key={c.name} className={`flex flex-col gap-1 border-t ${hair} py-3.5`}>
             <span className="text-[15px] text-ctp-text">{c.name}</span>
-            <span className="font-mono text-[11px] text-ctp-subtext0">
+            <span className="text-[13px] text-ctp-subtext0">
               {c.issuer}
-              {c.year && ` · ${c.year}`}
+              {c.year && `, ${c.year}`}
             </span>
           </li>
         ))}
         {profile.achievements.map((a) => (
           <li key={a} className={`flex items-center gap-3 border-t ${hair} py-3.5 text-[15px] text-ctp-text`}>
-            <span className="font-display text-[1.6rem] italic leading-none text-accent">250+</span> {a.replace(/^Solved 250\+ /, "")}
+            <span className="font-display text-[1.9rem] leading-none text-accent">250+</span> {a.replace(/^Solved 250\+ /, "")}
           </li>
         ))}
       </ul>
@@ -160,9 +159,9 @@ function Vadodara() {
     <div className="flex flex-col gap-6">
       <Title text={profile.location.city} />
       <div className="flex flex-col gap-1">
-        <span className="font-display text-[4rem] leading-none tracking-[-0.03em] text-ctp-text tabular-nums">{time.slice(0, 5)}</span>
+        <span className="font-display text-[4rem] leading-none text-ctp-text tabular-nums">{time.slice(0, 5)}</span>
         <span className="text-[12.5px] text-ctp-subtext0">
-          {date} · IST · {rel}
+          {date}. {rel}.
         </span>
       </div>
       <p className="text-[14.5px] leading-relaxed text-ctp-subtext0">

@@ -80,7 +80,7 @@ export default function RoomHUD() {
         transition={{ delay: 0.6, type: "spring", stiffness: 200, damping: 26 }}
       >
         <div className={`flex flex-col gap-1.5 transition-opacity duration-300 ${focused ? "max-[899px]:opacity-0" : ""}`}>
-          <span className="font-display text-[1.6rem] italic leading-none text-ctp-text">sp.</span>
+          <span className="font-display text-[1.7rem] leading-none text-ctp-text">Pranav</span>
         </div>
         {/* Exit 3D never hides: getting back to the résumé is always one click. Sound steps aside on narrow screens while a panel is open. */}
         <div
@@ -123,7 +123,7 @@ export default function RoomHUD() {
                     aria-current={focused === s.id}
                     className="group flex items-baseline gap-3 py-0.5 text-left"
                   >
-                    <span className={`font-mono text-[10px] transition-colors ${on ? "text-accent" : "text-ctp-overlay0"}`}>0{i + 1}</span>
+                    <span className={`w-3 text-[13px] tabular-nums transition-colors ${on ? "text-accent" : "text-ctp-overlay1"}`}>{i + 1}</span>
                     <span className={`text-[14px] transition-all duration-300 ${on ? "translate-x-1 text-ctp-text" : "text-ctp-subtext0 group-hover:text-ctp-text"}`}>{s.label}</span>
                   </button>
                 </li>
@@ -138,7 +138,7 @@ export default function RoomHUD() {
               exit={{ opacity: 0, y: 8 }}
               className="hidden max-w-[22ch] text-right text-[12.5px] leading-relaxed text-ctp-subtext0 sm:block"
             >
-              Click anything that glows · Esc steps back · keys 1–6 jump
+              Click anything that glows. Keys 1 to 6 jump to each spot, and Esc steps back.
             </motion.p>
           )}
         </AnimatePresence>

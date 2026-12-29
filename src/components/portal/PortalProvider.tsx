@@ -99,13 +99,13 @@ export default function PortalProvider({ children }: { children: React.ReactNode
           style={{ clipPath: "circle(0px at 50% 50%)" }}
         >
           <span className="block overflow-hidden pb-[0.08em]">
-            <span ref={title} className="block font-display text-[clamp(3.5rem,13vw,12rem)] italic leading-[0.9] tracking-[-0.03em] text-[var(--ctp-text)]">
+            <span ref={title} className="block font-display text-[clamp(4rem,14vw,13rem)] leading-[0.9] text-[var(--ctp-text)]">
               the room
             </span>
           </span>
           <span className="block overflow-hidden">
             <span ref={meta} className="block text-[12.5px] text-[var(--accent)]">
-              [ stepping through ]
+              Opening
             </span>
           </span>
         </div>

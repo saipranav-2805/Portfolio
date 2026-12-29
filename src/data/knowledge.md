@@ -97,4 +97,4 @@ Outside of code, Pranav plays football, and he supports Real Madrid. He loves Ma
 
 ## This Portfolio Website
 keywords: website, portfolio, site, built, 3d, room, three, chatbot, how
-This site is built with Next.js (App Router), TypeScript, Tailwind CSS, GSAP with ScrollTrigger, Framer Motion and Lenis, with a hand-written WebGL fluid-ink hero and a Catppuccin theme engine. The 3D room uses React Three Fiber and is generated procedurally in code. The chatbot retrieves sections of a markdown knowledge base (kept in line with the résumé) and answers with an LLM through Groq, with a local fallback.
+This site is built with Next.js (App Router), TypeScript, Tailwind CSS, GSAP with ScrollTrigger, Framer Motion and Lenis, with a WebGL fluid-ink background and a Catppuccin theme engine. The 3D room uses React Three Fiber and is generated procedurally in code. The chatbot retrieves sections of a markdown knowledge base (kept in line with the résumé) and answers with an LLM through Groq, with a local fallback.

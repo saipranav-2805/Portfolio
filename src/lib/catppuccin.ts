@@ -152,7 +152,14 @@ export function buildThemeCss(): string {
       return `html[data-flavor="${f}"][data-accent="${a}"]{--on-accent:${best};}`;
     })
   ).join("\n");
-  return `${flavorBlocks}\n${accentBlocks}\n${latteBlocks}\n${onAccent}`;
+  // The first screen sits on a night-time picture of the room, so it keeps the dark palette in the light theme too.
+  const m = PALETTES.mocha;
+  const heroVars = (Object.keys(m) as (keyof Palette)[]).map((k) => `--ctp-${k}:${m[k]};`).join("");
+  const heroBlocks = [
+    `html[data-flavor="latte"] #top{${heroVars}--legible-overlay0:23%;--legible-overlay1:8%;--legible-overlay2:0%;--legible-subtext0:0%;color-scheme:dark;background:var(--ctp-base);}`,
+    ...ACCENTS.map((a) => `html[data-flavor="latte"][data-accent="${a}"] #top{--accent:${m[a]};--on-accent:#11111b;}`),
+  ].join("\n");
+  return `${flavorBlocks}\n${accentBlocks}\n${latteBlocks}\n${onAccent}\n${heroBlocks}`;
 }
 
 /** Inline script run before paint: applies the saved theme so there is no flash. */

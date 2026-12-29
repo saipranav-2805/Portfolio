@@ -13,7 +13,7 @@ export default function ThemePanel() {
       <div className="flex items-baseline justify-between">
         <span className="text-[12.5px] text-ctp-subtext0">Theme</span>
         <span className="text-[12.5px] text-[var(--accent)]">
-          {FLAVOR_LABELS[flavor]} / {accent}
+          {FLAVOR_LABELS[flavor]}, {accent}
         </span>
       </div>
 
@@ -39,7 +39,7 @@ export default function ThemePanel() {
                   <span key={i} className="h-3.5 w-3.5 rounded-full ring-1 ring-black/10" style={{ background: c }} />
                 ))}
               </span>
-              <span className="font-display text-lg italic leading-none">{FLAVOR_LABELS[f]}</span>
+              <span className="text-[15px] font-medium leading-none">{FLAVOR_LABELS[f]}</span>
               {active && (
                 <motion.span layoutId="flavor-dot" className="absolute right-2.5 top-2.5 h-1.5 w-1.5 rounded-full" style={{ background: p[accent] }} />
               )}

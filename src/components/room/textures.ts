@@ -156,15 +156,15 @@ export function certTexture(title: string, sub: string, accent: string) {
   ctx.strokeRect(26, 26, 460, 328);
   ctx.textAlign = "center";
   ctx.fillStyle = "#6e6553";
-  ctx.font = `600 17px ${f.mono}`;
-  ctx.fillText("CERTIFICATE OF ACHIEVEMENT", 256, 84);
+  ctx.font = `500 21px ${f.sans}`;
+  ctx.fillText("Certificate of Achievement", 256, 84);
   ctx.fillStyle = "#1e1e2e";
-  ctx.font = `italic 52px ${f.display}`;
+  ctx.font = `700 56px ${f.display}`;
   ctx.fillText(title, 256, 172);
   ctx.font = `20px ${f.sans}`;
   ctx.fillStyle = "#4c4f69";
   ctx.fillText(sub, 256, 214);
-  ctx.font = `18px ${f.display}`;
+  ctx.font = `600 19px ${f.sans}`;
   ctx.fillText("Sai Pranav Yellaram", 256, 296);
   ctx.strokeStyle = "#9c8f75";
   ctx.beginPath();
@@ -201,15 +201,15 @@ export function drawMonitor(ctx: CanvasRenderingContext2D, p: Palette, accent: s
   ctx.fillStyle = p.overlay1;
   ctx.font = `17px ${f.mono}`;
   ctx.textAlign = "center";
-  ctx.fillText("~/projects — pranav", W / 2, 29);
+  ctx.fillText("~/projects", W / 2, 29);
   ctx.textAlign = "left";
 
   // sidebar
   const SW = 300;
   ctx.fillStyle = p.mantle;
   ctx.fillRect(0, 46, SW, H - 46 - 34);
-  ctx.font = `14px ${f.mono}`;
-  ctx.fillStyle = p.overlay0;
+  ctx.font = `16px ${f.sans}`;
+  ctx.fillStyle = p.overlay1;
   ctx.fillText("Projects", 24, 84);
   projects.forEach((pr, i) => {
     const y = 108 + i * 62;
@@ -219,32 +219,43 @@ export function drawMonitor(ctx: CanvasRenderingContext2D, p: Palette, accent: s
       ctx.fillStyle = accent;
       ctx.fillRect(0, y, 4, 54);
     }
-    ctx.fillStyle = i === active ? accent : p.overlay1;
-    ctx.font = `15px ${f.mono}`;
-    ctx.fillText(pr.index, 24, y + 33);
     ctx.fillStyle = i === active ? p.text : p.subtext0;
-    ctx.font = `22px ${f.display}`;
+    ctx.font = `600 21px ${f.sans}`;
     const name = pr.title.split(" — ")[0];
-    ctx.fillText(name.length > 20 ? name.slice(0, 19) + "…" : name, 64, y + 35);
+    ctx.fillText(name.length > 20 ? name.slice(0, 19) + "…" : name, 24, y + 35);
   });
 
   // detail pane
   const pr = projects[active];
   const x0 = SW + 48;
   ctx.fillStyle = p.overlay1;
-  ctx.font = `15px ${f.mono}`;
+  ctx.font = `18px ${f.sans}`;
   ctx.fillText(pr.tagline.slice(0, 54), x0, 104);
   ctx.fillStyle = p.text;
-  ctx.font = `64px ${f.display}`;
+  ctx.font = `800 78px ${f.display}`;
   const title = pr.title.split(" — ")[0];
   ctx.fillText(title.length > 18 ? title.slice(0, 17) + "…" : title, x0, 176);
   if (pr.metric) {
     ctx.fillStyle = accent;
-    ctx.font = `italic 124px ${f.display}`;
+    ctx.font = `800 132px ${f.display}`;
     ctx.fillText(pr.metric.value, x0, 318);
     ctx.fillStyle = p.subtext0;
-    ctx.font = `16px ${f.mono}`;
+    ctx.font = `19px ${f.sans}`;
     ctx.fillText(pr.metric.label, x0 + 4, 352);
+  } else {
+    // no measured result to show: say what it does instead
+    ctx.fillStyle = p.subtext0;
+    ctx.font = `23px ${f.sans}`;
+    let line = "";
+    let ly = 236;
+    for (const word of pr.summary.split(" ")) {
+      if (ctx.measureText(`${line} ${word}`).width > W - x0 - 48) {
+        ctx.fillText(line, x0, ly);
+        line = word;
+        ly += 34;
+      } else line = line ? `${line} ${word}` : word;
+    }
+    ctx.fillText(line, x0, ly);
   }
   let cx = x0;
   ctx.font = `15px ${f.mono}`;
@@ -270,7 +281,7 @@ export function drawMonitor(ctx: CanvasRenderingContext2D, p: Palette, accent: s
   ctx.fillRect(0, H - 34, W, 34);
   ctx.fillStyle = p.crust;
   ctx.font = `14px ${f.mono}`;
-  ctx.fillText(`●  main   ·   ${projects.length} projects   ·   click the monitor to open`, 20, H - 12);
+  ctx.fillText(`main    ${projects.length} projects    click the monitor to open`, 20, H - 12);
 
   // faint scanlines
   ctx.fillStyle = "rgba(0,0,0,0.06)";
@@ -279,7 +290,7 @@ export function drawMonitor(ctx: CanvasRenderingContext2D, p: Palette, accent: s
 
 const TERMINAL_SCRIPT: { cmd: string; out: string[] }[] = [
   { cmd: "whoami", out: ["pranav: AI and full-stack developer"] },
-  { cmd: "cat stack.txt", out: Object.entries(techStack).map(([label, items]) => `${label.split(" ")[0].padEnd(10)} ${items.slice(0, 4).join(" · ")}`) },
+  { cmd: "cat stack.txt", out: Object.entries(techStack).map(([label, items]) => `${label.split(" ")[0].padEnd(10)} ${items.slice(0, 4).join(", ")}`) },
   { cmd: "pytest -q hirelens/", out: ["......................................  [100%]", "all tests passed"] },
 ];
 

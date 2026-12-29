@@ -76,10 +76,10 @@ function Trophy() {
     ctx.fillRect(0, 0, 256, 96);
     ctx.fillStyle = "#e9c46a";
     ctx.textAlign = "center";
-    ctx.font = `italic 52px ${f.display}`;
+    ctx.font = `800 58px ${f.display}`;
     ctx.fillText("250+", 128, 56);
-    ctx.font = `14px ${f.mono}`;
-    ctx.fillText("LEETCODE · DSA", 128, 82);
+    ctx.font = `600 18px ${f.sans}`;
+    ctx.fillText("on LeetCode", 128, 82);
     return tex;
   }, []);
   return (
@@ -136,7 +136,7 @@ export default function Shelf() {
     <Station id="shelf">
       <Board y={HIGH} />
       <Board y={LOW} />
-      <Cert x={X - 0.42} title="Oracle · Java" sub="Certified Foundations Associate" accent={accentHex} />
+      <Cert x={X - 0.42} title="Oracle Java" sub="Certified Foundations Associate" accent={accentHex} />
       <Cert x={X - 0.06} title="AWS Skill Badge" sub="Cloud Architecting" accent={accentHex} />
       <Trophy />
       <Books />
