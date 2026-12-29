@@ -41,7 +41,7 @@ export function Em({ text }: { text: string }) {
 const fmt = (v: number, d: number) => v.toFixed(d);
 
 /**
- * The first screen: who I am, what I build, whether I'm available, my stack and proof — all above the fold.
+ * The first screen: who I am, what I build, my stack and proof — all above the fold.
  * Everything enters once, after the preloader lifts; nothing here is tied to scroll.
  */
 export default function Hero() {
@@ -112,15 +112,7 @@ export default function Hero() {
         <div className="grid grid-cols-1 items-end gap-x-[5vw] gap-y-10 lg:grid-cols-[minmax(0,1.35fr)_minmax(300px,0.8fr)]">
           {/* who + what */}
           <div className="flex flex-col gap-6">
-            <span data-in className="glass inline-flex w-fit items-center gap-2.5 rounded-full px-3.5 py-1.5 text-[13px] text-[var(--ctp-text)]">
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inset-0 animate-ping rounded-full bg-[var(--ctp-green)] opacity-60" />
-                <span className="relative h-2 w-2 rounded-full bg-[var(--ctp-green)]" />
-              </span>
-              {snapshot.status} · graduating 2027
-            </span>
-
-            <h1 aria-label={`Hey, I'm ${profile.name}`} className="font-display text-[clamp(2.7rem,5.6vw,5.6rem)] leading-[0.98] tracking-[-0.035em] text-[var(--ctp-text)]">
+            <h1 aria-label={`Hey, I'm ${profile.name}`} className="font-display text-[clamp(2.7rem,12.6vw,3.2rem)] sm:text-[clamp(3.2rem,6.7vw,6.7rem)] leading-[0.98] tracking-[-0.035em] text-[var(--ctp-text)]">
               <span aria-hidden className="block overflow-hidden pb-[0.06em]">
                 <span data-line className="block">
                   Hey, I&apos;m <em className="italic text-[var(--accent)]">Sai Pranav</em>
