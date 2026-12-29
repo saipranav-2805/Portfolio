@@ -1,9 +1,9 @@
 import { ImageResponse } from "next/og";
-import { profile } from "@/data/profile";
+import { profile, snapshot } from "@/data/profile";
 import { PALETTES } from "@/lib/catppuccin";
 
 /** The card link previews show (LinkedIn, WhatsApp, Slack, X). Generated once at build time. */
-export const alt = `${profile.name} | ${profile.headline}`;
+export const alt = `${profile.name} — ${profile.headline}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -26,7 +26,11 @@ export default function Image() {
           fontFamily: "sans-serif",
         }}
       >
-        <div style={{ display: "flex", justifyContent: "flex-end", alignItems: "center" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 14, fontSize: 24, color: c.subtext0 }}>
+            <div style={{ width: 14, height: 14, borderRadius: 999, background: c.green }} />
+            {snapshot.status}
+          </div>
           <div style={{ fontSize: 40, fontStyle: "italic", color: c.peach }}>sp.</div>
         </div>
 

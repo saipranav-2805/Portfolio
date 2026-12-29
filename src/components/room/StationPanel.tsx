@@ -15,10 +15,10 @@ import { STATIONS, type StationId, stationById } from "./stations";
 const hair = "border-[color-mix(in_srgb,var(--ctp-text)_10%,transparent)]";
 const pill = `inline-flex items-center gap-1.5 rounded-full border ${hair} px-3 py-1.5 font-mono text-[11px] text-ctp-subtext1 transition-colors hover:border-accent hover:text-accent`;
 
-function Title({ text }: { text: string }) {
+function Title({ a, b }: { a: string; b: string }) {
   return (
     <h2 className="font-display text-[2.6rem] leading-[0.95] tracking-[-0.03em] text-ctp-text">
-      {text}
+      {a} <em className="text-accent">{b}</em>
     </h2>
   );
 }
@@ -27,7 +27,7 @@ function Projects() {
   const { go } = usePortal();
   return (
     <div className="flex flex-col gap-6">
-      <Title text="Projects" />
+      <Title a="Selected" b="work." />
       <ol className="flex flex-col">
         {projects.map((p) => (
           <li key={p.index} className={`flex flex-col gap-2 border-t ${hair} py-4`}>
@@ -60,11 +60,11 @@ function Projects() {
 function Stack() {
   return (
     <div className="flex flex-col gap-6">
-      <Title text="Skills" />
+      <Title a="My" b="stack." />
       <p className="text-[14px] leading-relaxed text-ctp-subtext0">{profile.headline}</p>
       {Object.entries(techStack).map(([group, items]) => (
         <div key={group} className={`flex flex-col gap-2.5 border-t ${hair} pt-4`}>
-          <span className="text-[12.5px] text-ctp-subtext0">{group}</span>
+          <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-ctp-subtext0">{group}</span>
           <div className="flex flex-wrap gap-1.5">
             {items.map((i) => (
               <span key={i} className={`rounded-full border ${hair} px-2.5 py-1 font-mono text-[11px] text-ctp-subtext1`}>
@@ -82,7 +82,7 @@ function Contact() {
   const [copied, setCopied] = useState(false);
   return (
     <div className="flex flex-col gap-6">
-      <Title text="Contact" />
+      <Title a="Let's" b="talk." />
       <p className="text-[14.5px] leading-relaxed text-ctp-subtext0">{profile.availability}</p>
       <div className="flex flex-col gap-2">
         <button
@@ -130,7 +130,7 @@ function Contact() {
 function Shelf() {
   return (
     <div className="flex flex-col gap-6">
-      <Title text="Certifications" />
+      <Title a="Certs &" b="wins." />
       <ul className="flex flex-col">
         {profile.certifications.map((c) => (
           <li key={c.name} className={`flex flex-col gap-1 border-t ${hair} py-3.5`}>
@@ -158,10 +158,10 @@ function Vadodara() {
   const rel = diff === 0 ? "Same time zone as you" : `${Math.abs(diff / 60).toFixed(diff % 60 ? 1 : 0)}h ${diff > 0 ? "behind" : "ahead of"} you`;
   return (
     <div className="flex flex-col gap-6">
-      <Title text={profile.location.city} />
+      <Title a={`${profile.location.city},`} b="now." />
       <div className="flex flex-col gap-1">
         <span className="font-display text-[4rem] leading-none tracking-[-0.03em] text-ctp-text tabular-nums">{time.slice(0, 5)}</span>
-        <span className="text-[12.5px] text-ctp-subtext0">
+        <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-ctp-subtext0">
           {date} · IST · {rel}
         </span>
       </div>
@@ -177,7 +177,7 @@ function OffScreen() {
   const sound = useRoom((s) => s.sound);
   return (
     <div className="flex flex-col gap-6">
-      <Title text="Hobbies" />
+      <Title a="Off-" b="screen." />
       <ul className="flex flex-col">
         {profile.hobbies.map((h) => (
           <li key={h.name} className={`flex flex-col gap-1 border-t ${hair} py-3.5`}>
@@ -197,7 +197,7 @@ function OffScreen() {
           {sound ? "Pause the lo-fi" : "Play some lo-fi"}
         </button>
       </div>
-      <p className="text-[12.5px] text-ctp-subtext0">
+      <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-ctp-subtext0">
         Look around: the Madrid jersey (give it a nudge), the poster, the reactor on the shelf. The desk speaker plays lo-fi too.
       </p>
     </div>
@@ -259,8 +259,8 @@ export default function StationPanel() {
               exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
             >
-              <p className="mb-4 text-[12.5px] text-ctp-subtext0">
-                {station.hint}
+              <p className="mb-4 font-mono text-[10px] uppercase tracking-[0.24em] text-ctp-subtext0">
+                ({station.index}) {station.hint} · {station.label}
               </p>
               <Body />
             </motion.div>

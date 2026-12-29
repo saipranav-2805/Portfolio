@@ -130,7 +130,7 @@ export default function Cursor() {
     <div ref={wrap} aria-hidden className="cursor-root pointer-events-none fixed inset-0 z-[120]" style={{ opacity: 0 }}>
       <div ref={ring} className="absolute left-0 top-0 will-change-transform">
         <div className="cursor-ring grid place-items-center rounded-full">
-          <span className="text-[12.5px] ">{label}</span>
+          <span className="font-mono text-[10px] uppercase tracking-[0.18em]">{label}</span>
         </div>
       </div>
       <div ref={dot} className="absolute left-0 top-0 will-change-transform">

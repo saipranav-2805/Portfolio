@@ -13,12 +13,12 @@ const mono = JetBrains_Mono({ variable: "--font-mono-face", subsets: ["latin"] }
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: `${profile.name} | ${profile.headline}`,
+  title: `${profile.name} — ${profile.headline}`,
   description: profile.shortBio,
   alternates: { canonical: "/" },
   authors: [{ name: profile.name }],
   keywords: ["backend engineer", "full-stack developer", "applied AI", "FastAPI", "Node.js", "LLM", "portfolio", profile.name],
-  openGraph: { title: `${profile.name} | ${profile.headline}`, description: profile.shortBio, type: "website", siteName: profile.name, locale: "en_IN" },
+  openGraph: { title: `${profile.name} — ${profile.headline}`, description: profile.shortBio, type: "website", siteName: profile.name, locale: "en_IN" },
   twitter: { card: "summary_large_image", title: profile.name, description: profile.shortBio },
 };
 
