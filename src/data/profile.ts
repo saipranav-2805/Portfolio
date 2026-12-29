@@ -19,12 +19,12 @@ export const profile = {
   brand: "pranav",
   wordmark: "saipranav",
   copyrightYear: 2026,
-  headline: "Backend Engineer • Full-Stack Developer • Applied AI Systems",
-  // Hero statement. Words wrapped in *asterisks* render in the italic display face.
+  headline: "AI and Full-Stack Developer",
+  // Hero statement.
   heroStatement:
-    "I build web apps with a strong *backend*: live-updating platforms, AI tools that explain their answers, and tests that keep them *honest*.",
+    "I'm a final-year computer science student at VIT-AP. I build web apps and AI tools, including one that scores resumes and shows its reasons, and one that finds blood donors near a hospital.",
   shortBio:
-    "Final-year CS undergrad who builds web apps with a strong backend: live-updating platforms, AI tools that explain their answers, and tests that keep them honest.",
+    "Final-year computer science student at VIT-AP who builds web apps and AI tools. See HireLens, a resume screener that shows its reasons, and RaktSetu, which finds blood donors near a hospital.",
   location: {
     city: "Vadodara",
     region: "Gujarat, India",
@@ -34,7 +34,7 @@ export const profile = {
     tzLabel: "IST",
   },
   availability:
-    "Open to software engineering and AI engineering roles and internships. Email is the best way to reach me.",
+    "I'm looking for software and AI engineering roles, as a full-time job or an internship. Email is the quickest way to reach me.",
   education: {
     school: "VIT-AP University (Vellore Institute of Technology, Amaravati)",
     degree: "B.Tech in Computer Science & Engineering",
@@ -43,8 +43,8 @@ export const profile = {
       "Data Structures & Algorithms, OOP, Operating Systems, DBMS, Computer Networks, System Design Fundamentals",
   },
   certifications: [
-    { name: "Oracle Certified Foundations Associate — Java", issuer: "Oracle", year: "July 2026" },
-    { name: "AWS Academy Graduate — Cloud Architecting, Cloud Foundations", issuer: "Amazon Web Services", year: "" },
+    { name: "Oracle Certified Foundations Associate, Java", issuer: "Oracle", year: "July 2026" },
+    { name: "AWS Academy Graduate, Cloud Architecting and Cloud Foundations", issuer: "Amazon Web Services", year: "" },
   ],
   achievements: ["Solved 250+ data structures and algorithms problems on LeetCode"],
   hobbies: [
@@ -73,27 +73,29 @@ export const techStack = {
 
 export const capabilities = [
   {
-    title: "Backend & API Engineering",
+    title: "Backend and APIs",
     description:
-      "REST APIs in Node.js/Express and FastAPI, with JWT authentication, email-code sign-in, rate limiting, and MongoDB queries that find the nearest donors.",
+      "REST APIs in Node.js and FastAPI, with sign-in, rate limits, and database queries that find the nearest blood donors.",
+    tools: ["Node.js", "Express.js", "FastAPI", "MongoDB", "SQLite", "JWT"],
     icon: "server",
   },
   {
-    title: "Applied AI Systems",
+    title: "AI features",
     description:
-      "LLM and RAG features with guard rails: answers come from retrieved text, model replies are checked against a fixed format, and final decisions are made in code.",
+      "Tools built on language models. Answers come from your own documents, every reply is checked against a fixed format, and the final decision stays in code.",
+    tools: ["RAG", "LangGraph", "Pydantic", "Prompt engineering"],
     icon: "brain",
   },
   {
-    title: "Full-Stack Web Apps",
-    description:
-      "React and TypeScript front ends on Express and MongoDB, with pages that update live without a refresh.",
+    title: "Web apps",
+    description: "React and TypeScript front ends, with pages that update by themselves when something changes on the server.",
+    tools: ["React", "TypeScript", "JavaScript", "REST APIs"],
     icon: "layout",
   },
   {
-    title: "Testing & Evaluation",
-    description:
-      "Automated tests that run on every push (pytest and Vitest in GitHub Actions), plus small benchmarks for speed, cost and fairness.",
+    title: "Testing",
+    description: "Automated tests that run on every push, plus small benchmarks for speed, cost and fairness.",
+    tools: ["pytest", "Vitest", "GitHub Actions", "CI/CD", "Git"],
     icon: "cpu",
   },
 ] as const;
@@ -113,6 +115,8 @@ export type Project = {
   decision: string;
   architecture: string;
   proof: { value: string; label: string; detail: string; source: string };
+  /** Short facts for the project page. Each one restates `proof` or `highlights`. */
+  results?: string[];
   /** Health URL of a free-tier backend (Render spins these down when idle); pinged quietly so demos are warm. */
   wake?: string;
 };
@@ -121,14 +125,14 @@ export const projects: Project[] = [
   {
     index: "01",
     metric: { value: "25/25", label: "benchmark labels matched" },
-    title: "HireLens — AI Resume Screener",
+    title: "HireLens",
     tagline: "AI resume screening with clear reasons",
     summary:
-      "Scores a resume against a job description and explains the matched skills, missing skills and shortlist decision.",
-    problem: "An LLM shortlist is useless to a recruiter if it can't explain itself, or if it can be swayed by who the candidate is.",
+      "Scores a resume against a job description, then shows which skills matched, which are missing and why it was shortlisted.",
+    problem: "A recruiter can't use an AI shortlist that gives no reasons, or one that is swayed by who the candidate is.",
     decision: "The AI scores, but code makes the final call",
     architecture:
-      "A FastAPI service reads the resume, asks the Gemini API to pull out the details and score them, and checks every reply against a fixed format with Pydantic. Code, not the model, decides the shortlist from the score. Blind mode removes name and contact details before anything is sent to the model.",
+      "A FastAPI service reads the resume, asks the Gemini API to pull out the details and score them, and checks every reply against a fixed format with Pydantic. The shortlist decision is made in code from the score. Blind mode removes name and contact details before anything is sent to the model.",
     proof: {
       value: "25/25",
       label: "shortlist labels matched in a small synthetic benchmark",
@@ -142,6 +146,11 @@ export const projects: Project[] = [
       "The benchmark caught a bias against overqualified candidates, fixed in the prompt; 70+ pytest tests run in CI",
     ],
     stack: ["Python", "FastAPI", "Gemini API", "Pydantic", "SQLite", "pytest"],
+    results: [
+      "Matched all 25 shortlist labels in a small test set of made-up resumes.",
+      "Takes about 2.5 seconds per resume and costs about $1.70 per 1,000.",
+      "More than 70 automated tests run on every push.",
+    ],
     links: [
       { label: "Live demo", href: "https://smart-resume-screener-1-363b.onrender.com" },
       { label: "GitHub", href: "https://github.com/saipranav-2805/hirelens" },
@@ -150,11 +159,11 @@ export const projects: Project[] = [
   },
   {
     index: "02",
-    metric: { value: "312 ms", label: "search · 100k test donors" },
-    title: "RaktSetu — Emergency Blood Donor Matching",
+    metric: { value: "312 ms", label: "to search 100,000 test donors" },
+    title: "RaktSetu",
     tagline: "Emergency blood-donor matching",
     summary:
-      "Emails compatible donors nearby first, widens the search from 5 to 50 km, and shows the requester who accepted, live.",
+      "When a patient needs blood, it emails matching donors closest to the hospital first, then widens the search from 5 to 50 km until enough say yes.",
     problem: "In an emergency, compatible donors nearby have to be found in seconds, and no request should confirm more donors than the units it needs.",
     decision: "One database update books a donor, so a request can't be overfilled",
     architecture:
@@ -172,6 +181,11 @@ export const projects: Project[] = [
       "Tested with Vitest in a GitHub Actions pipeline",
     ],
     stack: ["TypeScript", "React", "Node.js", "Express", "MongoDB", "SSE", "Vitest", "GitHub Actions"],
+    results: [
+      "Searched 100,000 made-up donors in 312 ms or less, 95 times out of 100.",
+      "When 50 people accepted at once for 2 units, exactly 2 were confirmed and 48 went on standby.",
+      "The family's page updates by itself as donors reply.",
+    ],
     links: [
       { label: "Live demo", href: "https://raktsetu-pranav.vercel.app" },
       { label: "GitHub", href: "https://github.com/saipranav-2805/Rakt-Setu" },
@@ -180,8 +194,7 @@ export const projects: Project[] = [
   },
   {
     index: "03",
-    metric: { value: "0", label: "API keys needed" },
-    title: "PDF Chatbot — Question Answering with RAG",
+    title: "PDF Chatbot",
     tagline: "RAG chatbot over your own PDFs",
     summary: "Answers questions about uploaded PDFs with retrieval-augmented generation, using models that run locally.",
     problem: "A general chatbot hasn't read your document, and some documents shouldn't be uploaded to a cloud service.",
@@ -203,14 +216,13 @@ export const projects: Project[] = [
   },
   {
     index: "04",
-    title: "EventX — Event Management",
+    title: "EventX",
     tagline: "Side project: event management app",
-    summary: "Side project for creating events, registering attendees and issuing PDF certificates.",
+    summary: "Creates events, registers attendees and issues PDF certificates. An early side project, kept here to show where I started.",
     problem: "Running a college event usually means separate tools for sign-ups, attendance and certificates.",
     decision: "One Express API behind the whole event",
     architecture:
       "A React front end on an Express and MongoDB API. Users sign in with JWT, passwords are hashed with bcrypt, and attendee certificates are generated as PDFs on the server.",
-    metric: { value: "22", label: "REST endpoints" },
     proof: {
       value: "22",
       label: "REST endpoints across users, events, registrations and certificates",
@@ -226,26 +238,3 @@ export const projects: Project[] = [
     wake: "https://eventx-v1vo.onrender.com/",
   },
 ];
-
-/**
- * Recruiter Snapshot: the "20-second read" that replaces the hero on scroll.
- * Every number here must stay true to the project facts above and knowledge.md.
- */
-export const snapshot = {
-  kicker: "(002) Snapshot — the 20-second read",
-  // *word* renders in the italic display face
-  heading: "Backend & applied-AI engineer who *ships* real products — graduating 2027.",
-  status: "Open to SWE / AI engineering roles & internships",
-  now: [
-    { k: "Now", v: "Final-year B.Tech CSE · VIT-AP" },
-    { k: "Focus", v: "Backend · full-stack web · applied AI" },
-    { k: "Shipped", v: "HireLens · RaktSetu · PDF chatbot" },
-  ],
-  stats: [
-    { value: 8.79, decimals: 2, suffix: "", label: "CGPA / 10", note: "B.Tech CSE · VIT-AP" },
-    { value: 312, decimals: 0, suffix: "ms", label: "donor search", note: "100k synthetic donors · p95 · RaktSetu" },
-    { value: 25, decimals: 0, suffix: "/25", label: "benchmark labels matched", note: "HireLens · synthetic benchmark" },
-    { value: 70, decimals: 0, suffix: "+", label: "automated tests", note: "HireLens" },
-  ],
-  flagship: ["01", "02", "03"], // project indexes, in display order
-} as const;

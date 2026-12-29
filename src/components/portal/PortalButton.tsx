@@ -6,7 +6,7 @@ import { forwardRef, useState } from "react";
 import Magnetic from "@/components/ui/Magnetic";
 import { usePortal } from "./PortalProvider";
 
-const RING = "ENTER THE 3D ROOM ✦ ENTER THE 3D ROOM ✦ ";
+const RING = "Enter the 3D room  •  Enter the 3D room  •  ";
 
 /** The hero's portal trigger: magnetic disc + orbiting type. */
 const PortalButton = forwardRef<HTMLDivElement, { size?: number }>(function PortalButton({ size = 176 }, ref) {
@@ -47,8 +47,8 @@ const PortalButton = forwardRef<HTMLDivElement, { size?: number }>(function Port
               <path id="portal-circle" d="M100,100 m-82,0 a82,82 0 1,1 164,0 a82,82 0 1,1 -164,0" />
             </defs>
             <circle cx="100" cy="100" r="99" fill="none" stroke="currentColor" strokeOpacity="0.14" />
-            <text className="fill-current font-mono text-[11.5px] tracking-[0.32em]">
-              <textPath href="#portal-circle">{RING}</textPath>
+            <text className="fill-current text-[19px] font-semibold">
+              <textPath href="#portal-circle" textLength="512">{RING}</textPath>
             </text>
           </svg>
           {/* core */}

@@ -31,11 +31,10 @@ function looksWeak() {
   return (nav.deviceMemory !== undefined && nav.deviceMemory < 4) || navigator.hardwareConcurrency <= 2;
 }
 
-function GateCard({ kicker, title, body, children }: { kicker: string; title: React.ReactNode; body: string; children: React.ReactNode }) {
+function GateCard({ title, body, children }: { title: React.ReactNode; body: string; children: React.ReactNode }) {
   return (
     <main className="relative flex min-h-[100svh] flex-col justify-end gap-6 overflow-hidden bg-ctp-crust p-[var(--gutter)] pb-[12vh]">
-      <span className="font-mono text-[10px] uppercase tracking-[0.28em] text-accent">{kicker}</span>
-      <h1 className="max-w-[14ch] font-display text-[clamp(2.8rem,9vw,7rem)] leading-[0.9] tracking-[-0.03em] text-ctp-text">{title}</h1>
+      <h1 className="max-w-[14ch] font-display text-[clamp(2.8rem,9vw,7rem)] leading-[0.9] text-ctp-text">{title}</h1>
       <p className="max-w-[44ch] text-[15px] leading-relaxed text-ctp-subtext0">{body}</p>
       <div className="flex flex-wrap items-center gap-3">{children}</div>
     </main>
@@ -79,10 +78,9 @@ export default function RoomExperience() {
   if (gate === "phone")
     return (
       <GateCard
-        kicker="/room · desktop only"
         title={
           <>
-            The room is built for <em className="text-accent">bigger screens.</em>
+            The room needs a bigger screen
           </>
         }
         body="On a phone, the 2D site has everything: projects, stack, contact and the AI chat. Open this page on a laptop or desktop to walk around the 3D studio."
@@ -94,10 +92,9 @@ export default function RoomExperience() {
   if (gate === "weak")
     return (
       <GateCard
-        kicker="/room · heads up"
         title={
           <>
-            This device may <em className="text-accent">struggle.</em>
+            This device may struggle
           </>
         }
         body="The 3D room uses real-time lighting and post-processing, and your browser reports limited graphics support. The 2D site has all the same content and is much lighter."

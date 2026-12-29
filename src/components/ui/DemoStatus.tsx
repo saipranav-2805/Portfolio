@@ -12,13 +12,13 @@ export default function DemoStatus({ index, className = "" }: { index: string; c
   const tone =
     s === "ready" ? "bg-[var(--ctp-green)]" : s === "unreachable" ? "bg-[var(--ctp-red)]" : "bg-[var(--ctp-yellow)] animate-pulse";
   return (
-    <p role="status" aria-live="polite" className={`flex items-center gap-2 font-mono text-[11px] text-ctp-subtext0 ${className}`}>
+    <p role="status" aria-live="polite" className={`flex items-center gap-2 text-[14px] text-ctp-subtext0 ${className}`}>
       <span aria-hidden className={`h-1.5 w-1.5 shrink-0 rounded-full ${tone}`} />
-      {s === "ready" && "Backend awake · demo loads instantly"}
-      {(s === "waking" || s === "idle") && "Waking backend (~20–30s)… the demo still opens, it may take a moment"}
+      {s === "ready" && "The demo is awake and opens straight away."}
+      {(s === "waking" || s === "idle") && "The demo is waking up. The first load can take about 30 seconds."}
       {s === "unreachable" && (
         <>
-          Backend didn&apos;t answer.
+          The demo server didn&apos;t answer.
           <button type="button" onClick={() => wakeOne(index)} className="inline-flex items-center gap-1 text-accent underline-offset-4 hover:underline">
             <RotateCw size={11} /> Try again
           </button>

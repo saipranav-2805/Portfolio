@@ -2,11 +2,10 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
-import { createHitQueue, getCount, NAMESPACE, watch } from "@/lib/abacus";
+import { createHitQueue, getCount, watch } from "@/lib/abacus";
 import { ACCENTS } from "@/lib/catppuccin";
 import { useTheme } from "@/context/theme";
 import SpotCard from "@/components/ui/SpotCard";
-import Kicker from "./Kicker";
 
 const MINE_KEY = "sp-clicks-mine";
 const GLOBAL_STEP = 100; // confetti every 100 clicks from everyone
@@ -92,13 +91,13 @@ export default function ClickerCard() {
     setRipples((rs) => [...rs.slice(-4), nextId.current++]);
 
     if (Math.floor(after / GLOBAL_STEP) > Math.floor(before / GLOBAL_STEP)) confetti(cx, cy, `${after.toLocaleString("en-IN")} clicks from everyone`);
-    else if (MY_MILESTONES.includes(myNext)) confetti(cx, cy, myNext === 1 ? "Your first click — welcome" : `${myNext} clicks from you`);
+    else if (MY_MILESTONES.includes(myNext)) confetti(cx, cy, myNext === 1 ? "Your first click" : `${myNext} clicks from you`);
   };
 
   const shown = total ?? 0;
   const next = (Math.floor(shown / GLOBAL_STEP) + 1) * GLOBAL_STEP;
   const progress = (shown % GLOBAL_STEP) / GLOBAL_STEP;
-  const digits = total === null ? "———" : total.toLocaleString("en-IN");
+  const digits = total === null ? "…" : total.toLocaleString("en-IN");
 
   return (
     <SpotCard className="flex flex-col justify-between gap-5 p-5">
@@ -128,7 +127,7 @@ export default function ClickerCard() {
           {toast && (
             <motion.span
               key={toast}
-              className="absolute left-1/2 top-4 -translate-x-1/2 whitespace-nowrap rounded-full bg-accent px-3 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-on-accent"
+              className="absolute left-1/2 top-4 -translate-x-1/2 whitespace-nowrap rounded-full bg-accent px-3 py-1 text-[12.5px] text-on-accent"
               initial={{ y: -30, opacity: 0, scale: 0.8 }}
               animate={{ y: 0, opacity: 1, scale: 1 }}
               exit={{ y: -20, opacity: 0 }}
@@ -140,10 +139,13 @@ export default function ClickerCard() {
         </AnimatePresence>
       </div>
 
-      <Kicker right={live === null ? "…" : !live ? "offline" : NAMESPACE.endsWith("-dev") ? "live · dev counter" : "global · live"}>Global clicker</Kicker>
+      <div className="flex flex-col gap-1">
+        <h3 className="font-display text-[2.2rem] leading-none text-ctp-text">One shared button</h3>
+        <p className="text-[15px] text-ctp-subtext0">{live === false ? "The counter is offline right now." : "Everyone who visits adds to the same number."}</p>
+      </div>
 
       <div className="flex flex-col gap-1">
-        <span className="relative h-[4.6rem] overflow-hidden font-display text-[4.4rem] leading-none tracking-[-0.04em] text-ctp-text tabular-nums">
+        <span className="relative h-[4.6rem] overflow-hidden font-display text-[4.8rem] leading-none text-ctp-text tabular-nums">
           <AnimatePresence initial={false} mode="popLayout">
             <motion.span
               key={digits}
@@ -157,8 +159,8 @@ export default function ClickerCard() {
             </motion.span>
           </AnimatePresence>
         </span>
-        <span className="text-[13px] text-ctp-subtext0">
-          clicks from everyone · <span className="text-accent">{mine}</span> yours
+        <span className="text-[15px] text-ctp-subtext0">
+          clicks, <span className="text-accent">{mine}</span> of them yours
         </span>
       </div>
 
@@ -170,8 +172,8 @@ export default function ClickerCard() {
             transition={{ type: "spring", stiffness: 200, damping: 26 }}
           />
         </div>
-        <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-ctp-subtext0">
-          next milestone {next.toLocaleString("en-IN")} · {next - shown} to go
+        <span className="text-[14px] text-ctp-subtext0">
+          {next - shown} more to reach {next.toLocaleString("en-IN")}
         </span>
       </div>
 
@@ -180,7 +182,7 @@ export default function ClickerCard() {
           <motion.span
             key={id}
             aria-hidden
-            className="pointer-events-none absolute h-16 w-full rounded-[18px] border-2 border-accent"
+            className="pointer-events-none absolute h-16 w-full rounded-[12px] border-2 border-accent"
             initial={{ scale: 1, opacity: 0.7 }}
             animate={{ scale: 1.35, opacity: 0 }}
             transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
@@ -194,9 +196,9 @@ export default function ClickerCard() {
           whileHover={{ y: -2 }}
           whileTap={{ y: 6, scaleX: 1.03, scaleY: 0.94 }}
           transition={{ type: "spring", stiffness: 700, damping: 18 }}
-          className="keycap relative z-10 flex h-16 w-full items-center justify-center gap-3 rounded-[18px] bg-accent font-mono text-[13px] uppercase tracking-[0.24em] text-on-accent"
+          className="keycap relative z-10 flex h-16 w-full items-center justify-center gap-3 rounded-[12px] bg-accent text-[16px] font-semibold text-on-accent"
         >
-          <span className="text-xl leading-none">+1</span> Press
+          Press
         </motion.button>
       </div>
     </SpotCard>
