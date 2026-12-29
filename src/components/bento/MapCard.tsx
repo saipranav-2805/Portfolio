@@ -129,7 +129,7 @@ export default function MapCard() {
           <h3 className="font-display text-[clamp(2.4rem,4vw,3.4rem)] leading-[0.9] tracking-[-0.02em] text-ctp-text">
             {profile.location.city},
             <br />
-            <span className="italic text-accent">{profile.location.region.split(",")[0]}.</span>
+            {profile.location.region.split(",")[0]}
           </h3>
           <div className="flex flex-col gap-1">
             <span className="flex items-center gap-2 font-mono text-[clamp(1.3rem,2vw,1.6rem)] tabular-nums text-ctp-text">
@@ -137,11 +137,11 @@ export default function MapCard() {
               {time}
               <span className="text-[0.55em] text-accent">{profile.location.tzLabel}</span>
             </span>
-            <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-ctp-subtext0">
+            <span className="text-[12.5px] text-ctp-subtext0">
               {date}
               {offset && ` · ${offset}`}
             </span>
-            <span className="mt-2 flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-ctp-subtext0">
+            <span className="mt-2 flex items-center gap-2 text-[12.5px] text-ctp-subtext0">
               <Users size={13} className="text-accent" />
               {visitors === null ? "counting visitors…" : `${visitors.toLocaleString("en-IN")} ${visitors === 1 ? "visitor" : "visitors"} so far`}
             </span>

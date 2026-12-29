@@ -94,32 +94,11 @@ export default function Footer() {
     <Reveal as="footer" id="contact" className="relative overflow-hidden">
       {/* CTA */}
       <div className="flex flex-col gap-10 px-[var(--gutter)] pb-[clamp(56px,9vh,110px)] pt-[clamp(64px,9vh,112px)]">
-        <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.28em] text-ctp-subtext0">
-          <span className="overflow-hidden">
-            <span data-r="mask" className="block">
-              (006) Contact
-            </span>
-          </span>
-          <span className="overflow-hidden">
-            <span data-r="mask" className="block">
-              {profile.availability.split(".")[0]}
-            </span>
-          </span>
-        </div>
-        <span
-          data-r="line"
-          className="block h-px w-full bg-[color-mix(in_srgb,var(--ctp-text)_14%,transparent)]"
-        />
         <div className="flex flex-col items-start justify-between gap-10 md:flex-row md:items-end">
           <h2 className="font-display text-[clamp(3rem,8vw,8rem)] leading-[0.86] tracking-[-0.035em] text-ctp-text">
-            <span className="block overflow-hidden pb-[0.06em]">
+            <span className="block overflow-hidden pb-[0.1em]">
               <span data-r="mask" className="block">
-                Have a role
-              </span>
-            </span>
-            <span className="block overflow-hidden pb-[0.06em]">
-              <span data-r="mask" className="block italic text-accent">
-                in mind?
+                Contact
               </span>
             </span>
           </h2>
@@ -130,7 +109,7 @@ export default function Footer() {
                 data-cursor="hide"
                 className="group relative grid h-[clamp(120px,13vw,170px)] w-[clamp(120px,13vw,170px)] place-items-center rounded-full bg-accent text-on-accent"
               >
-                <span className="flex flex-col items-center gap-1 font-mono text-[11px] uppercase tracking-[0.2em]">
+                <span className="flex flex-col items-center gap-1 text-[12.5px] ">
                   <ArrowUpRight
                     size={28}
                     className="transition-transform duration-500 group-hover:rotate-45"
@@ -147,8 +126,8 @@ export default function Footer() {
       <div className="px-[var(--gutter)]">
         <div data-r="rise" className={`relative overflow-hidden rounded-[28px] border bg-[color-mix(in_srgb,var(--ctp-mantle)_80%,transparent)] ${hair}`}>
           <div className="grid grid-cols-1 gap-x-10 gap-y-10 p-[clamp(24px,4vw,56px)] md:grid-cols-2 lg:grid-cols-[1.3fr_0.7fr_1fr_1.05fr]">
-            <p className="max-w-[16ch] text-[clamp(1.5rem,2.2vw,2rem)] font-semibold leading-[1.15] tracking-[-0.02em] text-ctp-text">
-              Where <span className="text-accent">backend rigor</span> &amp; <span className="text-ctp-sky">applied AI</span> meet.
+            <p className="max-w-[18ch] text-[clamp(1.3rem,1.8vw,1.6rem)] font-semibold leading-[1.25] tracking-[-0.02em] text-ctp-text">
+              I am looking for software and AI engineering roles and internships.
             </p>
 
             <nav aria-label="Explore" className="flex flex-col gap-4">
@@ -156,9 +135,9 @@ export default function Footer() {
               <ul className="flex flex-col gap-2.5 text-[15px] text-ctp-text">
                 {[
                   ["Home", "#top"],
-                  ["What I do", "#capabilities"],
-                  ["Work", "#work"],
-                  ["Playground", "#playground"],
+                  ["Skills", "#capabilities"],
+                  ["Projects", "#work"],
+                  ["Extras", "#playground"],
                 ].map(([label, href]) => (
                   <li key={href}>
                     <a href={href} onClick={jump(href)} className="transition-colors hover:text-accent">
@@ -242,7 +221,7 @@ export default function Footer() {
       {/* bottom line */}
       <div className="flex flex-col gap-3 px-[var(--gutter)] py-6 text-[14px] text-ctp-subtext1 sm:flex-row sm:items-center sm:justify-between">
         <span>
-          <span className="font-semibold text-ctp-text">{profile.wordmark}</span> ©{profile.copyrightYear} · Built with Next.js, GSAP &amp; Three.js, with Claude as AI assistant
+          <span className="font-semibold text-ctp-text">{profile.wordmark}</span> ©{profile.copyrightYear}
         </span>
         <span className="flex items-center gap-4">
           <span className="tabular-nums">

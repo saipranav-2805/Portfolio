@@ -12,8 +12,8 @@ import { usePortal } from "@/components/portal/PortalProvider";
 
 const LINKS = [
   { label: "About", href: "#top" },
-  { label: "Work", href: "#work" },
-  { label: "Playground", href: "#playground" },
+  { label: "Projects", href: "#work" },
+  { label: "Extras", href: "#playground" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -120,7 +120,7 @@ export default function Navbar() {
                 go("/room", { x: r.left + r.width / 2, y: r.top + r.height / 2 });
               }}
               data-cursor="enter"
-              className="flex items-center gap-2 rounded-full bg-[var(--accent)] px-4 py-2 font-mono text-[11px] uppercase tracking-[0.16em] text-on-accent"
+              className="flex items-center gap-2 rounded-full bg-[var(--accent)] px-4 py-2 text-[12.5px] text-on-accent"
             >
               <span className="h-1.5 w-1.5 rounded-full bg-[var(--ctp-crust)]" />
               3D Room

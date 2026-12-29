@@ -104,7 +104,7 @@ export default function PortalProvider({ children }: { children: React.ReactNode
             </span>
           </span>
           <span className="block overflow-hidden">
-            <span ref={meta} className="block font-mono text-[11px] uppercase tracking-[0.3em] text-[var(--accent)]">
+            <span ref={meta} className="block text-[12.5px] text-[var(--accent)]">
               [ stepping through ]
             </span>
           </span>
