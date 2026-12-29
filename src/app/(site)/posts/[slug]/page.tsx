@@ -12,7 +12,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const post = getPost((await params).slug);
-  return post ? { title: `${post.title} — Sai Pranav`, description: post.summary } : {};
+  return post ? { title: `${post.title} | Sai Pranav`, description: post.summary } : {};
 }
 
 export default async function PostPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -22,10 +22,10 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
   return (
     <>
       <article className="mx-auto flex max-w-[760px] flex-col px-[var(--gutter)] pt-[clamp(120px,18vh,180px)]">
-        <Link href="/#playground" className="inline-flex items-center gap-2 self-start font-mono text-[11px] uppercase tracking-[0.2em] text-ctp-subtext0 transition-colors hover:text-accent">
+        <Link href="/#playground" className="inline-flex items-center gap-2 self-start text-[12.5px] text-ctp-subtext0 transition-colors hover:text-accent">
           <ArrowLeft size={14} /> Back home
         </Link>
-        <p className="mt-12 font-mono text-[11px] uppercase tracking-[0.2em] text-accent">
+        <p className="mt-12 text-[12.5px] text-accent">
           {formatPostDate(post.date)} · {post.readMinutes} min read
         </p>
         <h1 className="mt-4 font-display text-[clamp(2.6rem,6vw,4.6rem)] leading-[0.95] tracking-[-0.03em] text-ctp-text">{post.title}</h1>

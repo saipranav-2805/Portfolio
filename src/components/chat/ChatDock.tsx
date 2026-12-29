@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion, useDragControls } from "framer-motion";
-import { ArrowUp, ArrowUpRight, Check, Copy, CornerDownRight, Download, Mail, RotateCcw, Sparkles, Square, X } from "lucide-react";
+import { ArrowUp, ArrowUpRight, Check, Copy, CornerDownRight, Download, Mail, RotateCcw, MessageCircle, Square, X } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useLenis } from "@/components/motion/SmoothScroll";
@@ -331,7 +331,7 @@ export default function ChatDock() {
             transition={{ type: "spring", stiffness: 380, damping: 26 }}
           >
             <span className="relative grid h-9 w-9 place-items-center rounded-full bg-accent text-on-accent">
-              <Sparkles size={16} className="transition-transform duration-500 group-hover:rotate-90" />
+              <MessageCircle size={16} className="transition-transform duration-500" />
               <span aria-hidden className="chat-ping absolute inset-0 rounded-full border border-accent" />
             </span>
             <span>
@@ -388,7 +388,7 @@ export default function ChatDock() {
                   <span className="font-display text-[1.4rem] leading-none tracking-[-0.02em] text-ctp-text">
                     Pranav <em className="text-accent">AI</em>
                   </span>
-                  <span className="mt-1.5 truncate font-mono text-[10px] uppercase tracking-[0.18em] text-ctp-subtext0">
+                  <span className="mt-1.5 truncate text-[12.5px] text-ctp-subtext0">
                     AI version of me · {status}
                   </span>
                 </div>
@@ -414,15 +414,14 @@ export default function ChatDock() {
                 {messages.length === 0 ? (
                   <div className="flex min-h-full flex-col justify-end gap-7">
                     <div>
-                      <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-ctp-subtext0">(007) Ask me</p>
                       <h3 className="mt-3 font-display text-[clamp(2.4rem,9vw,3rem)] leading-[0.95] tracking-[-0.03em] text-ctp-text">
-                        Ask me <em className="text-accent">anything.</em>
+                        Ask about my work
                       </h3>
                       <p className="mt-3 max-w-[38ch] text-[14px] leading-relaxed text-ctp-subtext0">
                         I&apos;m an AI version of Pranav. I answer only from his résumé and project notes, and point you to his email for anything else.
                       </p>
                     </div>
-                    <p className="-mb-4 font-mono text-[10px] uppercase tracking-[0.22em] text-ctp-subtext0">Quick questions · one click</p>
+                    <p className="-mb-4 text-[12.5px] text-ctp-subtext0">Suggested questions</p>
                     <ul className="flex flex-col gap-2" aria-label="Suggested questions">
                       {STARTERS.map((s, i) => (
                         <motion.li key={s} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ ...spring, delay: 0.15 + i * 0.06 }}>
@@ -449,7 +448,7 @@ export default function ChatDock() {
                         </motion.li>
                       ) : (
                         <motion.li key={m.id} className="flex flex-col gap-2.5" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={spring}>
-                          <span className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-ctp-subtext0">
+                          <span className="flex items-center gap-2 text-[12.5px] text-ctp-subtext0">
                             <span className={`h-1.5 w-1.5 rounded-full ${m.error ? "bg-ctp-red" : "bg-accent"}`} /> Pranav AI
                           </span>
                           {m.content ? (
@@ -463,7 +462,7 @@ export default function ChatDock() {
                             <motion.p
                               initial={{ opacity: 0 }}
                               animate={{ opacity: 1 }}
-                              className="font-mono text-[10px] uppercase tracking-[0.16em] text-ctp-subtext0"
+                              className="text-[12.5px] text-ctp-subtext0"
                             >
                               from · {m.sources.join(" · ")}
                             </motion.p>
@@ -552,7 +551,7 @@ export default function ChatDock() {
                     </motion.button>
                   )}
                 </div>
-                <p className="mt-2 px-2 font-mono text-[9.5px] uppercase tracking-[0.16em] text-ctp-subtext0">
+                <p className="mt-2 px-2 text-[9.5px] text-ctp-subtext0">
                   AI · grounded in Pranav&apos;s notes · can still be wrong
                 </p>
               </form>

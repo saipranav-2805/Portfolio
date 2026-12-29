@@ -278,7 +278,7 @@ export function drawMonitor(ctx: CanvasRenderingContext2D, p: Palette, accent: s
 }
 
 const TERMINAL_SCRIPT: { cmd: string; out: string[] }[] = [
-  { cmd: "whoami", out: ["pranav — backend & applied-AI engineer"] },
+  { cmd: "whoami", out: ["pranav: AI and full-stack developer"] },
   { cmd: "cat stack.txt", out: Object.entries(techStack).map(([label, items]) => `${label.split(" ")[0].padEnd(10)} ${items.slice(0, 4).join(" · ")}`) },
   { cmd: "pytest -q hirelens/", out: ["......................................  [100%]", "all tests passed"] },
 ];

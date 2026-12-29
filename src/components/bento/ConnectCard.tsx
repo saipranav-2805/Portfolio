@@ -24,9 +24,9 @@ export default function ConnectCard() {
 
   return (
     <SpotCard className="flex flex-col justify-between gap-6 p-5">
-      <Kicker right="reply < 24h">Let&apos;s connect</Kicker>
+      <Kicker>Email</Kicker>
       <h3 className="font-display text-[2.2rem] leading-[0.95] tracking-[-0.02em] text-ctp-text">
-        Say <span className="italic text-accent">hello.</span>
+        Get in touch
       </h3>
       <div className="flex flex-col gap-3">
         <button
@@ -41,7 +41,7 @@ export default function ConnectCard() {
         <div className="flex items-center gap-2">
           <Magnetic strength={0.3}>
             <a href={BOOKING_URL} className="flex items-center gap-1.5 rounded-full bg-accent px-4 py-2 text-sm text-on-accent">
-              Book a chat <ArrowUpRight size={14} />
+              Email me <ArrowUpRight size={14} />
             </a>
           </Magnetic>
           {[

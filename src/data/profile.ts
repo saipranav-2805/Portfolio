@@ -19,12 +19,12 @@ export const profile = {
   brand: "pranav",
   wordmark: "saipranav",
   copyrightYear: 2026,
-  headline: "Backend Engineer • Full-Stack Developer • Applied AI Systems",
-  // Hero statement. Words wrapped in *asterisks* render in the italic display face.
+  headline: "AI and Full-Stack Developer",
+  // Hero statement.
   heroStatement:
-    "I build web apps with a strong *backend*: live-updating platforms, AI tools that explain their answers, and tests that keep them *honest*.",
+    "I build AI features and the full-stack web apps around them, from an app that screens resumes to a platform that finds blood donors in an emergency.",
   shortBio:
-    "Final-year CS undergrad who builds web apps with a strong backend: live-updating platforms, AI tools that explain their answers, and tests that keep them honest.",
+    "Final-year computer science student who builds AI features and the full-stack web apps around them.",
   location: {
     city: "Vadodara",
     region: "Gujarat, India",
@@ -180,7 +180,6 @@ export const projects: Project[] = [
   },
   {
     index: "03",
-    metric: { value: "0", label: "API keys needed" },
     title: "PDF Chatbot — Question Answering with RAG",
     tagline: "RAG chatbot over your own PDFs",
     summary: "Answers questions about uploaded PDFs with retrieval-augmented generation, using models that run locally.",
@@ -210,7 +209,6 @@ export const projects: Project[] = [
     decision: "One Express API behind the whole event",
     architecture:
       "A React front end on an Express and MongoDB API. Users sign in with JWT, passwords are hashed with bcrypt, and attendee certificates are generated as PDFs on the server.",
-    metric: { value: "22", label: "REST endpoints" },
     proof: {
       value: "22",
       label: "REST endpoints across users, events, registrations and certificates",
@@ -226,26 +224,3 @@ export const projects: Project[] = [
     wake: "https://eventx-v1vo.onrender.com/",
   },
 ];
-
-/**
- * Recruiter Snapshot: the "20-second read" that replaces the hero on scroll.
- * Every number here must stay true to the project facts above and knowledge.md.
- */
-export const snapshot = {
-  kicker: "(002) Snapshot — the 20-second read",
-  // *word* renders in the italic display face
-  heading: "Backend & applied-AI engineer who *ships* real products — graduating 2027.",
-  status: "Open to SWE / AI engineering roles & internships",
-  now: [
-    { k: "Now", v: "Final-year B.Tech CSE · VIT-AP" },
-    { k: "Focus", v: "Backend · full-stack web · applied AI" },
-    { k: "Shipped", v: "HireLens · RaktSetu · PDF chatbot" },
-  ],
-  stats: [
-    { value: 8.79, decimals: 2, suffix: "", label: "CGPA / 10", note: "B.Tech CSE · VIT-AP" },
-    { value: 312, decimals: 0, suffix: "ms", label: "donor search", note: "100k synthetic donors · p95 · RaktSetu" },
-    { value: 25, decimals: 0, suffix: "/25", label: "benchmark labels matched", note: "HireLens · synthetic benchmark" },
-    { value: 70, decimals: 0, suffix: "+", label: "automated tests", note: "HireLens" },
-  ],
-  flagship: ["01", "02", "03"], // project indexes, in display order
-} as const;
