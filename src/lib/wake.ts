@@ -10,7 +10,7 @@ import { projects } from "@/data/profile";
  * The cards read the status to show "Waking backend…" instead of letting a cold start look broken.
  *
  * Opaque no-cors GETs: no CORS setup needed on the backends, and nothing is read from the response;
- * the request settling is the signal that the server answered.
+ * the request settling is the signal that the server answered. If it is refused, /api/wake checks from our server.
  */
 export type WakeStatus = "idle" | "waking" | "ready" | "unreachable";
 
@@ -40,7 +40,13 @@ async function ping(index: string, url: string) {
   const ctl = new AbortController();
   const timer = window.setTimeout(() => ctl.abort(), TIMEOUT_MS);
   try {
-    await fetch(url, { mode: "no-cors", cache: "no-store", signal: ctl.signal, credentials: "omit", referrerPolicy: "no-referrer" });
+    try {
+      await fetch(url, { mode: "no-cors", cache: "no-store", signal: ctl.signal, credentials: "omit", referrerPolicy: "no-referrer" });
+    } catch (e) {
+      // The server may be up but refuse requests from other sites, so ask our own server to check before calling it down.
+      const res = await fetch(`/api/wake?project=${index}`, { cache: "no-store", signal: ctl.signal });
+      if (!(await res.json()).ok) throw e;
+    }
     try {
       sessionStorage.setItem(key(index), String(Date.now()));
     } catch {}
