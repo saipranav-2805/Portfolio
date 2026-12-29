@@ -43,7 +43,7 @@ export default function Footer() {
   };
 
   return (
-    <Reveal as="footer" id="contact" className="relative flex flex-col gap-[clamp(24px,3vw,40px)] px-[var(--gutter)] pb-6 pt-[clamp(72px,11vh,130px)]">
+    <Reveal as="footer" id="contact" className="relative flex flex-col gap-[clamp(24px,3vw,40px)] px-[var(--gutter)] pb-24 pt-[clamp(72px,11vh,130px)]">
       <SectionHead title="Contact" />
       <p className="max-w-[46ch] text-[clamp(1.15rem,1.5vw,1.35rem)] leading-[1.5] text-ctp-text">{profile.availability}</p>
 

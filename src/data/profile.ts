@@ -147,7 +147,7 @@ export const projects: Project[] = [
     ],
     stack: ["Python", "FastAPI", "Gemini API", "Pydantic", "SQLite", "pytest"],
     results: [
-      "Matched all 25 shortlist labels in a small test set of made-up resumes.",
+      "Matched all 25 shortlist labels in a small set of test resumes.",
       "Takes about 2.5 seconds per resume and costs about $1.70 per 1,000.",
       "More than 70 automated tests run on every push.",
     ],
@@ -182,7 +182,7 @@ export const projects: Project[] = [
     ],
     stack: ["TypeScript", "React", "Node.js", "Express", "MongoDB", "SSE", "Vitest", "GitHub Actions"],
     results: [
-      "Searched 100,000 made-up donors in 312 ms or less, 95 times out of 100.",
+      "Searched 100,000 test donors in 312 ms or less, 95 times out of 100.",
       "When 50 people accepted at once for 2 units, exactly 2 were confirmed and 48 went on standby.",
       "The family's page updates by itself as donors reply.",
     ],
