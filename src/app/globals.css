@@ -28,7 +28,7 @@ html[data-flavor="latte"] { --legible-overlay0: 78%; --legible-overlay1: 80%; --
   --color-ctp-yellow: var(--ctp-yellow);
   --color-ctp-peach: var(--ctp-peach);
   --color-ctp-blue: var(--ctp-blue);
-  --font-display: var(--font-display-face), "Arial Narrow", Impact, sans-serif;
+  --font-display: var(--font-display-face), "Times New Roman", serif;
   --font-sans: var(--font-sans-face), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-mono-face), ui-monospace, monospace;
 }
@@ -56,8 +56,6 @@ body {
   transition: background-color 0.5s var(--ease-out-expo), color 0.5s var(--ease-out-expo);
   overflow-x: clip;
 }
-
-p, li, dd { text-wrap: pretty; }
 
 ::selection {
   background: var(--accent);
@@ -161,7 +159,7 @@ p, li, dd { text-wrap: pretty; }
 
 /* ── film grain ───────────────────────────────────────────────────────── */
 .grain {
-  opacity: 0.04;
+  opacity: 0.075;
   animation: grain 0.9s steps(6) infinite;
   will-change: transform; /* its own compositor layer: the jitter never repaints the page */
 }
@@ -176,131 +174,6 @@ html[data-flavor="latte"] .grain {
   60% { transform: translate(-6%, -2%); }
   80% { transform: translate(5%, 4%); }
   100% { transform: translate(-2%, 6%); }
-}
-
-/* ── display lettering, buttons and picture frames ─────────────────────── */
-@layer components {
-  .font-display {
-    font-weight: 800;
-    letter-spacing: -0.005em;
-  }
-  .btn-solid,
-  .btn-line {
-    display: inline-flex;
-    height: 46px;
-    align-items: center;
-    gap: 9px;
-    border-radius: 10px;
-    padding-inline: 18px;
-    font-size: 15.5px;
-    font-weight: 600;
-    white-space: nowrap;
-    transition: background-color 0.25s, border-color 0.25s, color 0.25s;
-  }
-  .btn-solid {
-    background: var(--accent);
-    color: var(--on-accent, var(--ctp-crust));
-  }
-  .btn-solid:hover {
-    background: color-mix(in srgb, var(--accent), var(--ctp-text) 22%);
-  }
-  .btn-line {
-    border: 1px solid color-mix(in srgb, var(--ctp-text) 18%, transparent);
-    background: color-mix(in srgb, var(--ctp-base) 72%, transparent);
-    color: var(--ctp-text);
-    font-weight: 500;
-  }
-  .btn-line:hover {
-    border-color: var(--accent);
-    color: var(--accent);
-  }
-  .shot {
-    display: block;
-    overflow: hidden;
-    border-radius: 14px;
-    transition: border-color 0.3s;
-  }
-  .shot:hover {
-    border-color: var(--accent);
-  }
-}
-@layer base {
-  :focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 3px;
-  }
-}
-/* over the dark first screen, the light theme's menu needs a solid background to stay readable */
-html[data-flavor="latte"] header .glass {
-  background: color-mix(in srgb, var(--ctp-mantle) 94%, transparent);
-}
-
-/* ── first screen: a still of the 3D room, faded out behind the words ──── */
-.room-picture {
-  --fade: radial-gradient(76% 104% at 0% 100%, transparent 30%, rgb(0 0 0 / 0.5) 62%, #000 92%);
-  -webkit-mask-image: var(--fade);
-  mask-image: var(--fade);
-}
-.room-picture-box {
-  position: absolute;
-  top: -10px;
-  right: -14px;
-  width: max(calc(100% + 28px), calc((100svh + 20px) * 16 / 9));
-  aspect-ratio: 16 / 9;
-}
-.hero-foot {
-  background: linear-gradient(to top, var(--ctp-base), transparent);
-}
-/* the monitor on the desk switches between two projects */
-.room-monitor {
-  position: absolute;
-  left: 54.375%;
-  top: 39.3056%;
-  width: 12.8125%;
-  height: auto;
-  animation: monitor-swap 12s ease-in-out infinite;
-}
-@keyframes monitor-swap {
-  0%, 44% { opacity: 0; }
-  50%, 94% { opacity: 1; }
-  100% { opacity: 0; }
-}
-@media (max-width: 1023px) {
-  .room-picture {
-    height: 58svh;
-    bottom: auto;
-    background: #0d0a0c;
-    --fade: linear-gradient(to top, transparent 2%, #000 46%);
-  }
-  .room-picture-box {
-    top: 6svh;
-    right: -7svh;
-    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 14%);
-    mask-image: linear-gradient(to bottom, transparent, #000 14%);
-    width: max(100%, calc(54svh * 16 / 9));
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .room-monitor { animation: none; opacity: 0; }
-}
-
-/* ── skills: the open item grows to fit its text ──────────────────────── */
-.skill-body {
-  display: grid;
-  grid-template-rows: 0fr;
-  opacity: 0;
-  transition: grid-template-rows 0.45s var(--ease-out-expo), opacity 0.3s;
-}
-.skill-body.is-open {
-  grid-template-rows: 1fr;
-  opacity: 1;
-}
-
-.mail-link {
-  transition: color 0.3s;
-}
-.mail-link:hover {
-  color: var(--ctp-text);
 }
 
 /* ── roll-up link text ────────────────────────────────────────────────── */
@@ -350,6 +223,15 @@ a:focus-visible .roll-b {
   }
 }
 
+/* ── snapshot rows under the hero ─────────────────────────────────────── */
+.snap-row {
+  transition: background-color 0.5s var(--ease-out-expo), padding 0.5s var(--ease-out-expo);
+}
+.snap-row:hover {
+  background: color-mix(in srgb, var(--accent) 7%, transparent);
+  padding-inline: 10px;
+}
+
 /* ── capability cards: cursor spotlight + accent edge ─────────────────── */
 .cap-card {
   transition: border-color 0.6s var(--ease-out-expo), transform 0.6s var(--ease-out-expo);
@@ -371,6 +253,21 @@ a:focus-visible .roll-b {
   opacity: 1;
 }
 
+/* ── work rows ────────────────────────────────────────────────────────── */
+.work-fill {
+  transform: scaleX(0);
+  transition: transform 0.7s var(--ease-out-expo);
+}
+.work-row:hover .work-fill,
+.work-row[aria-expanded="true"] .work-fill {
+  transform: scaleX(1);
+}
+.work-title {
+  transition: transform 0.7s var(--ease-out-expo);
+}
+.work-row:hover .work-title {
+  transform: translateX(14px);
+}
 .cap-card.no-lift:hover {
   transform: none;
 }
@@ -398,14 +295,17 @@ a:focus-visible .roll-b {
   0% { transform: scale(1); opacity: 0.8; }
   70%, 100% { transform: scale(1.7); opacity: 0; }
 }
-/* The first paragraph of an answer is the short version, so it is a little larger. */
+/* Editorial lead: the first paragraph of an answer reads like a pull-quote. */
 .chat-md > p:first-child {
-  font-size: 1.12rem;
-  line-height: 1.45;
+  font-family: var(--font-display-face), "Times New Roman", serif;
+  font-size: 1.32rem;
+  line-height: 1.22;
+  letter-spacing: -0.01em;
   color: var(--ctp-text);
 }
 .chat-md > p:first-child strong {
-  font-weight: 600;
+  font-weight: 400;
+  font-style: italic;
   color: var(--accent);
 }
 /* Streaming: each new word fades and un-blurs in (words already shown keep their node). */

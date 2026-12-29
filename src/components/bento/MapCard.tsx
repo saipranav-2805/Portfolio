@@ -7,6 +7,7 @@ import { useTheme } from "@/context/theme";
 import { useClock } from "@/hooks/useClock";
 import { getCount, hit, NAMESPACE } from "@/lib/abacus";
 import SpotCard from "@/components/ui/SpotCard";
+import Kicker from "./Kicker";
 
 const IST_OFFSET_MIN = 330;
 
@@ -105,7 +106,7 @@ export default function MapCard() {
   const day = hour >= 6 && hour < 18;
 
   return (
-    <SpotCard className="min-h-[360px] md:col-span-2 xl:col-span-1">
+    <SpotCard className="min-h-[320px] md:col-span-2">
       <TileMap />
       <div
         aria-hidden
@@ -114,31 +115,35 @@ export default function MapCard() {
       />
       <div className="relative flex h-full flex-col justify-between gap-8 p-5">
         <div className="flex items-start justify-between gap-4">
-          <p className="text-[15px] text-ctp-subtext1">I live in</p>
+          <Kicker>Currently based in</Kicker>
           <a
             href="https://www.openstreetmap.org/copyright"
             target="_blank"
             rel="noreferrer"
-            className="relative shrink-0 text-[11px] text-ctp-overlay1 hover:text-accent"
+            className="relative shrink-0 font-mono text-[9px] text-ctp-overlay1 hover:text-accent"
           >
             © OpenStreetMap<span className="hidden sm:inline"> contributors</span>
           </a>
         </div>
         <div className="flex flex-col gap-4">
-          <h3 className="font-display text-[clamp(3rem,5vw,4.6rem)] leading-[0.9] text-ctp-text">
-            {profile.location.city}
+          <h3 className="font-display text-[clamp(2.4rem,4vw,3.4rem)] leading-[0.9] tracking-[-0.02em] text-ctp-text">
+            {profile.location.city},
+            <br />
+            <span className="italic text-accent">{profile.location.region.split(",")[0]}.</span>
           </h3>
           <div className="flex flex-col gap-1">
-            <span className="flex items-center gap-2 text-[clamp(1.3rem,2vw,1.6rem)] font-semibold tabular-nums text-ctp-text">
+            <span className="flex items-center gap-2 font-mono text-[clamp(1.3rem,2vw,1.6rem)] tabular-nums text-ctp-text">
               {day ? <Sun size={18} className="text-ctp-yellow" /> : <Moon size={18} className="text-ctp-blue" />}
               {time}
+              <span className="text-[0.55em] text-accent">{profile.location.tzLabel}</span>
             </span>
-            <span className="text-[15px] text-ctp-subtext1">
-              {date}.{offset && ` ${offset}.`}
+            <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-ctp-subtext0">
+              {date}
+              {offset && ` · ${offset}`}
             </span>
-            <span className="mt-1 flex items-center gap-2 text-[15px] text-ctp-subtext1">
+            <span className="mt-2 flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-ctp-subtext0">
               <Users size={13} className="text-accent" />
-              {visitors === null ? "Counting visitors" : `${visitors.toLocaleString("en-IN")} ${visitors === 1 ? "visitor" : "visitors"} to this site so far`}
+              {visitors === null ? "counting visitors…" : `${visitors.toLocaleString("en-IN")} ${visitors === 1 ? "visitor" : "visitors"} so far`}
             </span>
           </div>
         </div>

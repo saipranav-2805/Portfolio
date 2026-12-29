@@ -152,7 +152,7 @@ function drawJersey(ctx: CanvasRenderingContext2D, W: number, H: number) {
   ctx.fillStyle = navy;
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
-  ctx.font = `800 ${Math.round(W * 0.055)}px ${f.sans}`;
+  ctx.font = `italic 600 ${Math.round(W * 0.058)}px ${f.display}`;
   ctx.fillText("Hala", X(0), Y(-0.315));
   ctx.font = `800 ${Math.round(W * 0.075)}px ${f.sans}`;
   ctx.fillText("MADRID", X(0), Y(-0.385));

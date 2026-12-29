@@ -11,9 +11,9 @@ export default function ThemePanel() {
   return (
     <div className="flex flex-col gap-5">
       <div className="flex items-baseline justify-between">
-        <span className="text-[12.5px] text-ctp-subtext0">Theme</span>
-        <span className="text-[12.5px] text-[var(--accent)]">
-          {FLAVOR_LABELS[flavor]}, {accent}
+        <span className="font-mono text-[10px] uppercase tracking-[0.28em] text-ctp-subtext0">Theme engine</span>
+        <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--accent)]">
+          {FLAVOR_LABELS[flavor]} / {accent}
         </span>
       </div>
 
@@ -39,7 +39,7 @@ export default function ThemePanel() {
                   <span key={i} className="h-3.5 w-3.5 rounded-full ring-1 ring-black/10" style={{ background: c }} />
                 ))}
               </span>
-              <span className="text-[15px] font-medium leading-none">{FLAVOR_LABELS[f]}</span>
+              <span className="font-display text-lg italic leading-none">{FLAVOR_LABELS[f]}</span>
               {active && (
                 <motion.span layoutId="flavor-dot" className="absolute right-2.5 top-2.5 h-1.5 w-1.5 rounded-full" style={{ background: p[accent] }} />
               )}
@@ -82,8 +82,8 @@ export default function ThemePanel() {
         className="flex items-center justify-between rounded-xl border border-[color-mix(in_srgb,var(--ctp-text)_10%,transparent)] px-3 py-2.5"
       >
         <span className="flex flex-col items-start">
-          <span className="text-sm text-[var(--ctp-text)]">Background animation</span>
-          <span className="text-[12.5px] text-ctp-subtext0">Moving ink</span>
+          <span className="text-sm text-[var(--ctp-text)]">Ambient ink</span>
+          <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-ctp-subtext0">WebGL fluid background</span>
         </span>
         <span
           className="relative h-6 w-11 rounded-full transition-colors"
