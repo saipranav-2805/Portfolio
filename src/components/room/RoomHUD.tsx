@@ -81,7 +81,6 @@ export default function RoomHUD() {
       >
         <div className={`flex flex-col gap-1.5 transition-opacity duration-300 ${focused ? "max-[899px]:opacity-0" : ""}`}>
           <span className="font-display text-[1.6rem] italic leading-none text-ctp-text">sp.</span>
-          <span className="font-mono text-[10px] uppercase tracking-[0.24em] text-ctp-subtext0">/room · the studio, late</span>
         </div>
         {/* Exit 3D never hides: getting back to the résumé is always one click. Sound steps aside on narrow screens while a panel is open. */}
         <div
@@ -137,7 +136,7 @@ export default function RoomHUD() {
             <motion.p
               key="hint"
               exit={{ opacity: 0, y: 8 }}
-              className="hidden max-w-[22ch] text-right font-mono text-[10px] uppercase leading-relaxed tracking-[0.2em] text-ctp-subtext0 sm:block"
+              className="hidden max-w-[22ch] text-right text-[12.5px] leading-relaxed text-ctp-subtext0 sm:block"
             >
               Click anything that glows · Esc steps back · keys 1–6 jump
             </motion.p>
