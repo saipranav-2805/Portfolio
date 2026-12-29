@@ -210,7 +210,7 @@ export function drawMonitor(ctx: CanvasRenderingContext2D, p: Palette, accent: s
   ctx.fillRect(0, 46, SW, H - 46 - 34);
   ctx.font = `14px ${f.mono}`;
   ctx.fillStyle = p.overlay0;
-  ctx.fillText("SELECTED WORK", 24, 84);
+  ctx.fillText("Projects", 24, 84);
   projects.forEach((pr, i) => {
     const y = 108 + i * 62;
     if (i === active) {
@@ -233,7 +233,7 @@ export function drawMonitor(ctx: CanvasRenderingContext2D, p: Palette, accent: s
   const x0 = SW + 48;
   ctx.fillStyle = p.overlay1;
   ctx.font = `15px ${f.mono}`;
-  ctx.fillText(`(${pr.index}) ${pr.tagline.toUpperCase()}`.slice(0, 54), x0, 104);
+  ctx.fillText(pr.tagline.slice(0, 54), x0, 104);
   ctx.fillStyle = p.text;
   ctx.font = `64px ${f.display}`;
   const title = pr.title.split(" — ")[0];
@@ -244,7 +244,7 @@ export function drawMonitor(ctx: CanvasRenderingContext2D, p: Palette, accent: s
     ctx.fillText(pr.metric.value, x0, 318);
     ctx.fillStyle = p.subtext0;
     ctx.font = `16px ${f.mono}`;
-    ctx.fillText(pr.metric.label.toUpperCase(), x0 + 4, 352);
+    ctx.fillText(pr.metric.label, x0 + 4, 352);
   }
   let cx = x0;
   ctx.font = `15px ${f.mono}`;
