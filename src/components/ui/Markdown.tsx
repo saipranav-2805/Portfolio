@@ -85,7 +85,7 @@ export function Markdown({ source, compact = false, words = false }: { source: s
     }
     if (/^#{2,3} /.test(line)) {
       blocks.push(
-        <h3 key={k++} className={`${compact ? "mt-3 text-lg font-semibold" : "mt-12 font-display text-[2.2rem]"} text-ctp-text`}>
+        <h3 key={k++} className={`${compact ? "mt-3 text-lg font-semibold" : "mt-12 font-display text-3xl italic"} tracking-tight text-ctp-text`}>
           {inline(line.replace(/^#+ /, ""), `h${k}`, words)}
         </h3>
       );

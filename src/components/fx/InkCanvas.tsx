@@ -28,21 +28,17 @@ const scale = (c: RGB, k: number): RGB => [c[0] * k, c[1] * k, c[2] * k];
 export default function InkCanvas({ className = "" }: { className?: string }) {
   const hostRef = useRef<HTMLDivElement>(null);
   const fluidRef = useRef<Fluid | null>(null);
-  const theme = useTheme();
-  const { accent, bgEffect } = theme;
-  // the first screen stays dark in the light theme (see buildThemeCss), and so does the ink on it
-  const flavor = theme.isLight ? "mocha" : theme.flavor;
-  const base = PALETTES[flavor].base;
+  const { flavor, accent, palette, bgEffect, isLight } = useTheme();
   const [failed, setFailed] = useState(false);
 
   // Theme → shader uniforms and ink colours, without restarting the sim.
   const colorsRef = useRef<RGB[]>(inkSet(flavor, accent));
-  const baseRef = useRef(base);
+  const lightRef = useRef(isLight);
   useEffect(() => {
     colorsRef.current = inkSet(flavor, accent);
-    baseRef.current = base;
-    fluidRef.current?.setBackground(hexToRgb(base), false);
-  }, [flavor, accent, base]);
+    lightRef.current = isLight;
+    fluidRef.current?.setBackground(hexToRgb(palette.base), isLight);
+  }, [flavor, accent, palette.base, isLight]);
 
   const activeRef = useRef(bgEffect);
   useEffect(() => {
@@ -74,11 +70,12 @@ export default function InkCanvas({ className = "" }: { className?: string }) {
     }
     fluidRef.current = fluid;
     canvas.style.background = "var(--ctp-base)";
-    fluid.setBackground(hexToRgb(baseRef.current), false);
+    const root = document.documentElement;
+    fluid.setBackground(hexToRgb(getComputedStyle(root).getPropertyValue("--ctp-base").trim() || "#1e1e2e"), lightRef.current);
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const queue: Queued[] = [];
-    const intensity = () => 0.2;
+    const intensity = () => (lightRef.current ? 0.32 : 0.2);
     let colorIdx = 0;
     const color = (k = 1) => scale(colorsRef.current[colorIdx % colorsRef.current.length], intensity() * k);
     const colorTimer = window.setInterval(() => colorIdx++, 700);

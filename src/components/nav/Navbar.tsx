@@ -11,9 +11,9 @@ import { useLenis } from "@/components/motion/SmoothScroll";
 import { usePortal } from "@/components/portal/PortalProvider";
 
 const LINKS = [
-  { label: "Projects", href: "#work" },
-  { label: "Skills", href: "#capabilities" },
-  { label: "About", href: "#about" },
+  { label: "About", href: "#top" },
+  { label: "Work", href: "#work" },
+  { label: "Playground", href: "#playground" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -83,16 +83,16 @@ export default function Navbar() {
       transition={{ type: "spring", stiffness: 260, damping: 28 }}
     >
       <div className="relative">
-        <nav className="glass flex items-center gap-1 rounded-[14px] p-1.5 pl-4 text-[15px]" aria-label="Primary">
-          <a href="#top" onClick={jump("#top")} data-cursor="top" className="mr-2 font-display text-[1.45rem] leading-none text-[var(--ctp-text)]">
-            Pranav
+        <nav className="glass flex items-center gap-1 rounded-full p-1.5 pl-4 text-sm" aria-label="Primary">
+          <a href="#top" onClick={jump("#top")} data-cursor="top" className="mr-2 font-display text-xl italic leading-none text-[var(--ctp-text)]">
+            sp<span className="text-[var(--accent)]">.</span>
           </a>
 
           <ul className="flex items-center">
             {LINKS.map((l) => (
               /* phones get the two links recruiters need; the rest is one scroll away */
               <li key={l.href} className={l.href === "#work" || l.href === "#contact" ? "" : "hidden md:block"}>
-                <a href={l.href} onClick={jump(l.href)} className="block rounded-[9px] px-3 py-2 text-[var(--ctp-subtext1)]">
+                <a href={l.href} onClick={jump(l.href)} className="block rounded-full px-3 py-2 text-[var(--ctp-subtext1)]">
                   <RollText>{l.label}</RollText>
                 </a>
               </li>
@@ -107,7 +107,7 @@ export default function Navbar() {
             aria-expanded={open}
             aria-label="Theme settings"
             data-cursor="theme"
-            className="grid h-9 w-9 place-items-center rounded-[9px] text-[var(--ctp-subtext1)] transition-colors hover:bg-[color-mix(in_srgb,var(--ctp-text)_8%,transparent)] hover:text-[var(--accent)]"
+            className="grid h-9 w-9 place-items-center rounded-full text-[var(--ctp-subtext1)] transition-colors hover:bg-[color-mix(in_srgb,var(--ctp-text)_8%,transparent)] hover:text-[var(--accent)]"
           >
             {open ? <X size={16} /> : <Palette size={16} />}
           </button>
@@ -120,9 +120,10 @@ export default function Navbar() {
                 go("/room", { x: r.left + r.width / 2, y: r.top + r.height / 2 });
               }}
               data-cursor="enter"
-              className="flex h-9 items-center rounded-[9px] bg-[var(--accent)] px-3.5 text-[14.5px] font-semibold text-on-accent"
+              className="flex items-center gap-2 rounded-full bg-[var(--accent)] px-4 py-2 font-mono text-[11px] uppercase tracking-[0.16em] text-on-accent"
             >
-              3D room
+              <span className="h-1.5 w-1.5 rounded-full bg-[var(--ctp-crust)]" />
+              3D Room
             </button>
           </Magnetic>
         </nav>
@@ -134,7 +135,7 @@ export default function Navbar() {
               animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
               exit={{ opacity: 0, y: -6, scale: 0.97, filter: "blur(4px)" }}
               transition={{ type: "spring", stiffness: 380, damping: 30 }}
-              className="glass glass-solid absolute right-0 top-[calc(100%+10px)] w-[min(340px,calc(100vw-32px))] origin-top-right rounded-[14px] p-4"
+              className="glass glass-solid absolute right-0 top-[calc(100%+10px)] w-[min(340px,calc(100vw-32px))] origin-top-right rounded-3xl p-4"
             >
               <ThemePanel />
             </motion.div>
